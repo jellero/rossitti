@@ -3,7 +3,8 @@
 Un solo sito su **www.fratellirossitti.com** che sostituisce i due Drupal 7 (senza aggiornamenti di sicurezza dal 2025) e la landing.
 
 ## Struttura
-- `src/build.py`: tutte le pagine, i testi, il menu e i contatti. Si modifica qui.
+- `src/build.py`: modelli di pagina, menu e contatti.
+- `src/content.py`: portfolio (22 lavori), storia, specie legnose, attestati, notizie e guide, pagine di zona. Per aggiungere una notizia basta aggiungere un blocco a `NOTIZIE`.
 - `src/style.css`: grafica.
 - `src/invia.php`: invio del modulo contatti via email, con foto allegate.
 - `src/.htaccess`: redirect 301 dalle vecchie pagine Drupal, HTTPS, cache.
@@ -13,9 +14,11 @@ Un solo sito su **www.fratellirossitti.com** che sostituisce i due Drupal 7 (sen
 ## Generare il sito
 ```
 cd src
+python build.py                # genera anche immagini.json
 python scarica_immagini.py     # una volta sola, prima di spegnere il vecchio sito
 python build.py                # versione definitiva in dist/
 python build.py --preview      # anteprima con immagini caricate dal vecchio sito
+python build.py --pages        # anteprima per GitHub Pages nella root del repo
 ```
 
 ## Messa online
@@ -29,9 +32,9 @@ python build.py --preview      # anteprima con immagini caricate dal vecchio sit
 8. Google Business Profile: link al nuovo sito, foto, categoria "Falegnameria" + servizi antitarlo.
 
 ## Da completare
-- Foto vere per **aerotermico** (impianto sulle travi) e **anossia** (le pagine oggi usano foto generiche del laboratorio).
-- Foto ad alta risoluzione: quelle del vecchio sito sono piccole (portfolio 272 px).
-- Le immagini del vecchio sito non hanno testi verificati per la cronologia (1956, 1962, 1978...): da completare in `/chi-siamo/` con la famiglia.
+- Foto vere per **aerotermico** (impianto sulle travi) e **anossia** (oggi foto di legname e di un violino).
+- Le 4 guide sui tarli e le 3 pagine di zona sono testi nuovi: da far rileggere ai Rossitti.
+- Alcune foto restano piccole (famiglia 450 px, macchinari a striscia): se ci sono originali migliori, sostituiscili in `src/img/` con lo stesso nome.
 - Il testo "tradizionale vs forzata" in `/antitarlo/impregnazione/` va confermato dai Rossitti.
 - Versioni inglese e tedesca: per ora reindirizzate alla home.
 - Il tag Google Ads della landing non è stato ripreso (campagna non attiva).
