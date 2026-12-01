@@ -3,6 +3,8 @@
 Uso:
   python build.py            -> versione definitiva (immagini da /img/)
   python build.py --preview  -> anteprima (immagini caricate dal vecchio sito)
+  python build.py --pages    -> anteprima per GitHub Pages, scritta nella root del repo
+                                (percorsi sotto /rossitti/, noindex per non fare concorrenza al sito vero)
 
 Tutti i dati ripetuti (contatti, menu, footer) stanno qui in alto:
 cambiali una volta e rigenera.
@@ -14,7 +16,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT.parent / "dist"
-PREVIEW = "--preview" in sys.argv
+PAGES_MODE = "--pages" in sys.argv
+PREVIEW = "--preview" in sys.argv or PAGES_MODE
+BASE = "/rossitti" if PAGES_MODE else ""   # sottocartella di jellero.github.io
+if PAGES_MODE:
+    DIST = ROOT.parent
 
 SITE = "https://www.fratellirossitti.com"
 BIZ = {
@@ -131,6 +137,7 @@ def head(title, desc, path, extra_ld=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+{'<meta name="robots" content="noindex, nofollow">' if PAGES_MODE else ''}
 <link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
@@ -785,15 +792,40 @@ page("/404.html", "Pagina non trovata | Fratelli Rossitti", "Pagina non trovata.
 
 # ---------------------------------------------------------------- SCRITTURA
 
+def rebase(html):
+    """Su GitHub Pages il sito sta in /rossitti/: prefissa i percorsi assoluti."""
+    if not BASE:
+        return html
+    for attr in ('href="/', 'src="/', 'action="/'):
+        html = html.replace(attr, attr[:-1] + BASE + "/")
+    return html
+
+
+def out_path(path):
+    if path.endswith(".html"):
+        return DIST / path.lstrip("/")
+    return DIST / path.lstrip("/") / "index.html"
+
+
+def write_pages():
+    """Scrive l'anteprima nella root del repo senza toccare src/ e gli altri file."""
+    for path, html in PAGES.items():
+        out = out_path(path)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(rebase(html), encoding="utf-8")
+    shutil.copy(ROOT / "style.css", DIST / "style.css")
+    (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"{len(PAGES)} pagine scritte nella root del repo (GitHub Pages)")
+
+
 def write():
+    if PAGES_MODE:
+        return write_pages()
     DIST.mkdir(parents=True, exist_ok=True)
     for x in DIST.iterdir():  # svuota senza cancellare la cartella
         shutil.rmtree(x) if x.is_dir() else x.unlink()
     for path, html in PAGES.items():
-        if path.endswith(".html"):
-            out = DIST / path.lstrip("/")
-        else:
-            out = DIST / path.lstrip("/") / "index.html"
+        out = out_path(path)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
     for f in ["style.css", "invia.php", ".htaccess", "robots.txt"]:
