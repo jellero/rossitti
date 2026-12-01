@@ -55,7 +55,7 @@ PORTFOLIO = [
     dict(slug="focolare-friulano", old="focolare-tipico-friulano", cat="su-misura",
          title="Focolare friulano (larìn)",
          text="Il focolare friulano, il larìn, richiama la sacralità del fuoco e dell'unione familiare che si radunava intorno a esso. Secondo alcuni il nome viene dai Lari, gli spiriti degli antenati che proteggevano la casa e il luogo di riunione della famiglia. Struttura in castagno massiccio.",
-         imgs=["_DSC3634_0.JPG", "_DSC3715.JPG", "_DSC3695_1.JPG"]),
+         imgs=["_DSC3715.JPG", "_DSC3695_1.JPG", "_DSC3634_0.JPG"]),
     dict(slug="studio-ufficio", old="studio-ufficio", cat="su-misura",
          title="Studio e ufficio in noce",
          text="Arredo per studio e ufficio. Rivestimenti con doghe in noce di nostra produzione, mobili in noce massello con finitura a olio o laccati bianchi.",
@@ -144,7 +144,7 @@ NOTIZIE = [
     dict(slug="come-riconoscere-i-tarli", tipo="guida", data="2026-12-01",
          title="Come riconoscere i tarli: i segnali da non sottovalutare",
          desc="Fori, polvere, legno che si sbriciola: come capire se un mobile o una trave hanno i tarli e se l'attacco è ancora attivo.",
-         img="ridmicroondeportfolio (9)A.jpg",
+         img="Q30A8665 copia.jpg",
          body=[
              "I tarli lavorano al buio, dentro il legno. Quando ce ne accorgiamo, di solito le larve stanno scavando da mesi, a volte da anni. Ecco i segnali che vediamo più spesso nei mobili e nelle travi che ci portano in laboratorio.",
              ("h", "1. I fori di sfarfallamento"),
@@ -190,7 +190,7 @@ NOTIZIE = [
     dict(slug="microonde-aerotermico-anossia-quale-scegliere", tipo="guida", data="2026-12-01",
          title="Microonde, aerotermico o anossia: quale trattamento antitarlo scegliere",
          desc="Tre tecnologie senza prodotti chimici, ognuna con il suo campo. Come scegliamo il trattamento giusto per un mobile, una trave o un'opera d'arte.",
-         img="Q30A8716 copia.jpg",
+         img="Q30A8657 copia.jpg",
          body=[
              "Le tecnologie che usiamo hanno una cosa in comune: eliminano gli insetti senza insetticidi. Cambia il modo, e quindi il tipo di oggetto su cui funzionano meglio.",
              ("h", "Microonde: per mobili e oggetti"),
@@ -210,7 +210,7 @@ NOTIZIE = [
     dict(slug="proteggere-mobile-antico-dai-tarli", tipo="guida", data="2026-12-01",
          title="Come proteggere un mobile antico dai tarli",
          desc="Umidità, ambienti chiusi, mobili nuovi accanto a mobili vecchi: le abitudini che aiutano a tenere lontani i tarli dai mobili di famiglia.",
-         img="credenza liberty (4).jpg",
+         img="Q30A8681 copia.jpg",
          body=[
              "Un mobile antico disinfestato e restaurato può durare altri cento anni. Qualche attenzione aiuta a non dover ricominciare da capo.",
              ("h", "Attenzione all'umidità"),

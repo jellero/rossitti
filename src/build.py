@@ -103,6 +103,7 @@ def head(title, desc, path, ld=None, og_img=None):
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
@@ -711,11 +712,11 @@ for i, w in enumerate(PORTFOLIO):
     others = [x for x in PORTFOLIO if x["cat"] == w["cat"] and x is not w][:3]
     nxt = PORTFOLIO[(i + 1) % len(PORTFOLIO)]
     page(f"/portfolio/{w['slug']}/", f"{w['title']} | Lavori Fratelli Rossitti", w["text"][:155],
-         phero(CATEGORIE[w["cat"]], w["title"], "", None, [("/portfolio/", "Lavori"), (None, w["title"])]) + f"""
+         phero(CATEGORIE[w["cat"]], w["title"], "", w["imgs"][0], [("/portfolio/", "Lavori"), (None, w["title"])]) + f"""
 <section class="s-tight"><div class="wrap">
-  <div class="split" style="align-items:start;grid-template-columns:2fr 1fr;gap:56px">
+  <div class="work-detail">
     <div class="gallery">{figs}</div>
-    <div class="reveal" style="position:sticky;top:110px">
+    <div class="work-info reveal">
       <span class="kicker">{CATEGORIE[w['cat']]}</span>
       <p class="lead">{w['text']}</p>
       <div class="actions"><a class="btn btn-red" href="/contatti/">Un lavoro simile?</a></div>
@@ -835,7 +836,7 @@ page("/contatti/", "Contatti e preventivi | Fratelli Rossitti, Tolmezzo (UD)",
     <div class="field"><label for="msg">Descrivi il lavoro</label><textarea id="msg" name="messaggio" required placeholder="Es. comò dell'Ottocento con fori e polvere sotto i cassetti, circa 120 × 60 cm"></textarea></div>
     <div class="field"><label for="foto">Foto (facoltative)</label><input id="foto" name="foto[]" type="file" accept="image/*" multiple><div class="hint">Fino a 5 immagini, massimo 8 MB in totale.</div></div>
     <div class="hp" aria-hidden="true"><label>Lascia vuoto<input name="sito" tabindex="-1" autocomplete="off"></label></div>
-    <div class="field"><label class="consent"><input type="checkbox" name="privacy" required> Ho letto l'<a href="/privacy/">informativa privacy</a> e acconsento al trattamento dei dati per ricevere una risposta.</label></div>
+    <div class="field"><label class="consent"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="/privacy/">informativa privacy</a> e acconsento al trattamento dei dati per ricevere una risposta.</span></label></div>
     <button class="btn btn-red" type="submit">Invia la richiesta</button>
   </form>
   <div class="reveal">
