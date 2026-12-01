@@ -62,7 +62,6 @@ IMAGES = {
     "filiera": "accatastati-ridotta.jpg",
     "mani": "le mani.png",
     "microonde": "ridmicroondeportfolio (9)A.jpg",
-    "ciart": "logo CIARTpiccolo.png",
     "veloxy": "https://www.fratellirossitti.com/Logo VELOXY®.png",
     "p_boiserie": "styles/portfolio/public/boiserì noce 4.jpg",
     "p_como": "styles/portfolio/public/comò ok_0.jpg",
@@ -161,7 +160,7 @@ def header(path):
     )
     return f"""
 <div class="topbar"><div class="wrap">
-  <span>Maestri falegnami a Tolmezzo dal 1949 · Centro autorizzato C.I.A.R.T. per il Friuli Venezia Giulia</span>
+  <span>Maestri falegnami a Tolmezzo dal 1949 · Restauro, arredamento, liuteria e trattamenti antitarlo</span>
   <span><a href="tel:{BIZ['tel_href']}">Tel. {BIZ['tel']}</a> · <a href="mailto:{BIZ['email']}">{BIZ['email']}</a></span>
 </div></div>
 <header class="site-header"><div class="wrap">
@@ -313,7 +312,7 @@ page("/", "Fratelli Rossitti | Falegnami, restauro e trattamenti antitarlo a Tol
   <div class="path urgent">
     <span class="tag">Trattamenti antitarlo</span>
     <h2>Tarli in casa? Li eliminiamo senza veleni</h2>
-    <p>Siamo centro autorizzato C.I.A.R.T. dal 2007. Scegliamo la tecnologia in base a cosa va trattato:</p>
+    <p>Scegliamo la tecnologia in base a cosa va trattato:</p>
     <ul>
       <li><b>Mobili e oggetti</b>: camera a microonde in laboratorio</li>
       <li><b>Travi, tetti, scale, pavimenti</b>: sistema aerotermico direttamente da te</li>
@@ -365,7 +364,7 @@ page("/", "Fratelli Rossitti | Falegnami, restauro e trattamenti antitarlo a Tol
   <div class="facts">
     <div class="fact"><b>1949</b><span>anno di fondazione</span></div>
     <div class="fact"><b>3</b><span>generazioni in laboratorio</span></div>
-    <div class="fact"><b>2007</b><span>centro autorizzato C.I.A.R.T.</span></div>
+    <div class="fact"><b>4</b><span>tecnologie antitarlo senza chimica</span></div>
     <div class="fact"><b>5 assi</b><span>pantografo a controllo numerico</span></div>
   </div>
 </div></section>
@@ -401,9 +400,9 @@ faq_antitarlo, faq_antitarlo_ld = faq_block([
 ])
 
 page("/antitarlo/", "Trattamenti antitarlo ecologici in Friuli | Mobili, travi, opere d'arte | Fratelli Rossitti",
-     "Disinfestazione dai tarli senza prodotti chimici: microonde per mobili, aerotermico per travi e tetti, anossia VELOXY® per opere d'arte. Centro C.I.A.R.T. a Tolmezzo, interventi in tutto il Nord-Est.",
+     "Disinfestazione dai tarli senza prodotti chimici: microonde per mobili, aerotermico per travi e tetti, anossia VELOXY® per opere d'arte. Laboratorio a Tolmezzo, interventi in tutto il Nord-Est.",
      page_hero("Trattamenti antitarlo", "Eliminiamo i tarli senza prodotti chimici",
-               "Siamo falegnami e restauratori: sappiamo cosa serve al legno per tornare sano e durare. Centro autorizzato C.I.A.R.T. per il Friuli Venezia Giulia dal 2007.",
+               "Siamo falegnami e restauratori: sappiamo cosa serve al legno per tornare sano e durare.",
                [(None, "Antitarlo")]) + f"""
 <section><div class="wrap">
   <div class="section-head"><h2>Cosa devi trattare?</h2><p class="lead">Ogni tecnologia ha il suo campo. Ecco come scegliamo.</p></div>
@@ -429,13 +428,12 @@ page("/antitarlo/", "Trattamenti antitarlo ecologici in Friuli | Mobili, travi, 
     <span class="eyebrow">Perché noi</span>
     <h2>Disinfestatori che sono anche restauratori</h2>
     <ul class="checks">
-      <li>Centro autorizzato C.I.A.R.T. (Centro Italiano Antitarlo) dal 2007</li>
+      <li>Diagnosi prima di ogni intervento e certificato di garanzia personalizzato</li>
       <li>Trattamenti senza pesticidi, sicuri per persone e ambiente</li>
       <li>Restauri eseguiti anche sotto il controllo delle Belle Arti</li>
       <li>Laboratorio di famiglia a Tolmezzo, interventi in tutto il Nord-Est</li>
     </ul>
     <div class="badge-row" style="margin-top:24px">
-      <img src="{img('ciart')}" alt="Centro Italiano Antitarlo C.I.A.R.T." loading="lazy">
       <img src="{img('veloxy')}" alt="Sistema VELOXY®" loading="lazy">
     </div>
   </div>
@@ -484,9 +482,9 @@ page("/antitarlo/microonde/", "Trattamento antitarlo a microonde per mobili | Fr
 """)
 
 page("/antitarlo/aerotermico-travi/", "Trattamento antitarlo per travi e tetti con sistema aerotermico | Fratelli Rossitti",
-     "Disinfestazione dai tarli di travi, tetti, solai, scale e pavimenti con il sistema aerotermico brevettato, direttamente in casa e senza prodotti chimici. Friuli Venezia Giulia e Nord-Est.",
+     "Disinfestazione dai tarli di travi, tetti, solai, scale e pavimenti con il sistema aerotermico, direttamente in casa e senza prodotti chimici. Friuli Venezia Giulia e Nord-Est.",
      page_hero("Antitarlo · Travi e strutture", "Tarli nelle travi? Trattamento aerotermico sul posto",
-               "Il metodo brevettato per trattare le strutture in legno che non si possono spostare: travi, tetti, solai, ringhiere, scale, pavimenti, pareti e arredi sacri.",
+               "Il metodo per trattare le strutture in legno che non si possono spostare: travi, tetti, solai, ringhiere, scale, pavimenti, pareti e arredi sacri.",
                [ANTI_CRUMB, (None, "Aerotermico")]) + f"""
 <section><div class="wrap split">
   <div>
@@ -495,7 +493,7 @@ page("/antitarlo/aerotermico-travi/", "Trattamento antitarlo per travi e tetti c
     <p>Non si usano insetticidi e non serve isolare a lungo gli ambienti: meno disagi per te e la tua famiglia.</p>
     <ul class="checks">
       <li>Intervento in loco, senza smontare</li>
-      <li>Metodo brevettato C.I.A.R.T.</li>
+      <li>Adatto anche ad arredi sacri e strutture storiche</li>
       <li>Nessun residuo chimico in casa</li>
       <li>Certificato di garanzia personalizzato</li>
     </ul>
@@ -697,7 +695,6 @@ page("/chi-siamo/", "Chi siamo: la famiglia Rossitti, falegnami dal 1949 | Tolme
       <li><b>1949</b>Nasce la falegnameria a Trava di Lauco, con un amore sincero per i legni della Carnia.</li>
       <li><b>Seconda generazione</b>La passione passa ai figli. Giuseppe porta in azienda la liuteria.</li>
       <li><b>1991</b>Un violino Rossitti è selezionato al Concorso internazionale Stradivari.</li>
-      <li><b>2007</b>Diventiamo centro autorizzato C.I.A.R.T. per i trattamenti antitarlo.</li>
       <li><b>Oggi</b>La terza generazione lavora nel nuovo laboratorio e showroom di Tolmezzo, località Pissebus.</li>
     </ol>
   </div>
