@@ -1,0 +1,4 @@
+# ===== landing.restaurotecnologico.it =====
+# Unico file nella root del sottodominio: tutto va alla pagina antitarlo.
+RewriteEngine On
+RewriteRule ^.*$ https://www.fratellirossitti.com/antitarlo/ [R=301,L]

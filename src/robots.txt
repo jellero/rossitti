@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /invia.php
+Disallow: /grazie/
+
+Sitemap: https://www.fratellirossitti.com/sitemap.xml

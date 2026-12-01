@@ -1,0 +1,15 @@
+# ===== restaurotecnologico.it =====
+# Da mettere come UNICO file nella root del dominio restaurotecnologico.it
+# (al posto del vecchio Drupal). Ogni pagina punta alla sua equivalente.
+RewriteEngine On
+
+RewriteRule ^tecnologia-microonde/?$        https://www.fratellirossitti.com/antitarlo/microonde/ [R=301,L,NC]
+RewriteRule ^disinfestazione-aerotermica/?$ https://www.fratellirossitti.com/antitarlo/aerotermico-travi/ [R=301,L,NC]
+RewriteRule ^anossia/?$                     https://www.fratellirossitti.com/antitarlo/anossia-veloxy/ [R=301,L,NC]
+RewriteRule ^impregnazione/?$               https://www.fratellirossitti.com/antitarlo/impregnazione/ [R=301,L,NC]
+RewriteRule ^restauro/?$                    https://www.fratellirossitti.com/restauro/ [R=301,L,NC]
+RewriteRule ^chi-siamo-fratelli-rossitti/?$ https://www.fratellirossitti.com/chi-siamo/ [R=301,L,NC]
+RewriteRule ^(preventivo|contatti)/?$       https://www.fratellirossitti.com/contatti/ [R=301,L,NC]
+RewriteRule ^portfolio/?$                   https://www.fratellirossitti.com/portfolio/ [R=301,L,NC]
+# Tutto il resto (home compresa) -> pagina antitarlo
+RewriteRule ^.*$                            https://www.fratellirossitti.com/antitarlo/ [R=301,L]

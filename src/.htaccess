@@ -1,0 +1,45 @@
+# ===== fratellirossitti.com — sito statico =====
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+RewriteEngine On
+
+# HTTPS + www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^fratellirossitti\.com$ [NC]
+RewriteRule ^(.*)$ https://www.fratellirossitti.com/$1 [R=301,L]
+
+# --- Vecchie pagine Drupal -> nuove pagine (301) ---
+RewriteRule ^(it/?)?$ / [R=301,L,NC]
+RewriteRule ^it/chi-siamo/?$ /chi-siamo/ [R=301,L,NC]
+RewriteRule ^it/come-lavoriamo/?$ /chi-siamo/ [R=301,L,NC]
+RewriteRule ^it/(arredo|arredi-su-misura)/?$ /arredamento-su-misura/ [R=301,L,NC]
+RewriteRule ^it/(restauro|restauro-e)/?$ /restauro/ [R=301,L,NC]
+RewriteRule ^it/(liuteria|costruzione-e-restauro)/?$ /liuteria/ [R=301,L,NC]
+RewriteRule ^it/(ebanisteria|ebanisteria-intarsio)/?$ /ebanisteria-intarsio/ [R=301,L,NC]
+RewriteRule ^it/portfolio(/.*)?$ /portfolio/ [R=301,L,NC]
+RewriteRule ^it/dicono-di-noi(/.*)?$ /chi-siamo/ [R=301,L,NC]
+RewriteRule ^it/contatti/?$ /contatti/ [R=301,L,NC]
+RewriteRule ^it/node/.*$ / [R=301,L,NC]
+# Versioni inglese e tedesca: per ora alla home (vedi nota nel README)
+RewriteRule ^(en|de)(/.*)?$ / [R=301,L,NC]
+# Vecchi file Drupal (immagini linkate da altri siti) -> home
+RewriteRule ^(user|node|admin)(/.*)?$ / [R=301,L,NC]
+
+# Cache dei file statici
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
