@@ -222,7 +222,7 @@ NOTIZIE = [
              ("h", "Cera e cura della superficie"),
              "Una finitura sana, a cera o a gommalacca, chiude i pori del legno e rende più difficile la deposizione delle uova. Non è una protezione assoluta, ma aiuta.",
              ("h", "Dopo il trattamento"),
-             "Ogni nostro intervento è accompagnato da un certificato di garanzia personalizzato. Se il mobile ha bisogno di essere consolidato o rifinito, possiamo occuparci anche del <a href=\"/restauro/\">restauro</a>.",
+             "Ogni nostro intervento è accompagnato da un certificato di garanzia di due anni. Se il mobile ha bisogno di essere consolidato o rifinito, possiamo occuparci anche del <a href=\"/restauro/\">restauro</a>.",
          ]),
     dict(slug="materiis-artigianato-carnia", old="materiis-esperienze-artistiche-dell%E2%80%99artigianato-locale-carnia", tipo="eventi", data="2024-09-05",
          title="Materiis: artisti in residenza nella nostra bottega",

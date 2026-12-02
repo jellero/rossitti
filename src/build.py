@@ -60,6 +60,8 @@ def img(path):
     """URL dell'immagine: vecchio sito in anteprima, /img/ in produzione."""
     if path.startswith("http"):
         return path
+    if path.startswith("local:"):
+        return "/img/" + path[6:]
     USED[path] = local_name(path)
     if PREVIEW:
         return OLD + urllib.parse.quote(path)
@@ -398,7 +400,7 @@ def page(path, title, desc, body, ld=None, og_img=None):
 TECH = [
     ("/antitarlo/microonde/", "Mobili e oggetti", "Microonde", "Q30A8664 copia.jpg",
      "Il sistema più rapido per liberare dai tarli mobili, cornici e sculture, nella nostra camera in bottega."),
-    ("/antitarlo/aerotermico-travi/", "Travi e strutture", "Aerotermico", "accatastati-ridotta.jpg",
+    ("/antitarlo/aerotermico-travi/", "Travi e strutture", "Aerotermico", "local:aerotermico-tetto-telo.jpg",
      "Calore controllato per travi, tetti, solai, scale e pavimenti. Portiamo l'impianto da voi, senza smontare."),
     ("/antitarlo/anossia-veloxy/", "Opere d'arte", "Anossia VELOXY®", "img-liuteria/lavorazioneviolino4.jpg",
      "Ossigeno sotto lo 0,2%: per quadri, carta, tessuti, pelle e cuoio. Nessun calore, nessun residuo."),
@@ -522,6 +524,25 @@ page("/", "Fratelli Rossitti | Falegnami, restauro e antitarlo in Carnia dal 194
 {cta()}
 """)
 
+def termo_block(tone="s-dark"):
+    figs = "".join(
+        f'<figure class="termo reveal"><img src="{img("local:" + f)}" alt="{a}" loading="lazy"><figcaption>{c}</figcaption></figure>'
+        for f, a, c in [
+            ("termo-mobile.jpg", "Immagine termica di un mobile durante il trattamento", "Un mobile durante il trattamento: il calore copre tutta la struttura, piedi e cornici compresi."),
+            ("aerotermico-pavimento.jpg", "Impianti ad aria calda su un pavimento in parquet con sovrapposizione termica", "Impianti ad aria calda su un parquet, in una casa abitata: la termocamera mostra dove arriva il calore."),
+            ("termo-pannello.jpg", "Controllo termografico di un pannello", "Controllo termografico di un pannello: le fasce chiare sono le zone più calde."),
+            ("termo-pianoforte.jpg", "Controllo termografico su un pianoforte", "Anche gli strumenti si controllano punto per punto: qui un pianoforte."),
+        ])
+    return f"""
+<section class="{tone}"><div class="wrap">
+  <div class="split" style="align-items:end;margin-bottom:48px">
+    <div class="reveal"><span class="kicker">Il calore, misurato</span><h2>Non ci fidiamo dell'occhio: <em>usiamo la termocamera</em></h2></div>
+    <div class="reveal"><p class="lead">La regola dei trattamenti a calore è una sola: la temperatura letale deve arrivare ovunque ci siano larve, anche negli angoli e nelle parti più spesse.</p><p>Per questo durante gli interventi controlliamo le temperature con la termocamera. I colori chiari indicano le zone più calde, quelli scuri le più fredde: se una zona resta indietro, lo vediamo e interveniamo.</p></div>
+  </div>
+  <div class="termos">{figs}</div>
+</div></section>"""
+
+
 # ANTITARLO (commerciale) ------------------------------------------------------
 faq_html, faq_ld = faq_block([
     ("Quanto costa un trattamento antitarlo?", "Dipende da cosa va trattato: per un mobile contano dimensioni e stato; per travi e solai contano i metri, la sezione del legno e l'accessibilità. Mandaci foto e misure dal <a href=\"/contatti/\">modulo</a>: ti diamo una prima valutazione e, per le strutture, fissiamo un sopralluogo."),
@@ -531,7 +552,7 @@ faq_html, faq_ld = faq_block([
     ("Il trattamento rovina il legno, la vernice, le dorature?", "La tecnologia viene scelta proprio per non alterare il manufatto: per i materiali delicati al calore usiamo l'anossia. Se il pezzo è già indebolito dai tarli possiamo consolidarlo e restaurarlo."),
     ("I tarli possono tornare?", "Il trattamento elimina gli insetti presenti in tutte le fasi di vita. Un legno disinfestato però non è immune per sempre: per le strutture consigliamo l'impregnazione e per i mobili qualche attenzione all'umidità (trovi tutto nella pagina sulla <a href=\"/antitarlo/sapere/prevenzione/\">prevenzione</a>)."),
     ("In che zona lavorate?", "La bottega è a Tolmezzo (UD). Lavoriamo in Carnia, in provincia di Udine, in tutto il Friuli Venezia Giulia e nel Nord-Est."),
-    ("Rilasciate una garanzia?", "Sì: ogni intervento è accompagnato da un certificato di garanzia personalizzato che documenta il trattamento dall'inizio alla fine."),
+    ("Rilasciate una garanzia?", "Sì: ogni trattamento è accompagnato da un certificato di garanzia valido due anni dalla fine del lavoro, che copre la riuscita della disinfestazione e la protezione da nuove infestazioni. In più c'è un servizio di assistenza gratuito che ti ricorda le manutenzioni."),
 ])
 page("/antitarlo/", "Trattamento antitarlo senza chimica in Friuli | Mobili, travi, opere | Fratelli Rossitti",
      "Hai i tarli in un mobile, nelle travi o in un'opera d'arte? Li eliminiamo senza insetticidi: microonde, aria calda, anossia VELOXY®. Bottega a Tolmezzo, interventi in Carnia, Friuli e Nord-Est.",
@@ -555,7 +576,7 @@ page("/antitarlo/", "Trattamento antitarlo senza chimica in Friuli | Mobili, tra
 </div>
 <div class="problems">
   <a class="problem" href="/antitarlo/microonde/"><img src="{img('credenza liberty (4).jpg')}" alt="" loading="lazy"><div><span class="hand">mobili e oggetti</span><h3>Un mobile con fori e polvere</h3><p>Comò, credenze, sedie, cornici, sculture. Lo trattiamo nella camera a microonde in bottega.</p><span class="go">Microonde →</span></div></a>
-  <a class="problem" href="/antitarlo/aerotermico-travi/"><img src="{img('accatastati-ridotta.jpg')}" alt="" loading="lazy"><div><span class="hand">travi e strutture</span><h3>Travi, tetto, solaio, pavimento</h3><p>Portiamo da te l'impianto ad aria calda: niente smontaggi, niente chimica in casa.</p><span class="go">Aria calda →</span></div></a>
+  <a class="problem" href="/antitarlo/aerotermico-travi/"><img src="{img('local:aerotermico-tetto-telo.jpg')}" alt="" loading="lazy"><div><span class="hand">travi e strutture</span><h3>Travi, tetto, solaio, pavimento</h3><p>Portiamo da te l'impianto ad aria calda: niente smontaggi, niente chimica in casa.</p><span class="go">Aria calda →</span></div></a>
   <a class="problem" href="/antitarlo/anossia-veloxy/"><img src="{img('img-liuteria/lavorazioneviolino4.jpg')}" alt="" loading="lazy"><div><span class="hand">opere delicate</span><h3>Quadri, carta, tessuti, dorature</h3><p>Per ciò che non sopporta il calore: anossia controllata VELOXY®, ossigeno sotto lo 0,2%.</p><span class="go">Anossia →</span></div></a>
 </div></section>
 
@@ -576,24 +597,31 @@ page("/antitarlo/", "Trattamento antitarlo senza chimica in Friuli | Mobili, tra
   </div>
 </div></section>
 
+{termo_block("s-paper2")}
 <section class="s-dark"><div class="wrap">
   <div class="head reveal"><span class="kicker">Come lavoriamo</span><h2>Dalla foto al <em>certificato</em></h2></div>
   <div class="steps steps-4">
     <div class="step reveal"><h3>Ci scrivi</h3><p>Due righe e qualche foto dei fori e della polvere. Spesso basta per una prima valutazione.</p></div>
     <div class="step reveal"><h3>Diagnosi</h3><p>Capiamo che insetto è, se l'attacco è attivo e in che ambiente vive il legno. Per le strutture, sopralluogo.</p></div>
     <div class="step reveal"><h3>Trattamento</h3><p>In bottega o sul posto, con la tecnologia giusta per quel legno. Senza insetticidi.</p></div>
-    <div class="step reveal"><h3>Garanzia</h3><p>Certificato personalizzato e, se serve, restauro o impregnazione preventiva.</p></div>
+    <div class="step reveal"><h3>Garanzia</h3><p>Certificato di garanzia di due anni, assistenza gratuita e, se serve, restauro o impregnazione.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <div class="guarantee reveal">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/><path d="M38 61l15 15 30-32" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="split reveal">
     <div>
       <span class="kicker">Garanzia</span>
-      <h2>Un certificato, <em>non una promessa</em></h2>
-      <p>Ogni intervento è accompagnato da un certificato di garanzia personalizzato che documenta il trattamento eseguito, dall'inizio alla fine. È una prova concreta del lavoro e della tua tranquillità.</p>
+      <h2>Due anni di garanzia, <em>per iscritto</em></h2>
+      <p class="lead">Ogni trattamento è accompagnato da un certificato di garanzia valido <b>due anni</b> dalla data di completamento del lavoro.</p>
+      <ul class="checks">
+        <li><b>Cosa copre</b>: la riuscita della disinfestazione, il mantenimento dello stato di assenza di infestanti e la protezione da ulteriori infestazioni incrociate</li>
+        <li><b>Cosa ti chiediamo</b>: conservare il bene in un ambiente salubre e idoneo e fare le manutenzioni periodiche che ti indichiamo</li>
+        <li><b>Servizio assistenza gratuito</b>: ti accompagniamo nel tempo e ti ricordiamo noi le scadenze della manutenzione ordinaria</li>
+      </ul>
+      <p class="hand">non una promessa: un documento</p>
     </div>
+    <figure class="cert-preview"><img src="{img('local:certificato-garanzia.jpg')}" alt="Fac-simile del certificato di garanzia di due anni" loading="lazy"><figcaption>Fac-simile del certificato</figcaption></figure>
   </div>
 </div></section>
 
@@ -646,6 +674,7 @@ page("/antitarlo/", "Trattamento antitarlo senza chimica in Friuli | Mobili, tra
 """, faq_ld)
 
 ANTI = ("/antitarlo/", "Antitarlo")
+
 
 
 
@@ -747,6 +776,8 @@ TECH_EXTRA["/antitarlo/impregnazione/"] = tech_extra(
 
 def tech_page(path, title, desc, kicker, h1, lead, hero, body, cta_args=()):
     extra, ld = TECH_EXTRA.get(path, ("", None))
+    if path in ("/antitarlo/microonde/", "/antitarlo/aerotermico-travi/"):
+        extra = termo_block("") + extra
     page(path, title, desc, phero(kicker, h1, lead, hero, [ANTI, (None, kicker.split(" · ")[-1])]) + body + extra + cta(*cta_args), ld)
 
 
@@ -761,7 +792,7 @@ tech_page("/antitarlo/microonde/", "Antitarlo a microonde per mobili antichi | F
     <h2>Calore dall'interno, <em>senza chimica</em></h2>
     <p>Il manufatto entra nella nostra camera a microonde, in funzione in bottega dal 2007. Le microonde riscaldano il legno in profondità fino a una temperatura letale per gli insetti xilofagi, in ogni fase della loro vita: uova, larve e adulti.</p>
     <p>Il legno resta integro nelle sue caratteristiche strutturali ed estetiche. La camera accoglie manufatti lignei e tessili di forme e dimensioni diverse.</p>
-    <ul class="checks"><li>Nessun prodotto chimico, nessun odore</li><li>Tempi rapidi e certi</li><li>Certificato di garanzia personalizzato</li><li>Restauro del pezzo dopo il trattamento, se serve</li></ul>
+    <ul class="checks"><li>Nessun prodotto chimico, nessun odore</li><li>Tempi rapidi e certi</li><li>Garanzia scritta di due anni e assistenza gratuita</li><li>Restauro del pezzo dopo il trattamento, se serve</li></ul>
   </div>
   <div class="split-media reveal"><img src="{img('ridmicroondeportfolio (9)A.jpg')}" alt="Un mobile viene preparato per il trattamento a microonde" loading="lazy"></div>
 </div></section>
@@ -775,16 +806,16 @@ tech_page("/antitarlo/aerotermico-travi/", "Tarli nelle travi: trattamento aerot
           "Disinfestazione dai tarli di travi, tetti, solai, scale e pavimenti con il sistema aerotermico, direttamente in casa e senza prodotti chimici. Carnia, Friuli e Nord-Est.",
           "Antitarlo · Aerotermico", "Tarli nelle travi? Li fermiamo <em>sul posto</em>",
           "Per le strutture che non si possono spostare: travi, tetti, solai, ringhiere, scale, pavimenti, pareti e arredi sacri.",
-          "accatastati-ridotta.jpg", f"""
+          "local:aerotermico-tetto-telo.jpg", f"""
 <section><div class="wrap split">
   <div class="reveal">
     <span class="kicker">Come funziona</span>
     <h2>Il calore arriva <em>dove serve</em></h2>
     <p>Portiamo l'impianto direttamente da voi. Aria calda controllata viene indirizzata sulla struttura e il calore penetra nel legno fino a eliminare i tarli in tutte le fasi del loro ciclo vitale.</p>
     <p>Non si usano insetticidi e non servono lunghi isolamenti degli ambienti: meno disagi per voi e per la vostra famiglia.</p>
-    <ul class="checks"><li>Intervento in loco, senza smontare</li><li>Nessun residuo chimico in casa</li><li>Adatto anche a strutture storiche e arredi sacri</li><li>Certificato di garanzia personalizzato</li></ul>
+    <ul class="checks"><li>Intervento in loco, senza smontare</li><li>Nessun residuo chimico in casa</li><li>Adatto anche a strutture storiche e arredi sacri</li><li>Garanzia scritta di due anni e assistenza gratuita</li></ul>
   </div>
-  <div class="split-media reveal"><img src="{img('legno-numerato-ridotta.jpg')}" alt="Tavole di legno numerate in bottega" loading="lazy"></div>
+  <div class="split-media reveal"><img src="{img('local:aerotermico-tetto-telo.jpg')}" alt="Tetto avvolto dal telo con i tubi dell'impianto ad aria calda" loading="lazy"><span class="tagline">Un tetto in trattamento: il telo trattiene il calore portato dai tubi</span></div>
 </div></section>
 <section class="s-dark"><div class="wrap split">
   <div class="reveal"><span class="kicker">E dopo?</span><h2>Proteggere le travi <em>nel tempo</em></h2></div>
@@ -1434,8 +1465,9 @@ def write():
         shutil.copy(ROOT / "style.css", DIST / "style.css")
         (DIST / ".nojekyll").write_text("", encoding="utf-8")
         (DIST / "img").mkdir(exist_ok=True)
-        for x in (ROOT / "img-wm").glob("*.jpg"):
-            shutil.copy(x, DIST / "img" / x.name)
+        for d in ("img-wm", "img-local"):
+            for x in (ROOT / d).glob("*.jpg"):
+                shutil.copy(x, DIST / "img" / x.name)
         print(f"{len(PAGES)} pagine scritte nella root del repo (GitHub Pages), {len(USED)} immagini")
         return
     DIST.mkdir(parents=True, exist_ok=True)
@@ -1451,8 +1483,9 @@ def write():
     if (ROOT / "img").exists():
         shutil.copytree(ROOT / "img", DIST / "img")
     (DIST / "img").mkdir(exist_ok=True)
-    for x in (ROOT / "img-wm").glob("*.jpg"):
-        shutil.copy(x, DIST / "img" / x.name)
+    for d in ("img-wm", "img-local"):
+        for x in (ROOT / d).glob("*.jpg"):
+            shutil.copy(x, DIST / "img" / x.name)
     urls = [p for p in PAGES if not p.endswith(".html") and p not in ("/grazie/", "/privacy/")]
     sm = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{date.today()}</lastmod></url>" for u in urls)
     (DIST / "sitemap.xml").write_text(

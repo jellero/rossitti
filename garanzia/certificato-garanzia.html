@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Certificato di garanzia – Fratelli Rossitti</title>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:300,300i,400,400i,500|source-sans-3:400,600,700|caveat:600&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Source Sans 3", sans-serif; color: #2a1d14; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 210mm; height: 297mm; position: relative; overflow: hidden;
+    background: #f7f0e3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .frame { position: absolute; inset: 9mm; border: 1.4pt solid #a3191f; }
+  .frame::before { content: ""; position: absolute; inset: 2.2mm; border: .5pt solid #a3191f; }
+  .corner { position: absolute; width: 14mm; height: 14mm; border-color: #a3191f; border-style: solid; }
+  .c1 { top: 5.5mm; left: 5.5mm; border-width: 2pt 0 0 2pt; } .c2 { top: 5.5mm; right: 5.5mm; border-width: 2pt 2pt 0 0; }
+  .c3 { bottom: 5.5mm; left: 5.5mm; border-width: 0 0 2pt 2pt; } .c4 { bottom: 5.5mm; right: 5.5mm; border-width: 0 2pt 2pt 0; }
+  .inner { position: absolute; inset: 17mm 20mm 17mm; display: flex; flex-direction: column; }
+  header { text-align: center; }
+  header img { height: 21mm; }
+  .tagline { margin-top: 3mm; font-size: 7pt; letter-spacing: .24em; text-transform: uppercase; color: #8b5a36; font-weight: 700; }
+  .rule { display: flex; align-items: center; gap: 4mm; margin: 4mm auto 0; width: 80%; color: #a3191f; }
+  .rule::before, .rule::after { content: ""; flex: 1; height: .6pt; background: currentColor; }
+  .rule span { font-family: Fraunces, serif; font-style: italic; font-size: 10pt; }
+  h1 { font-family: Fraunces, serif; font-weight: 400; color: #a3191f; text-align: center; font-size: 36pt; line-height: 1; margin: 5mm 0 0; letter-spacing: -.01em; }
+  h1 em { display: block; font-size: 15pt; font-style: italic; font-weight: 300; color: #2a1d14; margin-top: 3mm; letter-spacing: 0; }
+  .seal { position: absolute; right: -3mm; top: -3mm; width: 31mm; height: 31mm; transform: rotate(12deg); }
+  .seal text { font-family: "Source Sans 3"; font-size: 7.6px; letter-spacing: 2.6px; font-weight: 700; fill: #a3191f; text-transform: uppercase; }
+  .seal .big { font-family: Fraunces; font-size: 34px; letter-spacing: 0; font-weight: 400; }
+  .seal .small { font-size: 8px; letter-spacing: 3px; }
+  .lead { text-align: center; font-family: Fraunces, serif; font-size: 11pt; line-height: 1.45; margin: 5mm 8mm 0; }
+  .lead b { color: #a3191f; font-weight: 500; }
+  .fields { margin-top: 6mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 9mm; }
+  .field { border-bottom: .6pt solid #8b5a36; padding-bottom: 1.2mm; min-height: 10.5mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 6.8pt; letter-spacing: .2em; text-transform: uppercase; color: #8b5a36; font-weight: 700; }
+  .opts { display: flex; gap: 6mm; font-size: 9.5pt; padding-top: 1.5mm; }
+  .opts span::before { content: ""; display: inline-block; width: 3mm; height: 3mm; border: .7pt solid #2a1d14; margin-right: 1.6mm; vertical-align: -.4mm; }
+  .cols { margin-top: 6mm; display: grid; grid-template-columns: 1.15fr 1fr; gap: 8mm; font-size: 8.6pt; line-height: 1.5; }
+  .cols h2 { font-family: Fraunces, serif; font-weight: 500; color: #a3191f; font-size: 11pt; margin: 0 0 1.5mm; }
+  .cols p { margin: 0 0 2mm; }
+  .cols ul { margin: 0; padding-left: 4mm; }
+  .cols li { margin-bottom: 1mm; }
+  .assist { background: #fffaf2; border-left: 2pt solid #a3191f; padding: 3.5mm 4mm; }
+  .assist .hand { font-family: Caveat, cursive; font-size: 14pt; color: #a3191f; line-height: 1; display: block; margin-bottom: 1mm; }
+  .sign { margin-top: auto; padding-top: 6mm; display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; align-items: end; }
+  .sign .field { min-height: 15mm; }
+  footer { margin-top: 5mm; text-align: center; font-size: 7.4pt; color: #6a5646; line-height: 1.5; }
+  footer b { color: #2a1d14; }
+  .num { position: absolute; left: 0; top: 0; font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; color: #8b5a36; font-weight: 700; }
+  .num i { font-style: normal; display: inline-block; width: 26mm; border-bottom: .6pt solid #8b5a36; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="frame"></div>
+  <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+
+  <div class="inner">
+    <div class="num">Certificato n. <i>&nbsp;</i></div>
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="c" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+      <circle cx="60" cy="60" r="57" fill="none" stroke="#a3191f" stroke-width="1.4"/>
+      <circle cx="60" cy="60" r="38" fill="none" stroke="#a3191f" stroke-width=".7" stroke-dasharray="2 2.4"/>
+      <text><textPath href="#c">Garanzia · Fratelli Rossitti · Tolmezzo ·</textPath></text>
+      <text class="big" x="60" y="66" text-anchor="middle">2</text>
+      <text class="small" x="60" y="80" text-anchor="middle">anni</text>
+    </svg>
+
+    <header>
+      <img src="https://www.fratellirossitti.com/sites/default/files/logo.png" alt="Fratelli Rossitti">
+      <div class="tagline">Restauro · Disinfestazione tecnologica · Arredo su misura · Liuteria</div>
+    </header>
+
+    <div class="rule"><span>dal 1949</span></div>
+
+    <h1>Certificato di garanzia<em>trattamento antitarlo · validità due anni</em></h1>
+
+    <p class="lead">La ditta <b>ROSSITTI GIOBATTA f.lli snc</b> di Tolmezzo certifica di aver eseguito il trattamento di disinfestazione sotto descritto e ne garantisce la riuscita per <b>due anni</b> dalla data di completamento del lavoro.</p>
+
+    <div class="fields">
+      <div class="field full"><label>Cliente</label></div>
+      <div class="field full"><label>Manufatto trattato</label></div>
+      <div class="field"><label>Luogo dell'intervento</label></div>
+      <div class="field"><label>Insetto individuato</label></div>
+      <div class="field full"><label>Tecnologia impiegata</label>
+        <div class="opts"><span>Microonde</span><span>Aria calda</span><span>Anossia VELOXY®</span><span>Impregnazione</span></div></div>
+      <div class="field"><label>Data di completamento</label></div>
+      <div class="field"><label>Valida fino al</label></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h2>Cosa copre</h2>
+        <p>La garanzia riguarda la riuscita della disinfestazione, il mantenimento dello stato di assenza di infestanti e la protezione da ulteriori infestazioni incrociate.</p>
+        <h2 style="margin-top:3mm">Condizioni</h2>
+        <ul>
+          <li>Il bene bonificato va sottoposto alle azioni periodiche di preservazione e mantenimento indicate.</li>
+          <li>Va conservato in un ambiente salubre e idoneo, secondo le indicazioni consigliate.</li>
+        </ul>
+      </div>
+      <div class="assist">
+        <span class="hand">sempre al vostro fianco</span>
+        <h2>Servizio assistenza gratuito</h2>
+        <p>Vi accompagniamo nella tutela dei vostri beni nel tempo, ricordandovi le scadenze degli interventi di ordinaria manutenzione.</p>
+      </div>
+    </div>
+
+    <div class="sign">
+      <div class="field"><label>Luogo e data</label></div>
+      <div class="field"><label>Timbro e firma</label></div>
+    </div>
+
+    <footer>
+      <b>ROSSITTI GIOBATTA f.lli snc</b> di Rossitti Mauro &amp; C. · Via Grialba, 39 · 33028 Tolmezzo (UD)<br>
+      Tel. 0433 2650 · info@fratellirossitti.com · P.IVA 00256490301 · <b>www.fratellirossitti.com</b>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

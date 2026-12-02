@@ -586,3 +586,17 @@ sup a { text-decoration: none; font-weight: 700; font-size: .75em; }
   .topstrip .wrap { min-height: 34px; }
   .contact-split > div { order: -1; }
 }
+
+/* Termocamera */
+.termos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.termo { margin: 0; }
+.termo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #111; }
+.termo figcaption { font-size: .9rem; padding-top: 10px; line-height: 1.45; }
+.s-dark .termo figcaption { color: #cdb9a2; }
+.s-paper2 .termo figcaption { color: var(--ink-2); }
+@media (max-width: 960px) { .termos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .termos { grid-template-columns: 1fr; } }
+.cert-preview { margin: 0; justify-self: center; max-width: 420px; transform: rotate(2deg); }
+.cert-preview img { width: 100%; box-shadow: 0 24px 50px rgba(36,23,15,.25); }
+.cert-preview figcaption { text-align: center; font-family: var(--hand); font-size: 1.3rem; color: var(--ink-2); margin-top: 12px; }
+section:not(.s-dark):not(.s-paper2) .termo figcaption { color: var(--ink-2); }
