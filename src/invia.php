@@ -2,6 +2,14 @@
 // Riceve il modulo di /contatti/ e lo inoltra via email con le foto allegate.
 // Richiede PHP con mail() funzionante sull'hosting (lo stesso che oggi fa girare Drupal).
 
+ini_set('display_errors', '0');
+if (!function_exists('mb_substr')) {
+    function mb_substr($s, $start, $len = null) {
+        preg_match_all('/./us', (string)$s, $m);
+        return implode('', array_slice($m[0], $start, $len));
+    }
+}
+
 const DESTINATARIO = 'info@fratellirossitti.com';
 const MITTENTE     = 'sito@fratellirossitti.com';   // deve essere un indirizzo del dominio
 const MAX_FOTO     = 5;
@@ -35,11 +43,11 @@ $testo = "Nuova richiesta dal sito\n\n"
 $allegati = [];
 $totale = 0;
 if (!empty($_FILES['foto']['name'][0])) {
-    $finfo = new finfo(FILEINFO_MIME_TYPE);
     foreach ($_FILES['foto']['tmp_name'] as $i => $tmp) {
         if (count($allegati) >= MAX_FOTO) break;
         if ($_FILES['foto']['error'][$i] !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) continue;
-        $mime = $finfo->file($tmp);
+        $info = @getimagesize($tmp);
+        $mime = $info['mime'] ?? '';
         if (!in_array($mime, ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'], true)) continue;
         $totale += filesize($tmp);
         if ($totale > MAX_BYTES) break;

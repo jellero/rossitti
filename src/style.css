@@ -712,3 +712,4 @@ section:not(.s-dark):not(.s-paper2) .termo figcaption { color: var(--ink-2); }
 .guide-figs .credit { display: block; font-style: normal; }
 @media (max-width: 560px) { .guide-figs.n2 { grid-template-columns: 1fr; } }
 .hero-cta { margin-top: 1.4em; }
+.form-err { background: #fbebeb; border-left: 4px solid var(--rosso); padding: 16px 20px; margin-bottom: 18px; }

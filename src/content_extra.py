@@ -136,7 +136,7 @@ INTARSI_IMGS = [("img-ebanisteria/intarsio-1.jpg", "Sedia intarsiata per il Giub
 
 # ------------------------------------------------------------------ COLLABORAZIONI
 PARTNER = [
-    ("Asquadra", "https://fratellirossitti.com/Asquadra_logo_400x300px.png", None, "Rete di imprese artigiane per l'arredo"),
+    ("Asquadra", "local:asquadra.png", None, "Rete di imprese artigiane per l'arredo"),
     ("Full Metal", "fullmetal.png", "http://www.full-metal.it/", "Tavoli in legno e acciaio Cjarisâr e Noiâr, Violet"),
     ("Casanova e Delfabbro", "casanova logo_0.png", "https://www.casanovaedelfabbro.it/", None),
     ("Borchia Marmi", "Borchia logo_0.png", "https://www.borchiamarmi.com", None),

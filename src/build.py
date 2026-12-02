@@ -26,7 +26,7 @@ from content import (ATTESTATI, CATEGORIE, ESSENZE, NOTIZIE, PORTFOLIO, STORIA,
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT.parent / "dist"
 PAGES_MODE = "--pages" in sys.argv
-PREVIEW = "--preview" in sys.argv or PAGES_MODE
+PREVIEW = "--preview" in sys.argv
 BASE = "/rossitti" if PAGES_MODE else ""
 if PAGES_MODE:
     DIST = ROOT.parent
@@ -1719,6 +1719,9 @@ page("/contatti/", "Contatti e preventivi | Fratelli Rossitti, Tolmezzo (UD)",
            "Raccontaci cosa devi trattare o realizzare. Con qualche foto possiamo già darti una prima valutazione.",
            "castellerio_0.jpg", [(None, "Contatti")]) + f"""
 <section><div class="wrap split contact-split" style="align-items:start">
+  <div>
+  <div class="form-err" id="form-err" hidden><b>La richiesta non è partita.</b> Controlla di aver compilato nome, email valida, messaggio e consenso privacy, poi riprova. Se il problema continua scrivici su WhatsApp o chiama allo {BIZ['tel']}.</div>
+  <script>if(/[?&]errore=1/.test(location.search))document.getElementById('form-err').hidden=false;</script>
   <form class="form reveal" action="/invia.php" method="post" enctype="multipart/form-data">
     <div class="row">
       <div class="field"><label for="nome">Nome e cognome</label><input id="nome" name="nome" required autocomplete="name"></div>
@@ -1741,6 +1744,7 @@ page("/contatti/", "Contatti e preventivi | Fratelli Rossitti, Tolmezzo (UD)",
     <div class="field"><label class="consent"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="/privacy/">informativa privacy</a> e acconsento al trattamento dei dati per ricevere una risposta.</span></label></div>
     <button class="btn btn-red" type="submit">Invia la richiesta</button>
   </form>
+  </div>
   <div class="reveal">
     <div class="wa-box"><span class="hand">il modo più veloce</span><h3>Mandaci le foto su WhatsApp</h3><p>Fotografa i fori, la polvere, il mobile o lo spazio da arredare e scrivici due righe: ti rispondiamo appena possibile.</p>{wa_btn("generico", "Scrivi su WhatsApp")}</div>
     <ul class="contact-list">
@@ -1795,10 +1799,12 @@ def write():
         shutil.copy(ROOT / "style.css", DIST / "style.css")
         for f in ("favicon.png", "apple-touch-icon.png"):
             shutil.copy(ROOT / f, DIST / f)
+        if (ROOT / "img").exists():
+            shutil.copytree(ROOT / "img", DIST / "img", dirs_exist_ok=True)
         (DIST / ".nojekyll").write_text("", encoding="utf-8")
         (DIST / "img").mkdir(exist_ok=True)
         for d in ("img-wm", "img-local"):
-            for x in (ROOT / d).glob("*.jpg"):
+            for x in list((ROOT / d).glob("*.jpg")) + list((ROOT / d).glob("*.png")):
                 shutil.copy(x, DIST / "img" / x.name)
         print(f"{len(PAGES)} pagine scritte nella root del repo (GitHub Pages), {len(USED)} immagini")
         return
@@ -1816,7 +1822,7 @@ def write():
         shutil.copytree(ROOT / "img", DIST / "img")
     (DIST / "img").mkdir(exist_ok=True)
     for d in ("img-wm", "img-local"):
-        for x in (ROOT / d).glob("*.jpg"):
+        for x in list((ROOT / d).glob("*.jpg")) + list((ROOT / d).glob("*.png")):
             shutil.copy(x, DIST / "img" / x.name)
     urls = [p for p in PAGES if not p.endswith(".html") and p not in ("/grazie/", "/privacy/")]
     sm = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{date.today()}</lastmod></url>" for u in urls)
