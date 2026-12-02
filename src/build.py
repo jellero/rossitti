@@ -225,6 +225,9 @@ SCRIPT = """<script>
     els.forEach(function(e){io.observe(e);});
     setTimeout(function(){if(!document.querySelector('.reveal.in'))els.forEach(function(e){e.classList.add('in');});},2500);
   } else els.forEach(function(e){e.classList.add('in');});
+  var tlb=document.getElementById('timeline');
+  if(tlb){document.querySelectorAll('.tl-btn').forEach(function(b){b.addEventListener('click',function(){tlb.scrollBy({left:+b.dataset.dir*tlb.clientWidth*0.8,behavior:'smooth'});});});
+    var upd=function(){var bs=document.querySelectorAll('.tl-btn');bs[0].disabled=tlb.scrollLeft<5;bs[1].disabled=tlb.scrollLeft+tlb.clientWidth>=tlb.scrollWidth-5;};tlb.addEventListener('scroll',upd);upd();}
   document.querySelectorAll('.filters button').forEach(function(b){
     b.addEventListener('click',function(){
       var c=b.dataset.cat;
@@ -366,6 +369,14 @@ def render_body(blocks):
             out.append(f"<blockquote>{b}</blockquote>" if b.startswith("«") else f"<p>{b}</p>")
         elif b[0] == "h":
             out.append(f"<h2>{b[1]}</h2>")
+        elif b[0] in ("img", "imgs"):
+            from content_sapere import FOTO as _F
+            items = [(b[1], b[2])] if b[0] == "img" else b[1]
+            figs = "".join(
+                f'<figure><img src="/img/wm-{k}.jpg" alt="{escape(c)}" loading="lazy"><figcaption>{c}'
+                f'<span class="credit">Foto: {_F[k][1]}, <a href="{_F[k][3]}" rel="noopener">{_F[k][2]}</a>, Wikimedia Commons</span></figcaption></figure>'
+                for k, c in items)
+            out.append(f'<div class="guide-figs n{len(items)}">{figs}</div>')
         elif b[0] == "ul":
             out.append("<ul>" + "".join(f"<li>{x}</li>" for x in b[1]) + "</ul>")
     return "\n".join(out)
@@ -1262,8 +1273,9 @@ page("/chi-siamo/", "La famiglia Rossitti: falegnami in Carnia dal 1949 | Tolmez
            "Da oltre settant'anni costruiamo arredi su misura, restauriamo mobili di valore, creiamo strumenti musicali e, da qualche anno, orologi in legno.",
            "insegheria-ridotta.jpg", [(None, "La famiglia")]) + f"""
 <section><div class="wrap">
-  <div class="head-row reveal"><div class="head"><span class="kicker">La storia</span><h2>Settant'anni <em>in nove fotografie</em></h2></div><span class="scroll-hint">Scorri di lato →</span></div>
-  <div class="timeline">{tl}</div>
+  <div class="head-row reveal"><div class="head"><span class="kicker">La storia</span><h2>Settant'anni <em>in nove fotografie</em></h2></div>
+    <div class="tl-nav"><button type="button" class="tl-btn" data-dir="-1" aria-label="Indietro">←</button><button type="button" class="tl-btn" data-dir="1" aria-label="Avanti">→</button></div></div>
+  <div class="timeline" id="timeline">{tl}</div>
 </div></section>
 <section class="s-dark"><div class="wrap split">
   <div class="split-media wide reveal"><img src="{img('famiglia-rossitti.jpg')}" alt="La famiglia Rossitti in bottega" loading="lazy"></div>
