@@ -417,20 +417,23 @@ def tech_cards():
 ordered = sorted(NOTIZIE, key=lambda n: n["data"] or "0000", reverse=True)
 
 # HOME -----------------------------------------------------------------------
-page("/", "Fratelli Rossitti | Falegnami, restauro e antitarlo in Carnia dal 1949",
-     "Maestri falegnami a Tolmezzo dal 1949: trattamenti antitarlo senza chimica per mobili, travi e opere d'arte, restauro di mobili antichi, arredamento su misura e liuteria.",
+page("/", "Trattamenti antitarlo senza chimica e falegnameria in Carnia dal 1949 | Fratelli Rossitti",
+     "Trattamenti antitarlo senza insetticidi per mobili, travi e opere d'arte, con due anni di garanzia. Maestri falegnami a Tolmezzo dal 1949: arredamento su misura, restauro, liuteria.",
      f"""
 <section class="hero">
   <img src="{img('img-restauro/img-restauro2.jpg')}" alt="Un falegname al banco nella bottega Rossitti di Tolmezzo" fetchpriority="high">
   <div class="wrap">
-    <span class="kicker">Tolmezzo · Carnia</span>
+    <span class="kicker">Tolmezzo · Carnia · dal 1949</span>
     <div class="hero-foot">
       <div>
         <h1>Il legno ha <em>memoria.</em> Noi ce ne prendiamo cura.</h1>
-        <p class="lead">Tre generazioni di falegnami, restauratori e liutai. Salviamo i mobili dai tarli senza chimica, restauriamo l'antico, costruiamo su misura.</p>
+        <p class="lead">Liberiamo mobili, travi e opere d'arte dai tarli <b>senza chimica</b>, con <b>due anni di garanzia</b>. E da tre generazioni costruiamo e restauriamo mobili nel legno della Carnia.</p>
         <div class="actions">
           <a class="btn btn-red" href="/antitarlo/">Ho un problema di tarli</a>
-          <a class="btn btn-white" href="/chi-siamo/">Entra in bottega</a>
+          {wa_btn("antitarlo", "Mandaci una foto")}
+        </div>
+        <div class="chips"><span>Cosa devi trattare?</span>
+          <a href="/antitarlo/microonde/">Un mobile</a><a href="/antitarlo/aerotermico-travi/">Travi e tetto</a><a href="/antitarlo/anossia-veloxy/">Un'opera d'arte</a>
         </div>
       </div>
       <div class="hero-stamp"><b>1949</b>Trava di Lauco,<br>poi Tolmezzo</div>
@@ -439,90 +442,103 @@ page("/", "Fratelli Rossitti | Falegnami, restauro e antitarlo in Carnia dal 194
   <svg class="seal" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="sealc" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><circle cx="80" cy="80" r="76" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="80" r="46" fill="none" stroke="currentColor" stroke-width=".8"/><text><textPath href="#sealc">Fratelli Rossitti · maestri falegnami · Carnia ·</textPath></text><text class="mid" x="80" y="91" text-anchor="middle">1949</text></svg>
 </section>
 
-<div class="doors">
-  <a class="door" href="/antitarlo/">
-    <img src="{img('credenza liberty (4).jpg')}" alt="" loading="lazy">
-    <div><span class="tag">Trattamenti antitarlo</span>
-      <h2>Tarli in casa? Li fermiamo senza veleni.</h2>
-      <p>Microonde per i mobili, calore per le travi, anossia per le opere d'arte. Prima la diagnosi, poi il trattamento giusto, con certificato di garanzia.</p>
-      <span class="go">Scopri i trattamenti →</span></div>
-  </a>
-  <a class="door craft" href="/portfolio/">
-    <img src="{img('img-liuteria/liutaioGiuseppe.jpg')}" alt="" loading="lazy">
-    <div><span class="tag">La bottega</span>
-      <h2>Restauro, arredo, liuteria.</h2>
-      <p>Dal comò del Settecento alla cucina in ciliegio, fino ai violini in abete di risonanza della Carnia.</p>
-      <span class="go">Guarda i lavori →</span></div>
-  </a>
-</div>
-
+<!-- 1. ANTITARLO -->
 <section class="s-tight"><div class="wrap">
-  <div class="head reveal"><span class="kicker">Cosa facciamo</span><h2>Di cosa <em>hai bisogno?</em></h2></div>
-  <div class="servizi reveal">
-    <a class="servizio big" href="/antitarlo/"><img src="{img('Q30A8716 copia.jpg')}" alt="" loading="lazy"><div><span class="tag">Il più richiesto</span><h3>Trattamenti antitarlo</h3><p>Mobili, travi, opere d'arte. Senza chimica, con garanzia.</p><span class="go">Scopri →</span></div></a>
-    <a class="servizio" href="/restauro/"><img src="{img('dopo.jpg')}" alt="" loading="lazy"><div><h3>Restauro</h3><p>Mobili antichi e arredi sacri.</p></div></a>
-    <a class="servizio" href="/arredamento-su-misura/"><img src="{img('img-arredo/cucinallapiazzetta.jpg')}" alt="" loading="lazy"><div><h3>Arredo su misura</h3><p>Cucine, librerie, portoni.</p></div></a>
-    <a class="servizio" href="/falegnameria/"><img src="{img('slide-macchine2.jpg')}" alt="" loading="lazy"><div><h3>Falegnameria</h3><p>CNC, calibratrici, verniciatura.</p></div></a>
-    <a class="servizio" href="/liuteria/"><img src="{img('img-liuteria/violinopremiato1.jpg')}" alt="" loading="lazy"><div><h3>Liuteria</h3><p>Violini in abete di risonanza.</p></div></a>
+  <div class="head-row reveal"><div class="head"><span class="kicker">Trattamenti antitarlo</span><h2>Tarli in casa? <em>Scegli cosa salvare</em></h2></div>
+  <p style="max-width:40ch;margin:0">Tre tecnologie senza insetticidi, ognuna per un tipo di legno. Prima la diagnosi, poi il trattamento giusto.</p></div>
+</div>
+<div class="problems">
+  <a class="problem" href="/antitarlo/microonde/"><img src="{img('credenza liberty (4).jpg')}" alt="" loading="lazy"><div><span class="hand">mobili e oggetti</span><h3>Un mobile con fori e polvere</h3><p>Camera a microonde in bottega: il legno si scalda dall'interno, uova e larve comprese.</p><span class="go">Microonde →</span></div></a>
+  <a class="problem" href="/antitarlo/aerotermico-travi/"><img src="{img('local:aerotermico-tetto-telo.jpg')}" alt="" loading="lazy"><div><span class="hand">travi e strutture</span><h3>Travi, tetto, solaio, pavimento</h3><p>Aria calda portata da noi, sul posto: niente smontaggi, niente chimica in casa.</p><span class="go">Aria calda →</span></div></a>
+  <a class="problem" href="/antitarlo/anossia-veloxy/"><img src="{img('img-liuteria/lavorazioneviolino4.jpg')}" alt="" loading="lazy"><div><span class="hand">opere delicate</span><h3>Quadri, carta, tessuti, dorature</h3><p>Anossia VELOXY®: ossigeno sotto lo 0,2%, nessun calore e nessun residuo.</p><span class="go">Anossia →</span></div></a>
+</div></section>
+
+<section class="s-paper2"><div class="wrap split">
+  <div class="reveal">
+    <span class="kicker">Perché fidarsi</span>
+    <h2>Il calore, misurato. <em>La garanzia, scritta.</em></h2>
+    <ul class="checks">
+      <li><b>Nessun insetticida</b>: calore e assenza di ossigeno, sicuri per persone, animali e ambiente</li>
+      <li><b>Controllo con la termocamera</b>: verifichiamo che il calore arrivi ovunque, anche nelle parti più spesse</li>
+      <li><b>Due anni di garanzia</b> su certificato, con <b>assistenza gratuita</b> per le manutenzioni</li>
+      <li><b>Siamo anche restauratori</b>: se il legno è indebolito, lo rimettiamo in sesto nella stessa bottega</li>
+    </ul>
+    <div class="actions"><a class="btn btn-red" href="/antitarlo/">Tutto sull'antitarlo</a>{wa_btn("antitarlo", "Mandaci le foto")}</div>
+  </div>
+  <div class="termo-pair reveal">
+    <img src="{img('local:termo-mobile.jpg')}" alt="Immagine termica di un mobile durante il trattamento" loading="lazy">
+    <img src="{img('local:aerotermico-pavimento.jpg')}" alt="Impianti ad aria calda su un parquet con sovrapposizione termica" loading="lazy">
+    <span class="hand">la termocamera non mente</span>
   </div>
 </div></section>
 
+<!-- 2. IMMAGINE AZIENDALE -->
 <section><div class="wrap">
   <div class="split">
     <div class="reveal">
-      <span class="kicker">La bottega</span>
+      <span class="kicker">La famiglia Rossitti</span>
       <h2>Fratelli, figli e nipoti. <em>Tutti</em> nella stessa bottega.</h2>
       <p class="lead">Tutto è cominciato a Trava di Lauco, nel 1949, con un amore sincero per i legni della Carnia.</p>
-      <p>Oggi la terza generazione lavora nel laboratorio di Tolmezzo, in località Pissebus: le mani di sempre e un pantografo a 5 assi, l'intaglio e la camera a microonde, la filiera del legno locale e un impianto fotovoltaico. Insegniamo il mestiere nelle scuole friulane, tra cui l'ISIS di Tolmezzo.</p>
-      <div class="actions"><a class="btn btn-line" href="/chi-siamo/">La nostra storia</a></div>
+      <p>Oggi la terza generazione lavora nel laboratorio di Tolmezzo, in località Pissebus: le mani di sempre e un CNC a 5 assi, l'intaglio e la camera a microonde, la filiera del legno locale e un impianto fotovoltaico. Insegniamo il mestiere nelle scuole friulane, tra cui l'ISIS di Tolmezzo, e i violini di Giuseppe sono stati selezionati al Concorso Stradivari.</p>
+      <div class="actions"><a class="btn btn-line" href="/chi-siamo/">La nostra storia</a><a class="btn btn-line" href="/liuteria/">La liuteria</a></div>
     </div>
     <div class="split-media reveal"><img src="{img('le mani.png')}" alt="Mani di falegname che tracciano un disegno sul legno" loading="lazy"><span class="tagline">«Le mani sono il luogo dove mente e materia si incontrano.»</span></div>
   </div>
-  <div class="facts reveal" style="margin-top:96px">
+  <div class="facts reveal" style="margin-top:80px">
     <div class="fact"><b>1949</b><span>l'anno in cui tutto è cominciato</span></div>
     <div class="fact"><b>3</b><span>generazioni in bottega</span></div>
+    <div class="fact"><b>2 anni</b><span>di garanzia sui trattamenti antitarlo</span></div>
     <div class="fact"><b>14</b><span>specie legnose, dal noce carnico al pino cembro</span></div>
-    <div class="fact"><b>1991</b><span>un violino Rossitti al Concorso Stradivari</span></div>
   </div>
-</div></section>
-
-<section class="s-paper2"><div class="wrap">
-  <div class="head-row reveal"><div class="head"><span class="kicker">Antitarlo</span><h2>Un trattamento per <em>ogni</em> legno</h2></div>
-  <a class="btn btn-line" href="/antitarlo/">Tutti i trattamenti</a></div>
-  <div class="grid g3">{tech_cards()}</div>
 </div></section>
 
 <div class="band"><img src="{img('slide-macchine1.jpg')}" alt="" loading="lazy"><blockquote><span>«Diamo importanza a come creiamo i mobili, perché vi accompagneranno per molto, molto tempo.»</span></blockquote></div>
 
-<section><div class="wrap split rev">
-  <div class="reveal">
-    <span class="kicker">La falegnameria</span>
-    <h2>Attrezzati come un'industria, <em>al lavoro come artigiani</em></h2>
-    <p>CNC a 5 assi, calibratrici, bordatrici, tornio, aree di verniciatura e camera antitarlo: nel laboratorio di Tolmezzo il legno entra grezzo ed esce mobile finito, senza passaggi di mano.</p>
-    <p class="hand">un solo interlocutore, dall'idea alla posa</p>
-    <div class="actions"><a class="btn btn-line" href="/falegnameria/">Entra in falegnameria</a></div>
+<!-- 3. MOBILI SU MISURA -->
+<section><div class="wrap">
+  <div class="split rev" style="margin-bottom:56px">
+    <div class="reveal">
+      <span class="kicker">Mobili su misura</span>
+      <h2>Cucine, librerie, armadi. <em>Fatti qui, per te.</em></h2>
+      <p>Progettiamo e costruiamo arredi in legno massiccio della filiera locale, tradizionali o di design. Nel laboratorio di Tolmezzo il legno entra grezzo ed esce mobile finito: CNC a 5 assi, calibratrici, bordatrici, tornio, aree di verniciatura. Un solo interlocutore, dall'idea alla posa.</p>
+      <p class="hand">vieni a toccare i legni in showroom</p>
+      <div class="actions"><a class="btn btn-red" href="/arredamento-su-misura/">Arredamento su misura</a><a class="btn btn-line" href="/falegnameria/">La falegnameria</a></div>
+    </div>
+    <div class="split-media wide reveal"><img src="{img('img-arredo/cucinallapiazzetta.jpg')}" alt="Cucina su misura in legno antico" loading="lazy"><span class="tagline">Arredo completo in legno antico recuperato</span></div>
   </div>
-  <div class="split-media wide reveal"><img src="{img('slide-macchine2.jpg')}" alt="Il centro di lavoro CNC al lavoro su un pannello" loading="lazy"></div>
+  <div class="works">{''.join(work_card(w) for w in works_by('su-misura')[:3])}</div>
 </div></section>
 <div class="woodstrip" style="background-image:url('{img('Noce.png')}')"></div>
 
-<section><div class="wrap">
-  <div class="head-row reveal"><div class="head"><span class="kicker">Dalla bottega</span><h2>Mobili salvati, <em>mobili nuovi</em></h2></div>
-  <a class="btn btn-line" href="/portfolio/">Tutti i lavori</a></div>
-  <div class="works">{''.join(work_card(PORTFOLIO[i]) for i in (1, 0, 17, 7, 3, 12))}</div>
+<!-- 4. RESTAURO -->
+<section class="s-paper2"><div class="wrap split">
+  <div class="ba reveal" style="--pos:50%">
+    <img src="{img('prima.jpg')}" alt="Comò prima del restauro">
+    <img class="after" src="{img('dopo.jpg')}" alt="Comò dopo il restauro">
+    <span class="lbl l">Prima</span><span class="lbl r">Dopo</span>
+    <span class="bar"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Confronta prima e dopo" oninput="this.parentNode.style.setProperty('--pos',this.value+'%')">
+  </div>
+  <div class="reveal">
+    <span class="kicker">Restauro</span>
+    <h2>Il mobile di famiglia, <em>salvato</em></h2>
+    <p>Disinfestazione, consolidamento, intarsi e parti mancanti, finiture a gommalacca: restauriamo mobili antichi e arredi sacri, anche sotto il controllo delle Belle Arti. Trascina il cursore sul comò di Cavazzo Carnico.</p>
+    <div class="actions"><a class="btn btn-line" href="/restauro/">Il restauro</a>{wa_btn("restauro", "Foto del tuo mobile")}</div>
+  </div>
 </div></section>
 
 {testimonianze()}
 
 <section class="s-paper2"><div class="wrap">
-  <div class="head-row reveal"><div class="head"><span class="kicker">Notizie e guide</span><h2>Dal nostro <em>quaderno</em></h2></div>
+  <div class="head-row reveal"><div class="head"><span class="kicker">Guide e notizie</span><h2>Dal nostro <em>quaderno</em></h2></div>
   <a class="btn btn-line" href="/notizie/">Tutte le notizie</a></div>
   <div class="posts">{''.join(post_card(p) for p in ordered[:3])}</div>
 </div></section>
 
 {zones_block()}
-{cta()}
+{cta("Tarli, un mobile da fare, uno da <em>salvare</em>?", "Mandaci due righe e qualche foto, anche su WhatsApp: ti rispondiamo con una prima valutazione.")}
 """)
+
 
 def termo_block(tone="s-dark"):
     figs = "".join(
@@ -565,7 +581,7 @@ page("/antitarlo/", "Trattamento antitarlo senza chimica in Friuli | Mobili, tra
     <h1>Hai i tarli? <em>Li fermiamo senza veleni.</em></h1>
     <p class="lead">Mobili, travi, opere d'arte. Siamo falegnami e restauratori: eliminiamo gli insetti e, se serve, rimettiamo in sesto il legno. Con certificato di garanzia.</p>
     <div class="actions">
-      <a class="btn btn-red" href="/contatti/">Mandaci una foto</a>
+      {wa_btn("antitarlo", "Mandaci una foto su WhatsApp")}
       <a class="btn btn-white" href="tel:{BIZ['tel_href']}">Chiama {BIZ['tel']}</a>
     </div>
   </div>

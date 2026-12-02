@@ -600,3 +600,15 @@ sup a { text-decoration: none; font-weight: 700; font-size: .75em; }
 .cert-preview img { width: 100%; box-shadow: 0 24px 50px rgba(36,23,15,.25); }
 .cert-preview figcaption { text-align: center; font-family: var(--hand); font-size: 1.3rem; color: var(--ink-2); margin-top: 12px; }
 section:not(.s-dark):not(.s-paper2) .termo figcaption { color: var(--ink-2); }
+
+/* Home v4: scelte rapide e coppia termica */
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.chips span { font-size: .85rem; color: #e5d3bd; margin-right: 4px; }
+.chips a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 7px 14px; font-size: .92rem; font-weight: 600; background: rgba(20,12,7,.35); backdrop-filter: blur(3px); }
+.chips a:hover { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+.hero .lead b { color: #fff; }
+.termo-pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.termo-pair img { width: 100%; aspect-ratio: 3/4; object-fit: cover; box-shadow: 0 16px 34px rgba(36,23,15,.2); }
+.termo-pair img:first-child { transform: translateY(-18px); }
+.termo-pair .hand { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; }
+@media (max-width: 900px) { .termo-pair { margin-top: 24px; } .termo-pair img:first-child { transform: none; } }
