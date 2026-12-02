@@ -741,3 +741,8 @@ h1 em, h2 em, h3 em { color: var(--rosso); }
 .cta h2 em { color: #ec6a64; }
 /* corsivi su fondo scuro: rosso più chiaro e caldo, meno acceso */
 .hero h1 em, .phero h1 em, .door h2 em, .s-dark h2 em, .s-abete h2 em { color: #ec6a64; }
+
+/* v6: rosso del logo sulle foto scure, lineetta del kicker in tono */
+.hero h1 em, .phero h1 em, .door h2 em, .s-dark h2 em, .s-abete h2 em, .cta h2 em { color: #d42a30; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+.hero .kicker::before, .phero .kicker::before, .s-dark .kicker::before, .s-abete .kicker::before, .cta .kicker::before { background: currentColor; opacity: .7; }
+.hero::after, .phero::after { background: linear-gradient(90deg, rgba(18,10,6,.88) 0%, rgba(18,10,6,.62) 42%, rgba(18,10,6,.12) 78%); }

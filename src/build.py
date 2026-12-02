@@ -753,7 +753,7 @@ page("/antitarlo/", "Trattamento antitarlo senza insetticidi in Friuli | Mobili,
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Antitarlo</div>
     <span class="kicker">Trattamenti antitarlo</span>
-    <h1>Hai i tarli? <em>Li fermiamo senza veleni.</em></h1>
+    <h1>Hai i tarli? Li fermiamo <em>senza veleni.</em></h1>
     <p class="lead">Mobili, travi, opere d'arte. Siamo falegnami e restauratori: eliminiamo gli insetti e, se serve, rimettiamo in sesto il legno. Con certificato di garanzia.</p>
     <div class="actions">
       {wa_btn("antitarlo", "Mandaci una foto su WhatsApp")}
