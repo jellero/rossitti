@@ -109,7 +109,7 @@ STORIA = [
     ("1978", "anno 1978.png", "Giobatta intaglia una cassapanca."),
     ("1980", "anno 1980.png", "Giuseppe (a destra) a un convegno con l'amico Ivo D'Orlando e il maestro Giobatta Morassi."),
     ("2003", "anno 2003.png", "La famiglia al completo: Gilberto e Mauro, Elio, Giuseppe, Amerigo, Giobatta e Bruno, e il piccolo Simone."),
-    ("2007", "anno 2007.png", "Arriva in laboratorio la camera fissa per il trattamento antitarlo a microonde."),
+    ("2007", "foto:ridmicroondeportfolio (9)A.jpg", "Arriva in bottega la camera fissa per il trattamento antitarlo a microonde: la tecnologia entra nel mestiere."),
     ("2014", "anno 2014.png", "Entra in funzione il pantografo a 5 assi."),
     ("2015", "anno 2015.png", "Comincia la produzione degli orologi in legno."),
 ]

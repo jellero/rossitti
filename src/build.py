@@ -71,16 +71,24 @@ if not PREVIEW:
 
 # ------------------------------------------------------------------ MENU
 NAV = [
-    ("/antitarlo/", "Antitarlo"),
-    ("/restauro/", "Restauro"),
-    ("/arredamento-su-misura/", "Arredamento"),
-    ("/liuteria/", "Liuteria"),
-    ("/portfolio/", "Lavori"),
-    ("/chi-siamo/", "La famiglia"),
-    ("/notizie/", "Notizie"),
+    ("Antitarlo", "/antitarlo/", [
+        ("/antitarlo/", "Trattamenti antitarlo", "microonde, aria calda, anossia"),
+        ("/antitarlo/sapere/", "Il sapere", "insetti, cicli, metodi: gli approfondimenti"),
+        ("/antitarlo/carnia/", "Carnia", None), ("/antitarlo/udine/", "Udine e provincia", None), ("/antitarlo/veneto/", "Veneto", None),
+    ]),
+    ("Bottega", "/falegnameria/", [
+        ("/falegnameria/", "La falegnameria", "macchine, reparti, capacità"),
+        ("/arredamento-su-misura/", "Arredamento su misura", None),
+        ("/restauro/", "Restauro", None),
+        ("/liuteria/", "Liuteria", None),
+        ("/ebanisteria-intarsio/", "Ebanisteria e intarsio", None),
+        ("/portfolio/", "Lavori realizzati", None),
+    ]),
+    ("La famiglia", "/chi-siamo/", None),
+    ("Notizie", "/notizie/", None),
 ]
 
-FONTS = "https://fonts.bunny.net/css?family=fraunces:300,300i,400,400i,500|source-sans-3:400,600,700&display=swap"
+FONTS = "https://fonts.bunny.net/css?family=fraunces:300,300i,400,400i,500|source-sans-3:400,600,700|caveat:600|josefin-sans:300&display=swap"
 
 
 def head(title, desc, path, ld=None, og_img=None):
@@ -125,8 +133,20 @@ def head(title, desc, path, ld=None, og_img=None):
 
 
 def header(path):
-    links = "\n    ".join(
-        f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
+    def active(href, sub):
+        hrefs = [href] + [h for h, _, _ in (sub or [])]
+        return any(path.startswith(h) and (h != "/" or path == "/") for h in hrefs)
+    items = []
+    for label, href, sub in NAV:
+        cur = ' aria-current="page"' if active(href, sub) else ""
+        if not sub:
+            items.append(f'<a class="nav-top" href="{href}"{cur}>{label}</a>')
+            continue
+        links = "".join(
+            f'<a href="{h}"><b>{t}</b>{f"<small>{d}</small>" if d else ""}</a>' for h, t, d in sub)
+        items.append(f'<div class="nav-group"><a class="nav-top" href="{href}"{cur}>{label}<span class="caret" aria-hidden="true"></span></a>'
+                     f'<div class="nav-drop">{links}</div></div>')
+    nav = "\n    ".join(items)
     return f"""
 <header class="site-header"><div class="wrap">
   <a class="brand" href="/">
@@ -135,7 +155,7 @@ def header(path):
   </a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Menu principale">
-    {links}
+    {nav}
     <a class="btn btn-red" href="/contatti/">Preventivo</a>
   </nav>
 </div></header>
@@ -181,12 +201,14 @@ def footer():
         <li><a href="/antitarlo/aerotermico-travi/">Aerotermico per travi</a></li>
         <li><a href="/antitarlo/anossia-veloxy/">Anossia VELOXY®</a></li>
         <li><a href="/antitarlo/impregnazione/">Impregnazione</a></li>
+        <li><a href="/antitarlo/sapere/">Il sapere: approfondimenti</a></li>
         {zone}
       </ul>
     </div>
     <div>
       <h3>Bottega</h3>
       <ul>
+        <li><a href="/falegnameria/">La falegnameria</a></li>
         <li><a href="/restauro/">Restauro</a></li>
         <li><a href="/arredamento-su-misura/">Arredamento su misura</a></li>
         <li><a href="/liuteria/">Liuteria</a></li>
@@ -368,6 +390,7 @@ page("/", "Fratelli Rossitti | Falegnami, restauro e antitarlo in Carnia dal 194
       <div class="hero-stamp"><b>1949</b>Trava di Lauco,<br>poi Tolmezzo</div>
     </div>
   </div>
+  <svg class="seal" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="sealc" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><circle cx="80" cy="80" r="76" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="80" r="46" fill="none" stroke="currentColor" stroke-width=".8"/><text><textPath href="#sealc">Fratelli Rossitti · maestri falegnami · Carnia ·</textPath></text><text class="mid" x="80" y="91" text-anchor="middle">1949</text></svg>
 </section>
 
 <div class="doors">
@@ -414,6 +437,18 @@ page("/", "Fratelli Rossitti | Falegnami, restauro e antitarlo in Carnia dal 194
 
 <div class="band"><img src="{img('slide-macchine1.jpg')}" alt="" loading="lazy"><blockquote><span>«Diamo importanza a come creiamo i mobili, perché vi accompagneranno per molto, molto tempo.»</span></blockquote></div>
 
+<section><div class="wrap split rev">
+  <div class="reveal">
+    <span class="kicker">La falegnameria</span>
+    <h2>Attrezzati come un'industria, <em>al lavoro come artigiani</em></h2>
+    <p>CNC a 5 assi, calibratrici, bordatrici, tornio, aree di verniciatura e camera antitarlo: nel laboratorio di Tolmezzo il legno entra grezzo ed esce mobile finito, senza passaggi di mano.</p>
+    <p class="hand">un solo interlocutore, dall'idea alla posa</p>
+    <div class="actions"><a class="btn btn-line" href="/falegnameria/">Entra in falegnameria</a></div>
+  </div>
+  <div class="split-media wide reveal"><img src="{img('slide-macchine2.jpg')}" alt="Il centro di lavoro CNC al lavoro su un pannello" loading="lazy"></div>
+</div></section>
+<div class="woodstrip" style="background-image:url('{img('Noce.png')}')"></div>
+
 <section><div class="wrap">
   <div class="head-row reveal"><div class="head"><span class="kicker">Dalla bottega</span><h2>Mobili salvati, <em>mobili nuovi</em></h2></div>
   <a class="btn btn-line" href="/portfolio/">Tutti i lavori</a></div>
@@ -432,50 +467,105 @@ page("/", "Fratelli Rossitti | Falegnami, restauro e antitarlo in Carnia dal 194
 {cta()}
 """)
 
-# ANTITARLO -----------------------------------------------------------------
+# ANTITARLO (commerciale) ------------------------------------------------------
 faq_html, faq_ld = faq_block([
-    ("Come capisco se ho i tarli?", "Piccoli fori rotondi, polvere sottile (rosume) sotto il mobile o la trave, parti che si sbriciolano. Se la polvere ricompare dopo averla pulita, l'attacco è attivo. Trovi tutti i segnali nella nostra <a href=\"/notizie/come-riconoscere-i-tarli/\">guida</a>."),
-    ("I trattamenti usano prodotti chimici?", "No. Microonde, aerotermico e anossia agiscono con il calore o con l'assenza di ossigeno, senza insetticidi. L'impregnazione, quando serve, è una protezione preventiva applicata dopo la disinfestazione."),
-    ("Devo portare io il mobile in bottega?", "Puoi portarlo tu oppure prenotare il ritiro. Travi, solai, scale e pavimenti li trattiamo sul posto."),
-    ("Il trattamento rovina il legno o la vernice?", "La tecnologia viene scelta proprio per non alterare il manufatto. Se il pezzo è già indebolito dai tarli, essendo restauratori possiamo consolidarlo e restaurarlo."),
-    ("In che zona lavorate?", "La bottega è a Tolmezzo (UD). Lavoriamo in tutta la Carnia, in provincia di Udine, in Friuli Venezia Giulia e nel resto del Nord-Est."),
-    ("Rilasciate una garanzia?", "Sì: ogni intervento è accompagnato da un certificato di garanzia personalizzato che documenta il processo dall'inizio alla fine."),
+    ("Quanto costa un trattamento antitarlo?", "Dipende da cosa va trattato: per un mobile contano dimensioni e stato; per travi e solai contano i metri, la sezione del legno e l'accessibilità. Mandaci foto e misure dal <a href=\"/contatti/\">modulo</a>: ti diamo una prima valutazione e, per le strutture, fissiamo un sopralluogo."),
+    ("Usate prodotti chimici?", "No. Microonde, aria calda e anossia agiscono con il calore o con l'assenza di ossigeno, senza insetticidi. L'impregnazione, quando serve, è una protezione preventiva applicata dopo la disinfestazione."),
+    ("Devo lasciare la casa durante il trattamento delle travi?", "Non serve trasferirsi: si lascia libera la zona su cui lavoriamo mentre l'impianto è in funzione. Non restano residui chimici, quindi finito il lavoro si torna a usare gli ambienti."),
+    ("Devo portare io il mobile in bottega?", "Puoi portarlo a Tolmezzo oppure prenotare il ritiro. Travi, solai, scale e pavimenti li trattiamo sul posto."),
+    ("Il trattamento rovina il legno, la vernice, le dorature?", "La tecnologia viene scelta proprio per non alterare il manufatto: per i materiali delicati al calore usiamo l'anossia. Se il pezzo è già indebolito dai tarli possiamo consolidarlo e restaurarlo."),
+    ("I tarli possono tornare?", "Il trattamento elimina gli insetti presenti in tutte le fasi di vita. Un legno disinfestato però non è immune per sempre: per le strutture consigliamo l'impregnazione e per i mobili qualche attenzione all'umidità (trovi tutto nella pagina sulla <a href=\"/antitarlo/sapere/prevenzione/\">prevenzione</a>)."),
+    ("In che zona lavorate?", "La bottega è a Tolmezzo (UD). Lavoriamo in Carnia, in provincia di Udine, in tutto il Friuli Venezia Giulia e nel Nord-Est."),
+    ("Rilasciate una garanzia?", "Sì: ogni intervento è accompagnato da un certificato di garanzia personalizzato che documenta il trattamento dall'inizio alla fine."),
 ])
-page("/antitarlo/", "Trattamenti antitarlo senza chimica in Friuli | Fratelli Rossitti",
-     "Disinfestazione dai tarli senza prodotti chimici: microonde per mobili, aerotermico per travi e tetti, anossia VELOXY® per opere d'arte. Bottega a Tolmezzo, interventi in tutto il Nord-Est.",
-     phero("Trattamenti antitarlo", "Fermiamo i tarli <em>senza veleni</em>",
-           "Siamo falegnami e restauratori: per noi la disinfestazione è il primo passo per far tornare sano il legno, e farlo durare.",
-           "Q30A8716 copia.jpg", [(None, "Antitarlo")]) + f"""
-<section><div class="wrap">
-  <div class="head reveal"><span class="kicker">Cosa devi trattare?</span><h2>Ogni legno ha il suo <em>trattamento</em></h2></div>
-  <div class="grid g3">{tech_cards()}</div>
-  <p class="reveal" style="margin-top:36px">Dopo la disinfestazione delle travi consigliamo l'<a href="/antitarlo/impregnazione/">impregnazione preventiva</a>, che protegge il legno da nuovi attacchi.</p>
+page("/antitarlo/", "Trattamento antitarlo senza chimica in Friuli | Mobili, travi, opere | Fratelli Rossitti",
+     "Hai i tarli in un mobile, nelle travi o in un'opera d'arte? Li eliminiamo senza insetticidi: microonde, aria calda, anossia VELOXY®. Bottega a Tolmezzo, interventi in Carnia, Friuli e Nord-Est.",
+     f"""
+<section class="hero" style="min-height:86vh">
+  <img src="{img('Q30A8716 copia.jpg')}" alt="Dettaglio intagliato di una cassa nuziale salvata dai tarli" fetchpriority="high">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / Antitarlo</div>
+    <span class="kicker">Trattamenti antitarlo</span>
+    <h1>Hai i tarli? <em>Li fermiamo senza veleni.</em></h1>
+    <p class="lead">Mobili, travi, opere d'arte. Siamo falegnami e restauratori: eliminiamo gli insetti e, se serve, rimettiamo in sesto il legno. Con certificato di garanzia.</p>
+    <div class="actions">
+      <a class="btn btn-red" href="/contatti/">Mandaci una foto</a>
+      <a class="btn btn-white" href="tel:{BIZ['tel_href']}">Chiama {BIZ['tel']}</a>
+    </div>
+  </div>
+</section>
+
+<section class="s-tight"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Qual è il tuo caso?</span><h2>Scegli cosa devi <em>salvare</em></h2></div>
+</div>
+<div class="problems">
+  <a class="problem" href="/antitarlo/microonde/"><img src="{img('credenza liberty (4).jpg')}" alt="" loading="lazy"><div><span class="hand">mobili e oggetti</span><h3>Un mobile con fori e polvere</h3><p>Comò, credenze, sedie, cornici, sculture. Lo trattiamo nella camera a microonde in bottega.</p><span class="go">Microonde →</span></div></a>
+  <a class="problem" href="/antitarlo/aerotermico-travi/"><img src="{img('accatastati-ridotta.jpg')}" alt="" loading="lazy"><div><span class="hand">travi e strutture</span><h3>Travi, tetto, solaio, pavimento</h3><p>Portiamo da te l'impianto ad aria calda: niente smontaggi, niente chimica in casa.</p><span class="go">Aria calda →</span></div></a>
+  <a class="problem" href="/antitarlo/anossia-veloxy/"><img src="{img('img-liuteria/lavorazioneviolino4.jpg')}" alt="" loading="lazy"><div><span class="hand">opere delicate</span><h3>Quadri, carta, tessuti, dorature</h3><p>Per ciò che non sopporta il calore: anossia controllata VELOXY®, ossigeno sotto lo 0,2%.</p><span class="go">Anossia →</span></div></a>
 </div></section>
-<section class="s-dark"><div class="wrap">
-  <div class="head reveal"><span class="kicker">Il metodo</span><h2>Tre fasi, <em>sempre</em></h2></div>
-  <div class="steps">
-    <div class="step reveal"><h3>Diagnosi</h3><p>Guardiamo il manufatto e l'ambiente in cui vive. Il degrado può dipendere dagli insetti, ma anche da umidità, disidratazione o funghi.</p></div>
-    <div class="step reveal"><h3>Intervento</h3><p>In bottega per ciò che si può spostare (lo porti tu o lo ritiriamo noi), sul posto per strutture e pezzi inamovibili.</p></div>
-    <div class="step reveal"><h3>Salvaguardia</h3><p>Certificato di garanzia personalizzato, consigli per evitare nuovi attacchi e, se serve, restauro nello stesso laboratorio.</p></div>
+
+<section><div class="wrap split">
+  <div class="reveal">
+    <span class="kicker">Prima e dopo</span>
+    <h2>Disinfestato <em>e restaurato</em></h2>
+    <p class="lead">Comò a ribalta in noce con intarsio a festoni, da Cavazzo Carnico.</p>
+    <p>Trattamento antitarlo a microonde, poi restauro strutturale e conservativo nello stesso laboratorio. Trascina il cursore per confrontare.</p>
+    <p class="hand">un solo laboratorio, dalla larva alla lucidatura</p>
+  </div>
+  <div class="ba reveal" style="--pos:50%">
+    <img src="{img('prima.jpg')}" alt="Comò prima del restauro">
+    <img class="after" src="{img('dopo.jpg')}" alt="Comò dopo il restauro">
+    <span class="lbl l">Prima</span><span class="lbl r">Dopo</span>
+    <span class="bar"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Confronta prima e dopo" oninput="this.parentNode.style.setProperty('--pos',this.value+'%')">
   </div>
 </div></section>
-<section><div class="wrap split">
-  <div class="split-media reveal"><img src="{img('prima.jpg')}" alt="Comò a ribalta prima del restauro" loading="lazy"><span class="tagline">Comò a ribalta, Cavazzo Carnico: disinfestato e restaurato</span></div>
+
+<section class="s-dark"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Come lavoriamo</span><h2>Dalla foto al <em>certificato</em></h2></div>
+  <div class="steps steps-4">
+    <div class="step reveal"><h3>Ci scrivi</h3><p>Due righe e qualche foto dei fori e della polvere. Spesso basta per una prima valutazione.</p></div>
+    <div class="step reveal"><h3>Diagnosi</h3><p>Capiamo che insetto è, se l'attacco è attivo e in che ambiente vive il legno. Per le strutture, sopralluogo.</p></div>
+    <div class="step reveal"><h3>Trattamento</h3><p>In bottega o sul posto, con la tecnologia giusta per quel legno. Senza insetticidi.</p></div>
+    <div class="step reveal"><h3>Garanzia</h3><p>Certificato personalizzato e, se serve, restauro o impregnazione preventiva.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="guarantee reveal">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/><path d="M38 61l15 15 30-32" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <span class="kicker">Garanzia</span>
+      <h2>Un certificato, <em>non una promessa</em></h2>
+      <p>Ogni intervento è accompagnato da un certificato di garanzia personalizzato che documenta il trattamento eseguito, dall'inizio alla fine. È una prova concreta del lavoro e della tua tranquillità.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="s-paper2"><div class="wrap split">
   <div class="reveal">
     <span class="kicker">Perché noi</span>
     <h2>Disinfestatori che sono anche <em>restauratori</em></h2>
     <ul class="checks">
       <li>Nessun insetticida: tecnologie sicure per persone, animali e ambiente</li>
-      <li>Diagnosi prima di ogni intervento e certificato di garanzia</li>
+      <li>Camera a microonde fissa in bottega dal 2007</li>
       <li>Restauri eseguiti anche sotto il controllo delle Belle Arti</li>
-      <li>Bottega di famiglia a Tolmezzo, interventi in tutto il Nord-Est</li>
+      <li>Tre generazioni di falegnami: conosciamo il legno prima ancora dei tarli</li>
     </ul>
     <div class="badges"><img src="{VELOXY}" alt="Sistema VELOXY®" loading="lazy"></div>
   </div>
+  <div class="reveal">
+    <span class="kicker">Vuoi capire di più?</span>
+    <h3>Il sapere, per chi vuole andare a fondo</h3>
+    <p>Abbiamo raccolto in una sezione dedicata quello che sappiamo sui tarli e sui trattamenti, con le fonti scientifiche: come riconoscere gli insetti dai fori, come vivono, a che temperatura muoiono, quando serve l'anossia.</p>
+    <div class="actions"><a class="btn btn-line" href="/antitarlo/sapere/">Entra nel sapere</a></div>
+  </div>
 </div></section>
+
+{testimonianze()}
 {zones_block()}
 <section><div class="wrap narrow">
-  <div class="reveal"><span class="kicker">Domande frequenti</span><h2>Quello che ci chiedono <em>tutti</em></h2></div>
+  <div class="reveal"><span class="kicker">Domande pratiche</span><h2>Quello che ci chiedono <em>tutti</em></h2></div>
   {faq_html}
 </div></section>
 {cta("Hai visto <em>tarli</em> o tracce sospette?", "Mandaci una foto dal modulo di contatto: ti diciamo come procedere.")}
@@ -629,31 +719,98 @@ page("/arredamento-su-misura/", "Arredamento su misura in legno massiccio | Fale
 {cta("Stai progettando una casa <em>o un locale</em>?", "Raccontaci il progetto, anche solo con uno schizzo e qualche misura.")}
 """)
 
-# LIUTERIA --------------------------------------------------------------------
-fasi = "".join(f'<figure class="reveal"><img src="{img(f"img-liuteria/lavorazioneviolino{i}.jpg")}" alt="Fase di lavorazione di un violino" loading="lazy"></figure>' for i in range(1, 6))
-page("/liuteria/", "Liuteria in Carnia: costruzione e restauro di violini | Fratelli Rossitti",
-     "Costruzione e restauro di strumenti ad arco in abete di risonanza della Carnia. Semilavorati per liutai e digitalizzazione 2D/3D di strumenti antichi. Tolmezzo (UD).",
+# LIUTERIA ---------------------------------------------------------------------
+fasi_img = "".join(f'<figure class="reveal"><img src="{img(f"img-liuteria/lavorazioneviolino{i}.jpg")}" alt="Fase di lavorazione di un violino" loading="lazy"></figure>' for i in range(1, 6))
+page("/liuteria/", "Liuteria in Carnia: violini in abete di risonanza | Fratelli Rossitti, Tolmezzo",
+     "La liuteria Rossitti di Tolmezzo: violini e strumenti ad arco costruiti e restaurati a mano con abete di risonanza dell'Alta Carnia. La storia di Giuseppe e Gilberto, le fasi di costruzione, il legno, i riconoscimenti.",
      phero("Liuteria", "Quando un albero <em>diventa musica</em>",
-           "La liuteria è il culmine del mestiere di falegname. Da noi è cominciata con Giuseppe e continua con il figlio Gilberto.",
+           "La liuteria è il culmine del mestiere di falegname. Da noi è cominciata con Giuseppe, falegname diventato liutaio, e continua con il figlio Gilberto.",
            "img-liuteria/liutaioGiuseppe.jpg", [(None, "Liuteria")]) + f"""
 <section><div class="wrap split">
   <div class="reveal">
-    <span class="kicker">Giuseppe e Gilberto</span>
-    <h2>L'abete di risonanza <em>della Carnia</em></h2>
-    <p>Giuseppe Rossitti, profondo conoscitore delle specie legnose e del valore sociale e culturale della musica, si è fatto conoscere in Italia e all'estero per i suoi violini. Uno è stato selezionato al Concorso internazionale Stradivari del 1991; i suoi strumenti sono stati suonati dal Quartetto Viotti.</p>
-    <p>Oggi Gilberto crea e restaura strumenti ad arco usando anche l'abete di risonanza delle foreste dell'Alta Carnia.</p>
-    <p><i>«Creare un violino è avvicinare il legno al suo principio più sacro. L'albero che dalla terra ha ottenuto il nutrimento, divenuto musica, ricorda all'uomo l'armonia della Natura.»</i></p>
+    <span class="kicker">Giuseppe</span>
+    <h2>Un falegname che ascoltava <em>il legno</em></h2>
+    <p class="dropcap">Giuseppe Rossitti era un maestro falegname, profondo conoscitore delle specie legnose e del valore sociale e culturale della musica. Nel tempo si è fatto conoscere in Italia e all'estero per i suoi violini.</p>
+    <p>I suoi strumenti sono passati per le mostre e i concorsi più importanti: la Mostra degli strumenti ad arco di Gorizia nel 1984, la Triennale internazionale di liuteria di Gorizia nel 1987, il Concorso internazionale «Antonio Stradivari» di Cremona, dove nel 1991 un suo violino è stato selezionato. Il Quartetto Viotti li ha suonati in concerto per Carniarmonie.</p>
   </div>
-  <div class="split-media reveal"><img src="{img('img-liuteria/violinopremiato1.jpg')}" alt="Violino selezionato al Concorso internazionale Stradivari 1991" loading="lazy"><span class="tagline">Selezionato al Concorso Stradivari, 1991</span></div>
+  <div class="split-media reveal"><img src="{img('img-liuteria/violinopremiato1.jpg')}" alt="Violino di Giuseppe Rossitti selezionato al Concorso Stradivari 1991" loading="lazy"><span class="tagline">Selezionato al Concorso Stradivari, 1991</span></div>
 </div></section>
-<section class="s-dark"><div class="wrap grid g2">
-  <div class="reveal"><span class="num">I</span><h3>Semilavorati per liutai</h3><p>Con il pantografo a 5 assi produciamo fondi e piani armonici in abete certificato della Carnia e della Val Canale.</p></div>
-  <div class="reveal"><span class="num">II</span><h3>Digitalizzazione 2D/3D</h3><p>Dal 2025 la misurazione digitale ci permette di riprodurre fedelmente strumenti musicali e digitalizzarne le sagome, per salvaguardare il patrimonio degli strumenti antichi.</p></div>
+
+<section class="s-paper2"><div class="wrap split rev">
+  <div class="reveal">
+    <span class="kicker">Gilberto</span>
+    <h2>I sabati <em>nello stanzin</em></h2>
+    <p>Gilberto è cresciuto nella stanza della liuteria, il «stanzin», dove il padre passava i sabati mattina e lo reclutava come assistente, spesso contrariato perché sottratto ai giochi. Oggi è lui a creare e restaurare gli strumenti ad arco, seguendo ogni passaggio: dalla scelta del legno, soprattutto abete di risonanza delle foreste dell'Alta Carnia, alla verniciatura e alla montatura delle corde.</p>
+    <p class="hand">ricordi e accordi, ancora da stringere</p>
+    <p><a href="/notizie/stanzin-di-bepo-e-gilberto/">Leggi il racconto di Gilberto →</a></p>
+  </div>
+  <div class="polaroids reveal" style="justify-content:flex-start">
+    <figure class="polaroid"><img src="{img('liutaio fb_1.jpg')}" alt="Gilberto Rossitti al lavoro" loading="lazy"><figcaption>nello stanzin</figcaption></figure>
+    <figure class="polaroid"><img src="{img('viola fb.jpg')}" alt="Una viola in lavorazione" loading="lazy"><figcaption>una viola, quasi finita</figcaption></figure>
+  </div>
 </div></section>
+
+<section><div class="wrap split" style="align-items:start">
+  <div class="reveal">
+    <span class="kicker">Il legno</span>
+    <h2>L'abete di risonanza <em>dell'Alta Carnia</em></h2>
+    <p>Per la tavola armonica, il piano del violino che vibra e fa suonare lo strumento, si usa l'abete rosso (<i>Picea abies</i>) di risonanza: alberi cresciuti lentamente in quota, con anelli stretti e regolari, senza nodi né difetti. È un legno raro: ne nasce poco e solo in alcune foreste alpine <sup><a href="https://www.provincia.tn.it/News/Approfondimenti/Il-legno-di-risonanza" rel="noopener">fonte</a></sup>.</p>
+    <p>Il tronco va segato radialmente, in modo che gli anelli risultino verticali nella tavola, e poi stagionato a lungo prima di essere lavorato <sup><a href="https://www.provincia.tn.it/News/Approfondimenti/Il-legno-di-risonanza" rel="noopener">fonte</a></sup>. Uno studio del CNR-IBE su centinaia di violini antichi ha confermato la preferenza dei grandi liutai per abete d'alta quota con anelli sottili e regolari <sup><a href="https://www.agi.it/scienza/news/2026-02-11/violini-stradivari-legno-alpi-val-di-fiemme-35532108/" rel="noopener">fonte</a></sup>.</p>
+    <p>Per fondo, fasce e manico si usa l'acero, spesso marezzato; per la tastiera l'ebano.</p>
+  </div>
+  <div class="reveal">
+    <img src="{img('Abete di risonanza.png')}" alt="Campione di abete di risonanza" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover">
+    <p class="muted" style="font-size:.9rem;margin-top:10px">Abete di risonanza: anelli fitti e regolari. Con il pantografo a 5 assi ricaviamo anche fondi e piani armonici semilavorati in abete certificato della Carnia e della Val Canale, per altri liutai.</p>
+  </div>
+</div></section>
+
+<section class="s-dark"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Come nasce un violino</span><h2>Dodici passaggi, <em>tutti a mano</em></h2><p class="lead">Le fasi della costruzione di uno strumento ad arco nella tradizione classica.</p></div>
+  <ol class="fasi reveal" style="color:#d8c8b3">
+    <li><b style="color:#fff">La scelta del legno</b>Abete per il piano, acero per fondo e fasce, guardando anelli, venatura e suono della tavola.</li>
+    <li><b style="color:#fff">La forma</b>Sulla forma interna si costruisce il contorno dello strumento.</li>
+    <li><b style="color:#fff">Le fasce</b>Sottili strisce di acero piegate a caldo e incollate ai blocchetti e alle controfasce.</li>
+    <li><b style="color:#fff">Le tavole</b>Le due metà del piano e del fondo vengono unite e incollate.</li>
+    <li><b style="color:#fff">La bombatura</b>Con sgorbie e pialletti si scolpisce la curvatura esterna di piano e fondo.</li>
+    <li><b style="color:#fff">Gli spessori</b>Si svuotano le tavole dall'interno, controllando spessori e risposta del legno.</li>
+    <li><b style="color:#fff">Le effe e la catena</b>Si intagliano i fori armonici e si incolla la catena sotto il piano.</li>
+    <li><b style="color:#fff">Il filetto</b>Il sottile intarsio lungo il bordo, che decora e protegge dalle crepe.</li>
+    <li><b style="color:#fff">La chiusura</b>Piano e fondo vengono incollati alle fasce: la cassa armonica è nata.</li>
+    <li><b style="color:#fff">Manico e riccio</b>Scolpiti da un unico blocco di acero e innestati sulla cassa.</li>
+    <li><b style="color:#fff">La verniciatura</b>Preparazione, colore e vernice in più mani: protegge il legno e ne cambia la voce.</li>
+    <li><b style="color:#fff">La montatura</b>Anima, ponticello, corde e regolazione finale, finché lo strumento suona.</li>
+  </ol>
+</div></section>
+
 <section><div class="wrap">
-  <div class="head reveal"><span class="kicker">Fasi di lavorazione</span><h2>Dal legno <em>allo strumento</em></h2></div>
-  <div class="gallery">{fasi}</div>
-  <p class="reveal" style="margin-top:32px">Leggi anche: <a href="/notizie/stanzin-di-bepo-e-gilberto/">Tal «stanzin» di Bepo e Gilberto</a> · <a href="/notizie/quartetto-viotti-strumenti-rossitti/">Il Quartetto Viotti suona gli strumenti di Giuseppe</a></p>
+  <div class="head reveal"><span class="kicker">In bottega</span><h2>Dal legno <em>allo strumento</em></h2></div>
+  <div class="gallery">{fasi_img}</div>
+</div></section>
+
+<section class="s-paper2"><div class="wrap grid g3">
+  <div class="reveal"><span class="num">I</span><h3>Restauro di strumenti</h3><p>Riparazione di crepe e distacchi, ricostruzione di parti, regolazione di anima e ponticello. Uno strumento antico va conservato, non rifatto.</p></div>
+  <div class="reveal"><span class="num">II</span><h3>Semilavorati per liutai</h3><p>Fondi e piani armonici in abete certificato della Carnia e della Val Canale, ricavati con il pantografo a 5 assi.</p></div>
+  <div class="reveal"><span class="num">III</span><h3>Digitalizzazione 2D/3D</h3><p>Dal 2025 rileviamo digitalmente sagome e forme per riprodurre fedelmente strumenti e salvaguardare il patrimonio di quelli antichi.</p></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div class="reveal">
+    <span class="kicker">Carnia rotte musicali</span>
+    <h2>Una tappa <em>dell'itinerario</em></h2>
+    <p>La liuteria dei Fratelli Rossitti è una delle tappe di «Carnia rotte musicali», il percorso di PromoTurismoFVG dedicato alla musica in Carnia. Tolmezzo, Città alpina dell'anno 2017, ospita la bottega dove gli strumenti nascono ancora a mano.</p>
+    <p><a href="https://www.turismofvg.it/it/carnia-rotte-musicali/fratelli-rossiti" rel="noopener">La scheda su turismofvg.it →</a></p>
+  </div>
+  <div class="reveal">
+    <span class="kicker">Riconoscimenti</span>
+    <ul class="checks">
+      <li>1954 · Diploma professionale di Giuseppe Rossitti</li>
+      <li>1984 · Mostra degli strumenti ad arco, Gorizia</li>
+      <li>1987 · Triennale internazionale di liuteria, Gorizia</li>
+      <li>1991 · Violino selezionato al Concorso internazionale Stradivari</li>
+      <li>1994 · Concorso internazionale A. Stradivari</li>
+    </ul>
+    <p><a href="/notizie/quartetto-viotti-strumenti-rossitti/">Il Quartetto Viotti suona gli strumenti di Giuseppe →</a></p>
+  </div>
 </div></section>
 {cta("Uno strumento da costruire <em>o restaurare</em>?", "Scrivici con qualche dettaglio sullo strumento.")}
 """)
@@ -731,7 +888,15 @@ for i, w in enumerate(PORTFOLIO):
 """)
 
 # CHI SIAMO -------------------------------------------------------------------
-tl = "".join(f'<div class="tl reveal"><img src="{img(f)}" alt="{a}" loading="lazy"><b>{a}</b><p>{t}</p></div>' for a, f, t in STORIA)
+def tl_item(a, f, t):
+    if f.startswith("foto:"):
+        pic = f'<div class="tl-photo"><img src="{img(f[5:])}" alt="{a}" loading="lazy"><span>{a}</span></div>'
+    else:
+        pic = f'<img src="{img(f)}" alt="{a}" loading="lazy">'
+    return f'<div class="tl reveal">{pic}<b>{a}</b><p>{t}</p></div>'
+
+
+tl = "".join(tl_item(a, f, t) for a, f, t in STORIA)
 ess = "".join(f'<div class="essenza reveal"><img src="{img(f)}" alt="Legno di {n.lower()}" loading="lazy"><span>{n}</span></div>' for n, f in ESSENZE)
 att = "".join(f'<div class="attestato reveal"><img src="{img(f)}" alt="{escape(t)}, {a}" loading="lazy"><b>{a}</b><span>{t}</span></div>' for a, t, f in ATTESTATI)
 page("/chi-siamo/", "La famiglia Rossitti: falegnami in Carnia dal 1949 | Tolmezzo",
@@ -810,6 +975,155 @@ for n in NOTIZIE:
   <div class="posts">{''.join(post_card(p) for p in related)}</div>
 </div></section>
 """, ld)
+
+# IL SAPERE --------------------------------------------------------------------
+from content_sapere import ARTICOLI, BODY, FONTI, FOTO, GLOSSARIO, INSETTI, f as fref
+
+SAPERE = ("/antitarlo/sapere/", "Il sapere")
+
+
+def fonti_html():
+    li = "".join(f'<li id="fonte-{i}">[{i}] {t} — <a href="{u}" rel="noopener">{u.split("/")[2]}</a></li>' for i, (t, u) in enumerate(FONTI, 1))
+    return f'<section class="s-paper2 s-tight" id="fonti"><div class="wrap narrow"><span class="kicker">Fonti</span><ol class="sources" style="list-style:none;padding:0">{li}</ol></div></section>'
+
+
+def wm(key):
+    return f"/img/wm-{key}.jpg"
+
+
+def credit(key):
+    u, a, l, p = FOTO[key]
+    return f'<figcaption class="credit">Foto: {a}, <a href="{p}" rel="noopener">{l}</a>, Wikimedia Commons</figcaption>'
+
+
+def know_cards(exclude=None):
+    return "".join(
+        f'<a class="reveal" href="/antitarlo/sapere/{a["slug"]}/"><img src="{img(a["img"])}" alt="" loading="lazy">'
+        f'<div><span class="n">{i:02d}</span><h3>{a["titolo"]}</h3><p>{a["desc"]}</p></div></a>'
+        for i, a in enumerate(ARTICOLI, 1) if a["slug"] != exclude)
+
+
+gloss = "".join(f"<dt>{t}</dt><dd>{d}</dd>" for t, d in GLOSSARIO)
+page("/antitarlo/sapere/", "Il sapere: tarli, insetti del legno e trattamenti spiegati | Fratelli Rossitti",
+     "Approfondimenti tecnici sui tarli: come riconoscere gli insetti del legno dai fori, il ciclo biologico, la fisica di calore e microonde, l'anossia, il confronto tra i metodi, la prevenzione. Con fonti.",
+     phero("Il sapere", "Conoscere il tarlo <em>per fermarlo</em>",
+           "Settant'anni di bottega e la letteratura scientifica: tutto quello che sappiamo sugli insetti del legno e su come si combattono, spiegato senza semplificare troppo.",
+           "Q30A8665 copia.jpg", [ANTI, (None, "Il sapere")]) + f"""
+<section><div class="wrap">
+  <div class="split" style="align-items:start;margin-bottom:64px">
+    <div class="reveal"><span class="kicker">Perché questa sezione</span><h2>Chi conosce il legno <em>lo sa curare</em></h2></div>
+    <div class="reveal"><p class="lead">Un buon trattamento comincia da una buona diagnosi. Qui spieghiamo il ragionamento che facciamo in bottega prima di ogni intervento: quale insetto, quale legno, quale ambiente, quale tecnologia.</p><p>Ogni dato tecnico è accompagnato dalla fonte: studi del CNR, del Politecnico di Milano, dell'Ufficio federale svizzero dell'ambiente, dell'Università di Ferrara.</p></div>
+  </div>
+  <div class="know">{know_cards()}</div>
+</div></section>
+<section class="s-dark"><div class="wrap split" style="align-items:start">
+  <div class="reveal"><span class="kicker">Glossario</span><h2>Le parole <em>del mestiere</em></h2><p>I termini che usiamo nelle diagnosi e nei preventivi.</p></div>
+  <dl class="reveal" style="display:grid;grid-template-columns:max-content 1fr;gap:12px 24px;margin:0">{gloss}</dl>
+</div></section>
+<style>.s-dark dt{{color:var(--miele);font-family:var(--serif);font-size:1.1rem}}.s-dark dd{{margin:0;color:#d8c8b3}}@media(max-width:600px){{.s-dark dl{{grid-template-columns:1fr!important}}.s-dark dd{{margin-bottom:10px}}}}</style>
+{fonti_html()}
+{cta("Hai un dubbio su un <em>legno</em> di casa?", "Mandaci una foto: la diagnosi è il nostro mestiere.")}
+""")
+
+# pagina insetti: schede
+holes = "".join(f'<div class="hole"><i style="width:{w}px;height:{h}px"></i>{n}<br><b>{m}</b></div>' for n, m, w, h in [
+    ("Lictide", "~1 mm", 6, 6), ("Tarlo comune", "1–2 mm", 11, 11), ("Orologio della morte", "~3 mm", 17, 17), ("Capricorno", "3×7 mm e oltre", 40, 17)])
+bugs = "".join(
+    f'<article class="bug reveal" id="{b["id"]}"><figure><img src="{wm(b["foto"])}" alt="{b["nome"]} ({b["lat"]})" loading="lazy">{credit(b["foto"])}</figure>'
+    f'<div><h3>{b["nome"]}</h3><span class="lat">{b["lat"]}</span><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in b["dati"])}</dl><p>{b["testo"]}</p></div></article>'
+    for b in INSETTI)
+art = ARTICOLI[0]
+page(f"/antitarlo/sapere/{art['slug']}/", f"{art['titolo']} | Il sapere | Fratelli Rossitti", art["desc"],
+     phero(art["kicker"], art["titolo"], art["desc"], art["img"], [ANTI, SAPERE, (None, "Insetti")]) + f"""
+<section><div class="wrap">
+  <div class="split" style="align-items:start;margin-bottom:56px">
+    <div class="reveal"><span class="kicker">Il primo indizio</span><h2>La forma <em>del foro</em></h2>
+      <p class="prose dropcap" style="margin-top:1em">Prima ancora di vedere l'insetto, in bottega guardiamo i fori di uscita. Forma e misura raccontano chi ha scavato: rotondi e minuscoli, rotondi di qualche millimetro, ovali e grandi {fref(1)}{fref(4)}.</p></div>
+    <div class="reveal"><p class="muted" style="font-size:.9rem">Fori in scala approssimativa</p><div class="holes">{holes}</div>
+      <figure style="margin:0"><img src="{wm('danno')}" alt="Tavola di pavimento con fori di tarlo" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%">{credit('danno')}</figure></div>
+  </div>
+  <div class="bugs">{bugs}</div>
+</div></section>
+<section class="s-paper2 s-tight"><div class="wrap"><div class="head reveal"><span class="kicker">Continua a leggere</span></div><div class="know">{know_cards(art['slug'])}</div></div></section>
+{fonti_html()}
+{cta()}
+""")
+
+for art in ARTICOLI[1:]:
+    page(f"/antitarlo/sapere/{art['slug']}/", f"{art['titolo']} | Il sapere | Fratelli Rossitti", art["desc"],
+         phero(art["kicker"], art["titolo"], art["desc"], art["img"], [ANTI, SAPERE, (None, art["kicker"].split(" · ")[1])]) + f"""
+<section><div class="wrap narrow prose reveal">
+{BODY[art['slug']]}
+<div class="actions"><a class="btn btn-red" href="/contatti/">Chiedi una diagnosi</a><a class="btn btn-line" href="/antitarlo/sapere/">Tutti gli approfondimenti</a></div>
+</div></section>
+<section class="s-paper2 s-tight"><div class="wrap"><div class="head reveal"><span class="kicker">Continua a leggere</span></div><div class="know">{know_cards(art['slug'])}</div></div></section>
+{fonti_html()}
+{cta()}
+""")
+
+# FALEGNAMERIA -----------------------------------------------------------------
+page("/falegnameria/", "Falegnameria a Tolmezzo: CNC, calibratura, bordatura, verniciatura | Fratelli Rossitti",
+     "Una falegnameria completa in Carnia: centro di lavoro CNC a 5 assi, calibratrici, bordatrici, tornio, aree di verniciatura e camera antitarlo a microonde. Dal legno grezzo al mobile finito, per privati, architetti e aziende.",
+     phero("La falegnameria", "Le mani di sempre, <em>le macchine di oggi</em>",
+           "Dal tronco al mobile finito, sotto lo stesso tetto. Una bottega di famiglia attrezzata come un'industria, che lavora come un artigiano.",
+           "slide-macchine2.jpg", [(None, "Falegnameria")]) + f"""
+<section><div class="wrap split">
+  <div class="reveal">
+    <span class="kicker">Il laboratorio di Pissebus</span>
+    <h2>Tutto il ciclo del legno, <em>in un solo posto</em></h2>
+    <p class="lead">La maggior parte dei mobili passa da molte mani e molti capannoni. I nostri no.</p>
+    <p>Nel laboratorio di Tolmezzo selezioniamo il legno della filiera locale, lo disinfestiamo se è di recupero, lo lavoriamo con le macchine e con le mani, lo rifiniamo e lo verniciamo. Chi ci affida un progetto parla sempre con le stesse persone, dall'idea alla posa.</p>
+    <p class="hand">dal tronco al mobile, senza passaggi di mano</p>
+  </div>
+  <div class="split-media reveal"><img src="{img('insegheria-ridotta.jpg')}" alt="Lavorazione del tronco in segheria" loading="lazy"><span class="tagline">La filiera comincia dal tronco</span></div>
+</div></section>
+
+<div class="band"><img src="{img('slide-macchine1.jpg')}" alt="" loading="lazy"><blockquote><span>«La sapienza delle mani è ancora necessaria: solo l'esperienza porta la perfezione nel particolare.»</span></blockquote></div>
+
+<section class="s-paper2"><div class="wrap">
+  <div class="head reveal"><span class="kicker">I reparti</span><h2>Cosa c'è <em>in bottega</em></h2><p class="lead">Ogni macchina ha un compito preciso. Insieme ci permettono di fare in casa lavorazioni che altrove richiedono più fornitori.</p></div>
+  <div class="reparti reveal">
+    <div class="reparto"><span class="ico">01</span><h3>Centro di lavoro CNC a 5 assi</h3><p>Il pantografo a controllo numerico lavora il legno su cinque assi: traduce in pezzi reali i progetti tridimensionali di architetti e designer, con forme curve, incastri complessi e ripetibilità perfetta. Lo usiamo anche per i fondi e i piani armonici dei violini.</p></div>
+    <div class="reparto"><span class="ico">02</span><h3>Calibratrici</h3><p>Portano tavole e pannelli allo spessore esatto e li levigano in modo uniforme su tutta la superficie. È il passaggio che rende piane e perfettamente accostabili le parti di un mobile massiccio.</p></div>
+    <div class="reparto"><span class="ico">03</span><h3>Bordatrici</h3><p>Applicano e rifiniscono i bordi dei pannelli, per cucine, armadi e arredi su misura: bordi puliti, resistenti e precisi anche nelle serie lunghe.</p></div>
+    <div class="reparto"><span class="ico">04</span><h3>Tornio</h3><p>Dal piede del tavolo al montante del letto, dalla colonna alla ciotola, dal lampadario alla penna: tutte le parti tornite nascono qui, anche per riprodurre pezzi mancanti dei mobili antichi.</p></div>
+    <div class="reparto"><span class="ico">05</span><h3>Aree di verniciatura</h3><p>Spazi dedicati alla finitura, separati dalle lavorazioni che fanno polvere. Laccature, oli, cere, gommalacca con lucidatura alla francese: la finitura è metà del mobile, e la trattiamo come tale.</p></div>
+    <div class="reparto"><span class="ico">06</span><h3>Camera antitarlo a microonde</h3><p>Una camera fissa in bottega dal 2007. Disinfesta mobili da restaurare e tavole di recupero prima della lavorazione: il legno antico entra in casa vostra sano.</p></div>
+    <div class="reparto"><span class="ico">07</span><h3>Misurazione digitale 2D/3D</h3><p>Dal 2025 rileviamo e digitalizziamo sagome e superfici: serve per riprodurre fedelmente strumenti musicali e parti di mobili antichi.</p></div>
+    <div class="reparto"><span class="ico">08</span><h3>Banchi e mani</h3><p>Intaglio, intarsio, ebanisteria, montaggio, restauro. Le macchine preparano, ma il carattere di un mobile lo decide ancora chi lo finisce a mano.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head reveal"><span class="kicker">Per chi lavoriamo</span><h2>Privati, progettisti, <em>aziende</em></h2></div>
+  <div class="grid g3">
+    <div class="reveal"><span class="num">I</span><h3>Privati</h3><p>Cucine, librerie, armadi, boiserie, portoni, arredi completi in legno massiccio, progettati sulla casa e su chi la abita.</p></div>
+    <div class="reveal"><span class="num">II</span><h3>Architetti e designer</h3><p>Realizziamo progetti da disegni e file 3D, prototipi e pezzi unici. Con designer affermati abbiamo sviluppato i mobili ultraleggeri; con la ditta Full Metal di Tolmezzo i tavoli in legno e acciaio.</p></div>
+    <div class="reveal"><span class="num">III</span><h3>Imprese e strutture</h3><p>Arredamenti completi per B&amp;B, locali e strutture ricettive, come il B&amp;B Alla Piazzetta. Facciamo parte della rete di imprese artigiane Asquadra.</p></div>
+  </div>
+</div></section>
+
+<section class="s-dark"><div class="wrap split">
+  <div class="split-media reveal"><img src="{img('accatastati-ridotta.jpg')}" alt="Legname della filiera locale" loading="lazy"></div>
+  <div class="reveal">
+    <span class="kicker">Il valore</span>
+    <h2>Perché conviene <em>una bottega così</em></h2>
+    <ul class="checks">
+      <li><b>Un solo interlocutore</b>: progetto, produzione, finitura e posa con le stesse persone</li>
+      <li><b>Precisione industriale, cura artigiana</b>: CNC e calibratrici per l'esattezza, le mani per il carattere</li>
+      <li><b>Legno locale e tracciabile</b>: filiera del legno della Carnia</li>
+      <li><b>Legno antico in sicurezza</b>: il recupero passa dalla camera a microonde prima di essere lavorato</li>
+      <li><b>Energia pulita</b>: impianto fotovoltaico da circa 40 kW e segatura recuperata in tronchetti</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head-row reveal"><div class="head"><span class="kicker">Dalla falegnameria</span><h2>Alcuni <em>lavori</em></h2></div><a class="btn btn-line" href="/portfolio/">Tutti i lavori</a></div>
+  <div class="works">{''.join(work_card(w) for w in works_by('su-misura')[:6])}</div>
+</div></section>
+{cta("Hai un progetto <em>da realizzare</em>?", "Mandaci disegni, misure o anche solo un'idea: ti diciamo come possiamo realizzarla.")}
+""")
 
 # CONTATTI --------------------------------------------------------------------
 page("/contatti/", "Contatti e preventivi | Fratelli Rossitti, Tolmezzo (UD)",
@@ -890,6 +1204,9 @@ def write():
             out.write_text(rebase(html), encoding="utf-8")
         shutil.copy(ROOT / "style.css", DIST / "style.css")
         (DIST / ".nojekyll").write_text("", encoding="utf-8")
+        (DIST / "img").mkdir(exist_ok=True)
+        for x in (ROOT / "img-wm").glob("*.jpg"):
+            shutil.copy(x, DIST / "img" / x.name)
         print(f"{len(PAGES)} pagine scritte nella root del repo (GitHub Pages), {len(USED)} immagini")
         return
     DIST.mkdir(parents=True, exist_ok=True)
@@ -904,6 +1221,9 @@ def write():
             shutil.copy(ROOT / f, DIST / f)
     if (ROOT / "img").exists():
         shutil.copytree(ROOT / "img", DIST / "img")
+    (DIST / "img").mkdir(exist_ok=True)
+    for x in (ROOT / "img-wm").glob("*.jpg"):
+        shutil.copy(x, DIST / "img" / x.name)
     urls = [p for p in PAGES if not p.endswith(".html") and p not in ("/grazie/", "/privacy/")]
     sm = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{date.today()}</lastmod></url>" for u in urls)
     (DIST / "sitemap.xml").write_text(

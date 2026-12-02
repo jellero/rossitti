@@ -4,6 +4,8 @@ Un solo sito su **www.fratellirossitti.com** che sostituisce i due Drupal 7 (sen
 
 ## Struttura
 - `src/build.py`: modelli di pagina, menu e contatti.
+- `src/content_sapere.py`: la sezione «Il sapere» (insetti, ciclo, calore e microonde, anossia, confronto metodi, prevenzione) con le fonti.
+- `src/img-wm/`: foto degli insetti da Wikimedia Commons (licenze libere, autori citati sotto ogni foto).
 - `src/content.py`: portfolio (22 lavori), storia, specie legnose, attestati, notizie e guide, pagine di zona. Per aggiungere una notizia basta aggiungere un blocco a `NOTIZIE`.
 - `src/style.css`: grafica.
 - `src/invia.php`: invio del modulo contatti via email, con foto allegate.
@@ -38,3 +40,7 @@ python build.py --pages        # anteprima per GitHub Pages nella root del repo
 - Il testo "tradizionale vs forzata" in `/antitarlo/impregnazione/` va confermato dai Rossitti.
 - Versioni inglese e tedesca: per ora reindirizzate alla home.
 - Il tag Google Ads della landing non è stato ripreso (campagna non attiva).
+- **Falegnameria**: le descrizioni dei reparti (CNC, calibratrici, bordatrici, tornio, aree di verniciatura) sono generiche: servono marca/modello o numeri reali (es. dimensioni massime lavorabili) e foto di ogni macchina.
+- **Il sapere**: i testi tecnici citano fonti verificate (UFAM, CNR 1994, Politecnico di Milano 2015, Università di Ferrara); vanno comunque riletti dai Rossitti, soprattutto le parti sul loro metodo.
+- **Liuteria**: le 12 fasi descrivono la costruzione classica; Gilberto può correggere o aggiungere il suo modo di lavorare.
+
