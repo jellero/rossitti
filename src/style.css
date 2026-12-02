@@ -529,3 +529,8 @@ sup a { text-decoration: none; font-weight: 700; font-size: .75em; }
 @media (max-width: 1000px) { .steps-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .steps-4 { grid-template-columns: 1fr; } }
 .problem .hand { display: block; margin-bottom: 6px; }
+
+/* Corsivi su fondo scuro: rosso acceso al posto del dorato */
+:root { --rosso-vivo: #ee4b51; }
+.hero h1 em, .phero h1 em, .door h2 em,
+.s-dark h1 em, .s-dark h2 em, .s-dark h3 em, .s-abete h2 em { color: var(--rosso-vivo); text-shadow: 0 2px 14px rgba(0,0,0,.55); }
