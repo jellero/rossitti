@@ -62,6 +62,8 @@ def img(path):
         return path
     if path.startswith("local:"):
         return "/img/" + path[6:]
+    if path.startswith("wm:"):
+        return "/img/wm-" + path[3:] + ".jpg"
     USED[path] = local_name(path)
     if PREVIEW:
         return OLD + urllib.parse.quote(path)
@@ -1251,8 +1253,15 @@ for n in NOTIZIE:
 """, ld)
 
 # IL SAPERE --------------------------------------------------------------------
-from content_sapere import ARTICOLI, BODY, FONTI, FOTO, GLOSSARIO, INSETTI, f as fref
+from content_sapere import ARTICOLI as _ART1, BODY as _BODY1, FONTI as _FONTI1, FOTO, GLOSSARIO as _GL1, INSETTI, f as fref
+from content_sapere2 import ARTICOLI2, BODY2, FONTI2, TEMI, FAQ_TECNICHE, GLOSSARIO2
 
+ARTICOLI = _ART1 + ARTICOLI2
+BODY = {**_BODY1, **BODY2}
+FONTI = _FONTI1 + FONTI2
+GLOSSARIO = sorted(_GL1 + GLOSSARIO2, key=lambda x: x[0].lower())
+ART = {a["slug"]: a for a in ARTICOLI}
+TEMA_DI = {s: t for t, _, slugs in TEMI for s in slugs}
 SAPERE = ("/antitarlo/sapere/", "Il sapere")
 
 
@@ -1270,34 +1279,55 @@ def credit(key):
     return f'<figcaption class="credit">Foto: {a}, <a href="{p}" rel="noopener">{l}</a>, Wikimedia Commons</figcaption>'
 
 
-def know_cards(exclude=None):
-    return "".join(
-        f'<a class="reveal" href="/antitarlo/sapere/{a["slug"]}/"><img src="{img(a["img"])}" alt="" loading="lazy">'
-        f'<div><span class="n">{i:02d}</span><h3>{a["titolo"]}</h3><p>{a["desc"]}</p></div></a>'
-        for i, a in enumerate(ARTICOLI, 1) if a["slug"] != exclude)
+def know_card(a, n=None):
+    num = f'<span class="n">{TEMA_DI.get(a["slug"], "")}</span>'
+    return (f'<a class="reveal" href="/antitarlo/sapere/{a["slug"]}/"><img src="{img(a["img"])}" alt="" loading="lazy">'
+            f'<div>{num}<h3>{a["titolo"]}</h3><p>{a["desc"]}</p></div></a>')
 
 
+def related(slug, n=3):
+    tema = TEMA_DI.get(slug)
+    same = [ART[s] for t, _, sl in TEMI if t == tema for s in sl if s != slug]
+    others = [a for a in ARTICOLI if a["slug"] != slug and a not in same]
+    return "".join(know_card(a) for a in (same + others)[:n])
+
+
+temi_html = "".join(
+    f'<div class="tema reveal"><div class="tema-head"><span class="tema-n">{i:02d}</span><div><h2>{t}</h2><p>{sub}</p></div></div>'
+    f'<div class="know">{"".join(know_card(ART[s]) for s in slugs)}</div></div>'
+    for i, (t, sub, slugs) in enumerate(TEMI, 1))
+faqt_html, faqt_ld = faq_block(FAQ_TECNICHE)
 gloss = "".join(f"<dt>{t}</dt><dd>{d}</dd>" for t, d in GLOSSARIO)
-page("/antitarlo/sapere/", "Il sapere: tarli, insetti del legno e trattamenti spiegati | Fratelli Rossitti",
-     "Approfondimenti tecnici sui tarli: come riconoscere gli insetti del legno dai fori, il ciclo biologico, la fisica di calore e microonde, l'anossia, il confronto tra i metodi, la prevenzione. Con fonti.",
-     phero("Il sapere", "Conoscere il tarlo <em>per fermarlo</em>",
-           "Settant'anni di bottega e la letteratura scientifica: tutto quello che sappiamo sugli insetti del legno e su come si combattono, spiegato senza semplificare troppo.",
+page("/antitarlo/sapere/", "Il sapere: tarli, termiti, funghi e trattamenti del legno spiegati | Fratelli Rossitti",
+     "Il centro di competenza dei Fratelli Rossitti: insetti e funghi del legno, umidità, durabilità delle specie, valutazione dei danni, microonde, aria calda, anossia, prevenzione. 15 approfondimenti con fonti scientifiche.",
+     phero("Il sapere", "Conoscere il legno <em>per curarlo</em>",
+           "Settantasette anni di bottega e la letteratura tecnica: quello che sappiamo su insetti, funghi, umidità e trattamenti, spiegato senza semplificare troppo.",
            "Q30A8665 copia.jpg", [ANTI, (None, "Il sapere")]) + f"""
-<section><div class="wrap">
-  <div class="split" style="align-items:start;margin-bottom:64px">
-    <div class="reveal"><span class="kicker">Perché questa sezione</span><h2>Chi conosce il legno <em>lo sa curare</em></h2></div>
-    <div class="reveal"><p class="lead">Un buon trattamento comincia da una buona diagnosi. Qui spieghiamo il ragionamento che facciamo in bottega prima di ogni intervento: quale insetto, quale legno, quale ambiente, quale tecnologia.</p><p>Ogni dato tecnico è accompagnato dalla fonte: studi del CNR, del Politecnico di Milano, dell'Ufficio federale svizzero dell'ambiente, dell'Università di Ferrara.</p></div>
+<section class="s-tight"><div class="wrap">
+  <div class="split" style="align-items:start">
+    <div class="reveal"><span class="kicker">Perché questa sezione</span><h2>Ogni buon trattamento comincia <em>da una diagnosi</em></h2></div>
+    <div class="reveal"><p class="lead">Qui spieghiamo il ragionamento che facciamo prima di ogni intervento: chi sta danneggiando il legno, in che ambiente vive, di che specie è, quale tecnologia serve.</p><p>Ogni dato tecnico rimanda alla sua fonte: CNR, Politecnico di Milano, Ufficio federale svizzero dell'ambiente, Lignum, Università di Ferrara, norme UNI EN.</p></div>
   </div>
-  <div class="know">{know_cards()}</div>
+  <div class="facts reveal" style="margin-top:48px">
+    <div class="fact"><b>15</b><span>approfondimenti in quattro temi</span></div>
+    <div class="fact"><b>{len(FONTI)}</b><span>fonti tecniche e scientifiche citate</span></div>
+    <div class="fact"><b>5</b><span>schede di insetti, con le misure dei fori</span></div>
+    <div class="fact"><b>10</b><span>specie legnose confrontate per durabilità</span></div>
+  </div>
+</div></section>
+<section class="s-paper2"><div class="wrap">{temi_html}</div></section>
+<section><div class="wrap split" style="align-items:start">
+  <div class="reveal"><span class="kicker">Domande tecniche</span><h2>Quello che ci chiedono <em>i più curiosi</em></h2><p>Le risposte brevi; i dettagli sono negli approfondimenti.</p>
+    <div class="actions">{wa_btn("antitarlo", "Fai la tua domanda")}</div></div>
+  <div class="reveal">{faqt_html}</div>
 </div></section>
 <section class="s-dark"><div class="wrap split" style="align-items:start">
   <div class="reveal"><span class="kicker">Glossario</span><h2>Le parole <em>del mestiere</em></h2><p>I termini che usiamo nelle diagnosi e nei preventivi.</p></div>
-  <dl class="reveal" style="display:grid;grid-template-columns:max-content 1fr;gap:12px 24px;margin:0">{gloss}</dl>
+  <dl class="reveal gloss">{gloss}</dl>
 </div></section>
-<style>.s-dark dt{{color:var(--miele);font-family:var(--serif);font-size:1.1rem}}.s-dark dd{{margin:0;color:#d8c8b3}}@media(max-width:600px){{.s-dark dl{{grid-template-columns:1fr!important}}.s-dark dd{{margin-bottom:10px}}}}</style>
 {fonti_html()}
 {cta("Hai un dubbio su un <em>legno</em> di casa?", "Mandaci una foto: la diagnosi è il nostro mestiere.")}
-""")
+""", faqt_ld)
 
 # pagina insetti: schede
 holes = "".join(f'<div class="hole"><i style="width:{w}px;height:{h}px"></i>{n}<br><b>{m}</b></div>' for n, m, w, h in [
@@ -1306,31 +1336,34 @@ bugs = "".join(
     f'<article class="bug reveal" id="{b["id"]}"><figure><img src="{wm(b["foto"])}" alt="{b["nome"]} ({b["lat"]})" loading="lazy">{credit(b["foto"])}</figure>'
     f'<div><h3>{b["nome"]}</h3><span class="lat">{b["lat"]}</span><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in b["dati"])}</dl><p>{b["testo"]}</p></div></article>'
     for b in INSETTI)
-art = ARTICOLI[0]
+art = ART["insetti-del-legno"]
 page(f"/antitarlo/sapere/{art['slug']}/", f"{art['titolo']} | Il sapere | Fratelli Rossitti", art["desc"],
      phero(art["kicker"], art["titolo"], art["desc"], art["img"], [ANTI, SAPERE, (None, "Insetti")]) + f"""
 <section><div class="wrap">
   <div class="split" style="align-items:start;margin-bottom:56px">
     <div class="reveal"><span class="kicker">Il primo indizio</span><h2>La forma <em>del foro</em></h2>
-      <p class="prose dropcap" style="margin-top:1em">Prima ancora di vedere l'insetto, in bottega guardiamo i fori di uscita. Forma e misura raccontano chi ha scavato: rotondi e minuscoli, rotondi di qualche millimetro, ovali e grandi {fref(1)}{fref(4)}.</p></div>
+      <p class="prose dropcap" style="margin-top:1em">Prima ancora di vedere l'insetto, in bottega guardiamo i fori di uscita. Forma e misura raccontano chi ha scavato: rotondi e minuscoli, rotondi di qualche millimetro, ovali e grandi {fref(1)}{fref(4)}. Se i fori non ci sono ma il legno suona vuoto, pensiamo alle <a href="/antitarlo/sapere/termiti/">termiti</a>; se il legno si sbriciola in cubetti, a una <a href="/antitarlo/sapere/funghi-e-carie/">carie</a>.</p></div>
     <div class="reveal"><p class="muted" style="font-size:.9rem">Fori in scala approssimativa</p><div class="holes">{holes}</div>
       <figure style="margin:0"><img src="{wm('danno')}" alt="Tavola di pavimento con fori di tarlo" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%">{credit('danno')}</figure></div>
   </div>
   <div class="bugs">{bugs}</div>
 </div></section>
-<section class="s-paper2 s-tight"><div class="wrap"><div class="head reveal"><span class="kicker">Continua a leggere</span></div><div class="know">{know_cards(art['slug'])}</div></div></section>
+<section class="s-paper2 s-tight"><div class="wrap"><div class="head reveal"><span class="kicker">Continua a leggere</span></div><div class="know">{related(art['slug'])}</div></div></section>
 {fonti_html()}
 {cta()}
 """)
 
-for art in ARTICOLI[1:]:
+for art in ARTICOLI:
+    if art["slug"] == "insetti-del-legno":
+        continue
     page(f"/antitarlo/sapere/{art['slug']}/", f"{art['titolo']} | Il sapere | Fratelli Rossitti", art["desc"],
          phero(art["kicker"], art["titolo"], art["desc"], art["img"], [ANTI, SAPERE, (None, art["kicker"].split(" · ")[1])]) + f"""
 <section><div class="wrap narrow prose reveal">
+<p class="tema-tag">Tema: <a href="/antitarlo/sapere/">{TEMA_DI.get(art['slug'], 'Il sapere')}</a></p>
 {BODY[art['slug']]}
-<div class="actions"><a class="btn btn-red" href="/contatti/">Chiedi una diagnosi</a><a class="btn btn-line" href="/antitarlo/sapere/">Tutti gli approfondimenti</a></div>
+<div class="actions">{wa_btn("antitarlo", "Mandaci una foto")}<a class="btn btn-line" href="/antitarlo/sapere/">Tutti gli approfondimenti</a></div>
 </div></section>
-<section class="s-paper2 s-tight"><div class="wrap"><div class="head reveal"><span class="kicker">Continua a leggere</span></div><div class="know">{know_cards(art['slug'])}</div></div></section>
+<section class="s-paper2 s-tight"><div class="wrap"><div class="head reveal"><span class="kicker">Continua a leggere</span></div><div class="know">{related(art['slug'])}</div></div></section>
 {fonti_html()}
 {cta()}
 """)
