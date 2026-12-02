@@ -18,6 +18,8 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+from content_extra import (CASI, TECH_DATA, MONITORAGGIO, GIUSEPPE, LIUTERIA_SERVIZI, OROLOGI_IMGS,
+                           INTARSI_IMGS, PARTNER, VETRINE, CONCERTO)
 from content import (ATTESTATI, CATEGORIE, ESSENZE, NOTIZIE, PORTFOLIO, STORIA,
                      TIPI_NOTIZIA, ZONE)
 
@@ -45,6 +47,7 @@ BIZ = {
 
 # ------------------------------------------------------------------ IMMAGINI
 OLD = "https://www.fratellirossitti.com/sites/default/files/"
+RT = "https://www.restaurotecnologico.it/sites/default/files/"
 USED = {}  # percorso vecchio -> nome locale
 
 
@@ -64,6 +67,9 @@ def img(path):
         return "/img/" + path[6:]
     if path.startswith("wm:"):
         return "/img/wm-" + path[3:] + ".jpg"
+    if path.startswith("rt:"):
+        USED[path] = "rt-" + local_name(path[3:])
+        return RT + urllib.parse.quote(path[3:]) if PREVIEW else f"/img/{USED[path]}"
     USED[path] = local_name(path)
     if PREVIEW:
         return OLD + urllib.parse.quote(path)
@@ -112,7 +118,9 @@ def wa_btn(kind="generico", label="Scrivici su WhatsApp", cls="btn btn-wa"):
 NAV = [
     ("Antitarlo", "/antitarlo/", [
         ("/antitarlo/", "Trattamenti antitarlo", "microonde, aria calda, anossia"),
-        ("/antitarlo/sapere/", "Il sapere", "insetti, cicli, metodi: gli approfondimenti"),
+        ("/antitarlo/casi/", "Casi reali", "tetti, solai, mobili, un museo: come abbiamo lavorato"),
+        ("/antitarlo/sapere/", "Il sapere", "insetti, funghi, umidità, metodi: gli approfondimenti"),
+        ("/antitarlo/monitoraggio/", "Monitoraggio", "trappole e controlli dopo il trattamento"),
         ("/antitarlo/carnia/", "Carnia", None), ("/antitarlo/udine/", "Udine e provincia", None), ("/antitarlo/veneto/", "Veneto", None),
     ]),
     ("Bottega", "/falegnameria/", [
@@ -380,6 +388,42 @@ def work_card(w):
             f'<figcaption><span>{CATEGORIE[w["cat"]]}</span><b>{w["title"]}</b></figcaption></a>')
 
 
+TECH_URL = {"microonde": "/antitarlo/microonde/", "aerotermico": "/antitarlo/aerotermico-travi/",
+            "anossia": "/antitarlo/anossia-veloxy/", "impregnazione": "/antitarlo/impregnazione/"}
+
+
+def caso_card(c):
+    return (f'<a class="caso reveal" href="/antitarlo/casi/{c["slug"]}/"><img src="{img(c["imgs"][0])}" alt="{escape(c["titolo"])}" loading="lazy">'
+            f'<div><span class="tag">{c["tech"]}</span><h3>{c["titolo"]}</h3><p>{c["sotto"]} · {c["luogo"]}</p></div></a>')
+
+
+def casi_block(sel, title="Casi <em>reali</em>", tone="s-paper2", kicker="Dal cantiere"):
+    if not sel:
+        return ""
+    return f"""
+<section class="{tone}"><div class="wrap">
+  <div class="head-row reveal"><div class="head"><span class="kicker">{kicker}</span><h2>{title}</h2></div><a class="btn btn-line" href="/antitarlo/casi/">Tutti i casi</a></div>
+  <div class="casi">{''.join(caso_card(c) for c in sel)}</div>
+</div></section>"""
+
+
+def tech_data_block(path):
+    d = TECH_DATA.get(path)
+    if not d:
+        return ""
+    pts = "".join(f'<div class="dato"><b>{a}</b><span>{b}</span></div>' for a, b in d["punti"])
+    fs = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in d["fasi"])
+    return f"""
+<section><div class="wrap">
+  <div class="head reveal"><span class="kicker">Dati tecnici</span><h2>{d['titolo']}</h2></div>
+  <div class="dati reveal">{pts}</div>
+  <div class="split" style="align-items:start;margin-top:56px">
+    <div class="reveal"><h3>Le fasi</h3><ol class="fasi-list">{fs}</ol></div>
+    <div class="reveal"><h3>Dove lo usiamo</h3><p class="lead">{d['ambiti']}</p></div>
+  </div>
+</div></section>"""
+
+
 def works_by(cat):
     return [w for w in PORTFOLIO if w["cat"] == cat]
 
@@ -617,6 +661,7 @@ page("/antitarlo/", "Trattamento antitarlo senza insetticidi in Friuli | Mobili,
 </div></section>
 
 {termo_block("s-paper2")}
+{casi_block(CASI[:3], "Tetti, solai, <em>un museo</em>", "", "Casi reali")}
 <section class="s-dark"><div class="wrap">
   <div class="head reveal"><span class="kicker">Come lavoriamo</span><h2>Dalla foto al <em>certificato</em></h2></div>
   <div class="steps steps-4">
@@ -797,6 +842,9 @@ def tech_page(path, title, desc, kicker, h1, lead, hero, body, cta_args=()):
     extra, ld = TECH_EXTRA.get(path, ("", None))
     if path in ("/antitarlo/microonde/", "/antitarlo/aerotermico-travi/"):
         extra = termo_block("") + extra
+    tkey = [k for k, v in TECH_URL.items() if v == path]
+    extra = tech_data_block(path) + extra + casi_block([c for c in CASI if tkey and tkey[0] in c["techs"]][:3],
+                                                     "Casi con <em>questa tecnologia</em>")
     page(path, title, desc, phero(kicker, h1, lead, hero, [ANTI, (None, kicker.split(" · ")[-1])]) + body + extra + cta(*cta_args), ld)
 
 
@@ -884,6 +932,7 @@ for z in ZONE:
     <div class="grid" style="gap:20px">{tech_cards()}</div>
   </div>
 </div></section>
+{casi_block([c for c in CASI if (z['slug'] == 'carnia' and 'Pesariis' in c['luogo']) or (z['slug'] == 'udine' and c['luogo'] == 'Udine')] + [c for c in CASI if c['slug'] == 'tetto-e-travature'], "Lavori <em>vicino a te</em>")}
 {testimonianze()}
 {cta(f"Antitarlo {prep} {z['nome']}: <em>scrivici</em>", "Mandaci qualche foto e il comune in cui si trova il manufatto: ti rispondiamo con una prima valutazione.")}
 """)
@@ -1007,16 +1056,22 @@ page("/liuteria/", "Liuteria in Carnia: violini in abete di risonanza | Fratelli
   <div class="reveal">
     <span class="kicker">Giuseppe</span>
     <h2>Un falegname che ascoltava <em>il legno</em></h2>
-    <p class="dropcap">Giuseppe Rossitti era un maestro falegname, profondo conoscitore delle specie legnose e del valore sociale e culturale della musica. Nel tempo si è fatto conoscere in Italia e all'estero per i suoi violini.</p>
-    <p>I suoi strumenti sono passati per le mostre e i concorsi più importanti: la Mostra degli strumenti ad arco di Gorizia nel 1984, la Triennale internazionale di liuteria di Gorizia nel 1987, il Concorso internazionale «Antonio Stradivari» di Cremona, dove nel 1991 un suo violino è stato selezionato. Il Quartetto Viotti li ha suonati in concerto per Carniarmonie.</p>
+    <p class="dropcap">Giuseppe Rossitti, nato a Trava di Lauco nel 1936, era un maestro falegname e intagliatore. Il suo primo violino nasce nel 1976, dopo il terremoto: nel clima della ricostruzione, l'idea di «far cantare di allegria e speranza anche il legno».</p>
+    <p>In Carnia la liuteria era quasi sconosciuta. Giuseppe impara da autodidatta, contando sulle abilità di scultore e falegname e andando a «rubare il mestiere» dai pochi liutai della regione: a volte, trovata chiusa la bottega dopo decine di chilometri, restava ore fuori a scrutare dalle grate per capire a cosa servisse un attrezzo sul banco.</p>
+    <p>Fino alla consacrazione alla 9ª Triennale internazionale di Cremona, nel 2000.</p>
   </div>
-  <div class="split-media reveal"><img src="{img('img-liuteria/violinopremiato1.jpg')}" alt="Violino di Giuseppe Rossitti selezionato al Concorso Stradivari 1991" loading="lazy"><span class="tagline">Selezionato al Concorso Stradivari, 1991</span></div>
+  <div class="split-media reveal"><img src="{img('img-liuteria/violinopremiato1.jpg')}" alt="Violino di Giuseppe Rossitti" loading="lazy"><span class="tagline">Un violino di Giuseppe, selezionato al Concorso Stradivari</span></div>
+</div></section>
+<section class="s-dark"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Il percorso di Giuseppe</span><h2>Da intagliatore <em>a liutaio riconosciuto</em></h2></div>
+  <ol class="vtimeline reveal">{''.join(f"<li><b>{a}</b><p>{t}</p></li>" for a, t in GIUSEPPE)}</ol>
 </div></section>
 
 <section class="s-paper2"><div class="wrap split rev">
   <div class="reveal">
     <span class="kicker">Gilberto</span>
     <h2>I sabati <em>nello stanzin</em></h2>
+    <p>A Giuseppe mancava una cosa: saper suonare i suoi violini, che senza un musicista gli sembravano muti. Così fece studiare violino al figlio Gilberto, che arrivò fino agli esami di quinto anno in conservatorio e lo aiutava nella messa a punto acustica degli strumenti. Poi la scelta: l'azienda di famiglia, con l'impegno di portare avanti la liuteria.</p>
     <p>Gilberto è cresciuto nella stanza della liuteria, il «stanzin», dove il padre passava i sabati mattina e lo reclutava come assistente, spesso contrariato perché sottratto ai giochi. Oggi è lui a creare e restaurare gli strumenti ad arco, seguendo ogni passaggio: dalla scelta del legno, soprattutto abete di risonanza delle foreste dell'Alta Carnia, alla verniciatura e alla montatura delle corde.</p>
     <p class="hand">ricordi e accordi, ancora da stringere</p>
     <p><a href="/notizie/stanzin-di-bepo-e-gilberto/">Leggi il racconto di Gilberto →</a></p>
@@ -1064,7 +1119,16 @@ page("/liuteria/", "Liuteria in Carnia: violini in abete di risonanza | Fratelli
   <div class="gallery">{fasi_img}</div>
 </div></section>
 
-<section class="s-paper2"><div class="wrap grid g3">
+<section class="s-paper2"><div class="wrap split">
+  <div class="reveal">
+    <span class="kicker">Vieni in bottega</span>
+    <h2>Prova i violini <em>di Giuseppe</em></h2>
+    <p class="lead">Nella bottega di Tolmezzo si possono provare gli strumenti di Giuseppe, con Gilberto a guidarti in un percorso che parte dalla stagionatura dell'abete di risonanza e arriva all'ascolto e alla prova.</p>
+    <div class="actions">{wa_btn("liuteria", "Prenota una visita")}</div>
+  </div>
+  <div class="reveal"><h3>Cosa facciamo in liuteria</h3><ul class="checks">{''.join(f"<li>{x}</li>" for x in LIUTERIA_SERVIZI)}</ul></div>
+</div></section>
+<section><div class="wrap grid g3">
   <div class="reveal"><span class="num">I</span><h3>Restauro di strumenti</h3><p>Riparazione di crepe e distacchi, ricostruzione di parti, regolazione di anima e ponticello. Uno strumento antico va conservato, non rifatto.</p></div>
   <div class="reveal"><span class="num">II</span><h3>Semilavorati per liutai</h3><p>Fondi e piani armonici in abete certificato della Carnia e della Val Canale, ricavati con il pantografo a 5 assi.</p></div>
   <div class="reveal"><span class="num">III</span><h3>Digitalizzazione 2D/3D</h3><p>Dal 2025 rileviamo digitalmente sagome e forme per riprodurre fedelmente strumenti e salvaguardare il patrimonio di quelli antichi.</p></div>
@@ -1080,11 +1144,11 @@ page("/liuteria/", "Liuteria in Carnia: violini in abete di risonanza | Fratelli
   <div class="reveal">
     <span class="kicker">Riconoscimenti</span>
     <ul class="checks">
-      <li>1954 · Diploma professionale di Giuseppe Rossitti</li>
-      <li>1984 · Mostra degli strumenti ad arco, Gorizia</li>
-      <li>1987 · Triennale internazionale di liuteria, Gorizia</li>
-      <li>1991 · Violino selezionato al Concorso internazionale Stradivari</li>
-      <li>1994 · Concorso internazionale A. Stradivari</li>
+      <li>1986 · Medaglia d'argento del Rotary Club di Tolmezzo</li>
+      <li>1994 · 7ª Triennale internazionale di Cremona, selezione superata</li>
+      <li>1997 · 8ª Triennale di Cremona e Concorso nazionale di Baveno</li>
+      <li>1998 · «Il Liutar», documentario selezionato al Filmfestival di Trento</li>
+      <li>2000 · 9ª Triennale di Cremona: liutaio riconosciuto</li>
     </ul>
     <p><a href="/notizie/quartetto-viotti-strumenti-rossitti/">Il Quartetto Viotti suona gli strumenti di Giuseppe →</a></p>
   </div>
@@ -1106,6 +1170,22 @@ page("/ebanisteria-intarsio/", "Ebanisteria, intarsio e orologi in legno | Frate
   </div>
   <div class="split-media reveal"><img src="{img('img-ebanisteria/intarsio-2.jpg')}" alt="Intarsio in legno su un mobile" loading="lazy"></div>
 </div></section>
+<section><div class="wrap">
+  <div class="head reveal"><span class="kicker">Intarsio e intaglio</span><h2>Esempi <em>dalla bottega</em></h2></div>
+  <div class="gallery">{''.join(f'<figure class="reveal"><img src="{img(f)}" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, c in INTARSI_IMGS)}</div>
+</div></section>
+<section class="s-dark"><div class="wrap split">
+  <div class="reveal">
+    <span class="kicker">Gli orologi di mio padre</span>
+    <h2>Un orologio <em>tutto di legno</em></h2>
+    <p>L'idea è di Bruno Rossitti. Ogni volta che andava a trovare lo zio di sua moglie, guardava gli orologi in ferro che costruiva, bellissimi, e si chiedeva: «Perché non provare a farli in legno?». Così è cominciata la sua avventura.</p>
+    <p>Oggi gli orologi Rossitti hanno meccaniche a scappamento basate sui disegni di Leonardo da Vinci, ruote e ingranaggi ricavati dal legno con la stessa precisione dell'intarsio.</p>
+    <p class="hand">la precisione del legno</p>
+  </div>
+  <div class="split-media reveal"><img src="{img(OROLOGI_IMGS[0][0])}" alt="{OROLOGI_IMGS[0][1]}" loading="lazy"><span class="tagline">{OROLOGI_IMGS[0][1]}</span></div>
+</div>
+<div class="wrap" style="margin-top:40px"><div class="gallery">{''.join(f'<figure class="reveal"><img src="{img(f)}" alt="{c}" loading="lazy"><figcaption style="color:#cdb9a2">{c}</figcaption></figure>' for f, c in OROLOGI_IMGS[1:])}</div></div>
+</section>
 <section class="s-paper2"><div class="wrap split rev">
   <div class="reveal">
     <span class="kicker">Il mobile ultraleggero</span>
@@ -1206,6 +1286,15 @@ page("/chi-siamo/", "La famiglia Rossitti: falegnami in Carnia dal 1949 | Tolmez
 <section><div class="wrap">
   <div class="head reveal"><span class="kicker">Attestati</span><h2>La parete <em>dei diplomi</em></h2><p class="lead">Dal diploma del 1945 al Concorso Stradivari: riconoscimenti raccolti in settant'anni di mostre, fiere e concorsi.</p></div>
   <div class="attestati">{att}</div>
+</div></section>
+<section><div class="wrap">
+  <div class="head reveal"><span class="kicker">Collaborazioni</span><h2>Lavoriamo <em>in rete</em></h2><p class="lead">Artigiani e aziende con cui abbiamo realizzato progetti, dal tavolo in legno e acciaio all'arredo completo.</p></div>
+  <div class="partners reveal">{''.join((f'<a href="{u}" rel="noopener" target="_blank">' if u else '<div>') + f'<img src="{img(l)}" alt="{n}" loading="lazy"><b>{n}</b>' + (f'<span>{d}</span>' if d else '') + ('</a>' if u else '</div>') for n, l, u, d in PARTNER)}</div>
+  <p class="muted" style="margin-top:24px">Per la decorazione e il restauro artistico collaboriamo con <i>Il Vento e il Sole</i> di dr. Francesca Comello, Tarvisio. Per l'anossia usiamo il sistema VELOXY®.</p>
+</div></section>
+<section class="s-paper2 s-tight"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Dove ci trovi anche</span><h2>Vetrine <em>e portali</em></h2></div>
+  <div class="grid g4">{''.join(f'<div class="reveal"><h3>' + (f'<a href="{u}" rel="noopener" target="_blank">{n}</a>' if u else n) + f'</h3><p>{d}</p></div>' for n, d, u in VETRINE)}</div>
 </div></section>
 <section class="s-abete"><div class="wrap grid g2">
   <div class="reveal"><span class="kicker">Le reti</span><h2>Non da <em>soli</em></h2></div>
@@ -1369,6 +1458,67 @@ for art in ARTICOLI:
 {cta()}
 """)
 
+# CASI ANTITARLO E MONITORAGGIO -----------------------------------------------------
+page("/antitarlo/casi/", "Casi reali di trattamenti antitarlo: tetti, solai, mobili, musei | Fratelli Rossitti",
+     "Come abbiamo lavorato su tetti, travi, solai, parquet, arredi e su un museo carnico: aria calda, microonde, anossia e impregnazione, con i dati dei trattamenti.",
+     phero("Antitarlo · Casi reali", "Sei lavori, <em>raccontati dal cantiere</em>",
+           "Tetti e travature, un solaio con il parquet, travi di recupero, gli arredi di una casa, un museo: cosa abbiamo trovato e come siamo intervenuti.",
+           "rt:tetto-e-travature-1_0.jpg", [ANTI, (None, "Casi reali")]) + f"""
+<section><div class="wrap">
+  <div class="casi casi-big">{''.join(caso_card(c) for c in CASI)}</div>
+</div></section>
+{cta("Hai un caso <em>simile</em>?", "Mandaci qualche foto: ti diciamo come interverremmo.")}
+""")
+
+for i, c in enumerate(CASI):
+    figs = "".join(f'<figure class="reveal{" big" if j == 0 else ""}"><img src="{img(p)}" alt="{escape(c["titolo"])}" loading="{"eager" if j == 0 else "lazy"}"></figure>' for j, p in enumerate(c["imgs"]))
+    fasi = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in c["fasi"])
+    techs = " · ".join(f'<a href="{TECH_URL[t]}">{ {"microonde": "Microonde", "aerotermico": "Aria calda", "anossia": "Anossia", "impregnazione": "Impregnazione"}[t] }</a>' for t in c["techs"])
+    dato = f'<div class="callout"><b>Il dato.</b> {c["dato"]}</div>' if c.get("dato") else ""
+    nxt = CASI[(i + 1) % len(CASI)]
+    page(f"/antitarlo/casi/{c['slug']}/", f"{c['titolo']}: {c['sotto']} | Casi antitarlo Fratelli Rossitti", c["intro"][:155],
+         phero(f"Caso · {c['tech']}", c["titolo"], c["sotto"], c["imgs"][0], [ANTI, ("/antitarlo/casi/", "Casi"), (None, c["titolo"])]) + f"""
+<section class="s-tight"><div class="wrap">
+  <div class="work-detail">
+    <div class="gallery">{figs}</div>
+    <div class="work-info reveal">
+      <dl class="scheda"><dt>Luogo</dt><dd>{c['luogo']}</dd><dt>Cliente</dt><dd>{c['cliente']}</dd><dt>Tecnologia</dt><dd>{techs}</dd></dl>
+      <p class="lead">{c['intro']}</p>
+      <ol class="fasi-list">{fasi}</ol>
+      {dato}
+      <div class="actions">{wa_btn("antitarlo", "Un caso simile? Scrivici")}</div>
+      <p style="margin-top:24px"><a href="/antitarlo/casi/{nxt['slug']}/">Caso successivo: {nxt['titolo']} →</a></p>
+    </div>
+  </div>
+</div></section>
+""")
+
+mon = "".join(f'<div class="reparto reveal"><span class="ico">{i:02d}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(MONITORAGGIO, 1))
+page("/antitarlo/monitoraggio/", "Monitoraggio degli insetti del legno: trappole e controlli | Fratelli Rossitti",
+     "Dopo il trattamento antitarlo, il monitoraggio con trappole a feromoni, trappole alimentari e lampade UV tiene sotto controllo musei, chiese, archivi e abitazioni.",
+     phero("Antitarlo · Monitoraggio", "Dopo il trattamento, <em>teniamo d'occhio il legno</em>",
+           "Il degrado può ricominciare, e quasi sempre la causa è nell'ambiente. Il monitoraggio periodico permette di accorgersene subito.",
+           "rt:Casa-Bruseschi-3.jpg", [ANTI, (None, "Monitoraggio")]) + f"""
+<section><div class="wrap split" style="align-items:start">
+  <div class="reveal">
+    <span class="kicker">Perché monitorare</span>
+    <h2>Un controllo costa meno <em>di un nuovo attacco</em></h2>
+    <p>Così come è successo prima dell'intervento, il degrado di un manufatto può ricominciare. Un esame periodico, con strumenti che catturano e segnalano gli insetti, permette di avere sempre sotto controllo l'integrità dei beni trattati e di intervenire prima che il danno si veda.</p>
+    <p>È il servizio che completa la garanzia di due anni: con l'assistenza gratuita ti ricordiamo le scadenze dei controlli e della manutenzione.</p>
+  </div>
+  <div class="reveal">
+    <span class="kicker">Per chi</span>
+    <ul class="checks"><li>Musei e case-museo</li><li>Chiese e arredi sacri</li><li>Archivi e biblioteche</li><li>Collezioni private</li><li>Abitazioni con travi e arredi in legno</li></ul>
+  </div>
+</div></section>
+<section class="s-paper2"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Gli strumenti</span><h2>Tre modi <em>di sorvegliare</em></h2></div>
+  <div class="reparti reparti-3">{mon}</div>
+</div></section>
+{casi_block([c for c in CASI if c['slug'] == 'casa-bruseschi-pesariis'], "Un museo <em>sotto controllo</em>", "", "Un caso")}
+{cta("Vuoi proteggere <em>una collezione</em>?", "Raccontaci cosa conservi e dove: ti proponiamo un piano di monitoraggio.")}
+""")
+
 # FALEGNAMERIA -----------------------------------------------------------------
 page("/falegnameria/", "Falegnameria a Tolmezzo: CNC, calibratura, bordatura, verniciatura | Fratelli Rossitti",
      "Una falegnameria completa in Carnia: centro di lavoro CNC a 5 assi, calibratrici, bordatrici, tornio, aree di verniciatura e camera antitarlo a microonde. Dal legno grezzo al mobile finito, per privati, architetti e aziende.",
@@ -1455,6 +1605,7 @@ page("/contatti/", "Contatti e preventivi | Fratelli Rossitti, Tolmezzo (UD)",
         <option>Antitarlo: quadro, carta, tessuto, opera d'arte</option><option>Restauro di un mobile</option>
         <option>Arredamento su misura</option><option>Liuteria</option><option>Altro</option>
       </select></div>
+    <div class="field"><label for="misure">Misure indicative (facoltative)</label><input id="misure" name="misure" placeholder="Es. 120 × 60 × 180 cm, oppure 40 m² di solaio"></div>
     <div class="field"><label for="msg">Descrivi il lavoro</label><textarea id="msg" name="messaggio" required placeholder="Es. comò dell'Ottocento con fori e polvere sotto i cassetti, circa 120 × 60 cm"></textarea></div>
     <div class="field"><label for="foto">Foto (facoltative)</label><input id="foto" name="foto[]" type="file" accept="image/*" multiple><div class="hint">Fino a 5 immagini, massimo 8 MB in totale.</div></div>
     <div class="hp" aria-hidden="true"><label>Lascia vuoto<input name="sito" tabindex="-1" autocomplete="off"></label></div>

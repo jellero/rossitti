@@ -22,12 +22,13 @@ $email    = filter_var($pulisci('email'), FILTER_VALIDATE_EMAIL);
 $telefono = $pulisci('telefono', 40);
 $comune   = $pulisci('comune', 80);
 $tipo     = $pulisci('tipo', 80);
+$misure   = $pulisci('misure', 120);
 $messaggio = trim(mb_substr((string)($_POST['messaggio'] ?? ''), 0, 5000));
 
 if ($nome === '' || !$email || $messaggio === '') torna(false);
 
 $testo = "Nuova richiesta dal sito\n\n"
-       . "Nome: $nome\nEmail: $email\nTelefono: $telefono\nComune: $comune\nRichiesta: $tipo\n\n"
+       . "Nome: $nome\nEmail: $email\nTelefono: $telefono\nComune: $comune\nRichiesta: $tipo\nMisure: $misure\n\n"
        . "Messaggio:\n$messaggio\n";
 
 // Allegati

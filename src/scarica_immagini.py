@@ -1,12 +1,12 @@
-"""Copia in src/img/ tutte le immagini usate dal sito, prendendole dal vecchio fratellirossitti.com.
+"""Copia in src/img/ tutte le immagini usate dal sito, prendendole dai vecchi siti
+(fratellirossitti.com e restaurotecnologico.it).
 
-Va eseguito PRIMA di spegnere il vecchio Drupal:
+Va eseguito PRIMA di spegnere i vecchi siti:
   python build.py            (genera immagini.json, la lista delle immagini usate)
   python scarica_immagini.py
   python build.py            (versione definitiva con le immagini locali)
 
-Se Pillow è installato (pip install pillow) le foto vengono ridotte a 2000 px di lato
-per alleggerire il sito.
+Se Pillow è installato (pip install pillow) le foto vengono ridotte a 2000 px di lato.
 """
 import json
 import urllib.parse
@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 OLD = "https://www.fratellirossitti.com/sites/default/files/"
+RT = "https://www.restaurotecnologico.it/sites/default/files/"
 EXTRA = {"https://www.fratellirossitti.com/Logo%20VELOXY%C2%AE.png": "logo-veloxy.png"}
 
 try:
@@ -25,7 +26,13 @@ except ImportError:
 dest = ROOT / "img"
 dest.mkdir(exist_ok=True)
 lista = json.loads((ROOT / "immagini.json").read_text(encoding="utf-8"))
-sorgenti = {OLD + urllib.parse.quote(p): n for p, n in lista.items()} | EXTRA
+sorgenti = {}
+for p, n in lista.items():
+    if p.startswith("rt:"):
+        sorgenti[RT + urllib.parse.quote(p[3:])] = n
+    else:
+        sorgenti[OLD + urllib.parse.quote(p)] = n
+sorgenti |= EXTRA
 
 for url, nome in sorgenti.items():
     out = dest / nome

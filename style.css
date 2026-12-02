@@ -644,3 +644,45 @@ section:not(.s-dark):not(.s-paper2) .termo figcaption { color: var(--ink-2); }
 .moist-bar { background: linear-gradient(90deg, #6f9d6a 0%, #8fae62 35%, #c8b45a 48%, #d98b3a 58%, #a3191f 70%, #6b1014 100%); }
 .moist-bar em { position: absolute; top: 22px; transform: translateX(-50%); font-style: normal; font-size: .75rem; color: var(--ink-2); }
 .moist-bar em:first-of-type { transform: none; } .moist-bar em:last-of-type { transform: translateX(-100%); }
+
+/* Casi, dati tecnici, timeline verticale, partner */
+.casi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.casi.casi-big { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .casi, .casi.casi-big { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .casi, .casi.casi-big { grid-template-columns: 1fr; } }
+.caso { position: relative; display: flex; align-items: flex-end; min-height: 320px; color: #fff; text-decoration: none; overflow: hidden; padding: 24px; }
+.casi-big .caso { min-height: 420px; }
+.caso img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+.caso::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(20,12,7,.9)); z-index: 1; }
+.caso:hover img { transform: scale(1.05); }
+.caso > div { position: relative; z-index: 2; }
+.caso h3 { color: #fff; margin: 6px 0 4px; }
+.caso p { color: #eadccb; margin: 0; font-size: .92rem; }
+.caso .tag { background: var(--rosso); color: #fff; }
+.dati { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.dato { padding: 28px 22px; border-right: 1px solid var(--line); }
+.dato:last-child { border-right: 0; }
+.dato b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.8rem; color: var(--rosso); line-height: 1.1; margin-bottom: 8px; }
+.dato span { font-size: .93rem; color: var(--ink-2); }
+@media (max-width: 900px) { .dati { grid-template-columns: 1fr 1fr; } .dato:nth-child(2) { border-right: 0; } .dato:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+@media (max-width: 480px) { .dati { grid-template-columns: 1fr; } .dato { border-right: 0; border-bottom: 1px solid var(--line); } }
+.fasi-list { counter-reset: q; list-style: none; padding: 0; margin: 1em 0; }
+.fasi-list li { counter-increment: q; position: relative; padding: 0 0 16px 48px; }
+.fasi-list li::before { content: counter(q); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--rosso); color: #fff; display: grid; place-items: center; font-family: var(--serif); }
+.fasi-list b { display: block; color: var(--noce); }
+.scheda { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 18px; font-size: .95rem; }
+.scheda dt { font-weight: 700; color: var(--rosso); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; padding-top: 3px; }
+.scheda dd { margin: 0; }
+.vtimeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+.vtimeline li { padding: 18px 0 18px 90px; position: relative; border-bottom: 1px solid rgba(255,255,255,.12); }
+.vtimeline b { position: absolute; left: 0; top: 14px; font-family: var(--serif); font-weight: 300; font-size: 1.9rem; color: var(--miele); }
+.vtimeline p { margin: 0; color: #d8c8b3; font-size: .97rem; }
+@media (max-width: 800px) { .vtimeline { grid-template-columns: 1fr; } }
+.partners { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.partners > a, .partners > div { background: #fffaf2; border: 1px solid var(--line); padding: 20px; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; text-align: center; transition: .2s; }
+.partners > a:hover { box-shadow: 0 10px 24px rgba(36,23,15,.12); transform: translateY(-2px); }
+.partners img { height: 60px; width: auto; max-width: 100%; object-fit: contain; margin-bottom: 12px; }
+.partners b { color: var(--noce); }
+.partners span { font-size: .85rem; color: var(--ink-2); margin-top: 4px; }
+.reparti-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .reparti-3 { grid-template-columns: 1fr; } }

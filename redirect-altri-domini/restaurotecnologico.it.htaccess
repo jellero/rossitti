@@ -10,6 +10,13 @@ RewriteRule ^impregnazione/?$               https://www.fratellirossitti.com/ant
 RewriteRule ^restauro/?$                    https://www.fratellirossitti.com/restauro/ [R=301,L,NC]
 RewriteRule ^chi-siamo-fratelli-rossitti/?$ https://www.fratellirossitti.com/chi-siamo/ [R=301,L,NC]
 RewriteRule ^(preventivo|contatti)/?$       https://www.fratellirossitti.com/contatti/ [R=301,L,NC]
-RewriteRule ^portfolio/?$                   https://www.fratellirossitti.com/portfolio/ [R=301,L,NC]
+RewriteRule ^portfolio/?$                   https://www.fratellirossitti.com/antitarlo/casi/ [R=301,L,NC]
+# Casi: vecchi indirizzi -> nuove pagine
+RewriteRule ^casa-bruseschi-pesariis/?$        https://www.fratellirossitti.com/antitarlo/casi/casa-bruseschi-pesariis/ [R=301,L,NC]
+RewriteRule ^tetto-e-travature/?$        https://www.fratellirossitti.com/antitarlo/casi/tetto-e-travature/ [R=301,L,NC]
+RewriteRule ^pavimento-primo-piano/?$        https://www.fratellirossitti.com/antitarlo/casi/pavimento-primo-piano/ [R=301,L,NC]
+RewriteRule ^trattamenti-antitarlo-udine-travature-tetto/?$        https://www.fratellirossitti.com/antitarlo/casi/travi-recupero-udine/ [R=301,L,NC]
+RewriteRule ^disinfestazione-dai-tarli-microonde/?$        https://www.fratellirossitti.com/antitarlo/casi/arredi-e-tavole-microonde/ [R=301,L,NC]
+RewriteRule ^travi-e-tavolato-sottotetto/?$        https://www.fratellirossitti.com/antitarlo/casi/travi-sottotetto-impregnazione/ [R=301,L,NC]
 # Tutto il resto (home compresa) -> pagina antitarlo
 RewriteRule ^.*$                            https://www.fratellirossitti.com/antitarlo/ [R=301,L]
