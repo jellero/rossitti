@@ -713,3 +713,31 @@ section:not(.s-dark):not(.s-paper2) .termo figcaption { color: var(--ink-2); }
 @media (max-width: 560px) { .guide-figs.n2 { grid-template-columns: 1fr; } }
 .hero-cta { margin-top: 1.4em; }
 .form-err { background: #fbebeb; border-left: 4px solid var(--rosso); padding: 16px 20px; margin-bottom: 18px; }
+
+/* ================= v5: rosso solo come accento ================= */
+:root { --titolo: #2b1810; }
+h1, h2, h3, h4 { color: var(--titolo); }
+h1 em, h2 em, h3 em { color: var(--rosso); }
+.kicker { color: var(--legno); }
+.kicker::before { background: var(--rosso); }
+.tech h3, .post h3, .faq summary, .tl b, .attestato b, .know h3, .bug h3, .partners b, .cal b, .contact-list a.big { color: var(--titolo); }
+.post:hover h3, .know a:hover h3 { color: var(--rosso); }
+.tech .for, .know .n, .tema-tag { color: var(--legno); }
+.fact b, .dato b { color: var(--titolo); }
+.num { color: var(--miele); opacity: .8; }
+.tema-n { color: var(--miele); }
+.hand { color: var(--legno); }
+.split-media .tagline { background: var(--noce); color: #f2e3cf; }
+.reparto .ico { color: var(--legno); }
+.scheda dt { color: var(--legno); }
+.compare td::before { color: var(--legno); }
+/* fascia finale: noce, non più rossa */
+.cta { background: var(--noce); }
+.cta > img { mix-blend-mode: luminosity; opacity: .22; }
+.cta .kicker { color: var(--miele) !important; }
+.cta p { color: #d8c8b3; }
+.cta .btn-red { background: var(--rosso); color: #fff; }
+.cta .btn-red:hover { background: var(--rosso-2); color: #fff; }
+.cta h2 em { color: #ec6a64; }
+/* corsivi su fondo scuro: rosso più chiaro e caldo, meno acceso */
+.hero h1 em, .phero h1 em, .door h2 em, .s-dark h2 em, .s-abete h2 em { color: #ec6a64; }
