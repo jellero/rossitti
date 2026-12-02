@@ -180,10 +180,10 @@ BODY["prevenzione"] = f"""
 <h2>2. Controllare prima di portare in casa</h2>
 <p>Un mobile comprato al mercatino o recuperato da una soffitta può portare con sé un'infestazione. L'UFAM raccomanda di controllare il legno prima dell'acquisto cercando fori di uscita {f(1)}. Nel dubbio, un trattamento a microonde prima di metterlo accanto agli altri mobili è la scelta più prudente.</p>
 <h2>3. Il trucco della cera</h2>
-<p>Per capire se un attacco è ancora attivo, chiudete i fori esistenti con un po' di cera d'api o carta e controllate dopo qualche mese: se compaiono fori nuovi, l'infestazione è in corso {f(1)}.</p>
+<p>Per capire se un attacco è ancora attivo, chiudi i fori esistenti con un po' di cera d'api o carta e controlla dopo qualche mese: se compaiono fori nuovi, l'infestazione è in corso {f(1)}.</p>
 <h2>4. Curare le superfici</h2>
 <p>Le uova vengono deposte nelle fessure e sul legno grezzo. Una finitura sana, a cera, olio o gommalacca, chiude i pori e rende la deposizione più difficile. Le parti nascoste (retro, fondi dei cassetti, piedi) sono quelle da guardare una volta l'anno, in primavera.</p>
 <h2>5. Proteggere le strutture</h2>
 <p>Per travi e tetti, dopo una disinfestazione, l'<a href="/antitarlo/impregnazione/">impregnazione</a> applica un prodotto che rende il legno inappetibile e lo difende da nuovi attacchi. È una manutenzione, come quella del tetto o della caldaia.</p>
-<div class="callout"><b>Un controllo costa meno di un restauro.</b> Se avete un dubbio, mandateci una foto dei fori e della polvere: spesso basta per capire se c'è da preoccuparsi.</div>
+<div class="callout"><b>Un controllo costa meno di un restauro.</b> Se hai un dubbio, mandaci una foto dei fori e della polvere: spesso basta per capire se c'è da preoccuparsi.</div>
 """

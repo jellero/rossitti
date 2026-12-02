@@ -187,7 +187,7 @@ def header(path):
     if path.startswith("/antitarlo"):
         topstrip = f'<span class="ts-long">Il modo più veloce: <b>mandaci le foto dei tarli su WhatsApp</b></span><a href="__WA_LINK__" target="_blank" rel="noopener">{WA_SVG} WhatsApp {BIZ["wa_vis"]}</a>'
     else:
-        topstrip = '<span class="ts-long"><b>Tarli in casa?</b> Trattamenti antitarlo senza chimica per mobili, travi e opere d’arte</span><a href="/antitarlo/"><span class="ts-short">Tarli in casa? </span>Trattamenti antitarlo →</a>'
+        topstrip = '<span class="ts-long"><b>Tarli in casa?</b> Trattamenti antitarlo senza insetticidi per mobili, travi e opere d’arte</span><a href="/antitarlo/"><span class="ts-short">Tarli in casa? </span>Trattamenti antitarlo →</a>'
     return f"""
 <header class="site-header">
 <div class="topstrip"><div class="wrap">{topstrip}</div></div>
@@ -401,7 +401,7 @@ TECH = [
     ("/antitarlo/microonde/", "Mobili e oggetti", "Microonde", "Q30A8664 copia.jpg",
      "Il sistema più rapido per liberare dai tarli mobili, cornici e sculture, nella nostra camera in bottega."),
     ("/antitarlo/aerotermico-travi/", "Travi e strutture", "Aerotermico", "local:aerotermico-tetto-telo.jpg",
-     "Calore controllato per travi, tetti, solai, scale e pavimenti. Portiamo l'impianto da voi, senza smontare."),
+     "Calore controllato per travi, tetti, solai, scale e pavimenti. Portiamo l'impianto da te, senza smontare."),
     ("/antitarlo/anossia-veloxy/", "Opere d'arte", "Anossia VELOXY®", "img-liuteria/lavorazioneviolino4.jpg",
      "Ossigeno sotto lo 0,2%: per quadri, carta, tessuti, pelle e cuoio. Nessun calore, nessun residuo."),
 ]
@@ -417,7 +417,7 @@ def tech_cards():
 ordered = sorted(NOTIZIE, key=lambda n: n["data"] or "0000", reverse=True)
 
 # HOME -----------------------------------------------------------------------
-page("/", "Trattamenti antitarlo senza chimica e falegnameria in Carnia dal 1949 | Fratelli Rossitti",
+page("/", "Trattamenti antitarlo senza insetticidi e falegnameria in Carnia dal 1949 | Fratelli Rossitti",
      "Trattamenti antitarlo senza insetticidi per mobili, travi e opere d'arte, con due anni di garanzia. Maestri falegnami a Tolmezzo dal 1949: arredamento su misura, restauro, liuteria.",
      f"""
 <section class="hero">
@@ -427,7 +427,7 @@ page("/", "Trattamenti antitarlo senza chimica e falegnameria in Carnia dal 1949
     <div class="hero-foot">
       <div>
         <h1>Il legno ha <em>memoria.</em> Noi ce ne prendiamo cura.</h1>
-        <p class="lead">Liberiamo mobili, travi e opere d'arte dai tarli <b>senza chimica</b>, con <b>due anni di garanzia</b>. E da tre generazioni costruiamo e restauriamo mobili nel legno della Carnia.</p>
+        <p class="lead">Liberiamo mobili, travi e opere d'arte dai tarli <b>senza insetticidi</b>, con <b>due anni di garanzia</b>. E da tre generazioni costruiamo e restauriamo mobili nel legno della Carnia.</p>
         <div class="actions">
           <a class="btn btn-red" href="/antitarlo/">Ho un problema di tarli</a>
           {wa_btn("antitarlo", "Mandaci una foto")}
@@ -570,7 +570,7 @@ faq_html, faq_ld = faq_block([
     ("In che zona lavorate?", "La bottega è a Tolmezzo (UD). Lavoriamo in Carnia, in provincia di Udine, in tutto il Friuli Venezia Giulia e nel Nord-Est."),
     ("Rilasciate una garanzia?", "Sì: ogni trattamento è accompagnato da un certificato di garanzia valido due anni dalla fine del lavoro, che copre la riuscita della disinfestazione e la protezione da nuove infestazioni. In più c'è un servizio di assistenza gratuito che ti ricorda le manutenzioni."),
 ])
-page("/antitarlo/", "Trattamento antitarlo senza chimica in Friuli | Mobili, travi, opere | Fratelli Rossitti",
+page("/antitarlo/", "Trattamento antitarlo senza insetticidi in Friuli | Mobili, travi, opere | Fratelli Rossitti",
      "Hai i tarli in un mobile, nelle travi o in un'opera d'arte? Li eliminiamo senza insetticidi: microonde, aria calda, anossia VELOXY®. Bottega a Tolmezzo, interventi in Carnia, Friuli e Nord-Est.",
      f"""
 <section class="hero" style="min-height:86vh">
@@ -827,8 +827,8 @@ tech_page("/antitarlo/aerotermico-travi/", "Tarli nelle travi: trattamento aerot
   <div class="reveal">
     <span class="kicker">Come funziona</span>
     <h2>Il calore arriva <em>dove serve</em></h2>
-    <p>Portiamo l'impianto direttamente da voi. Aria calda controllata viene indirizzata sulla struttura e il calore penetra nel legno fino a eliminare i tarli in tutte le fasi del loro ciclo vitale.</p>
-    <p>Non si usano insetticidi e non servono lunghi isolamenti degli ambienti: meno disagi per voi e per la vostra famiglia.</p>
+    <p>Portiamo l'impianto direttamente da te. Aria calda controllata viene indirizzata sulla struttura e il calore penetra nel legno fino a eliminare i tarli in tutte le fasi del loro ciclo vitale.</p>
+    <p>Non si usano insetticidi e non servono lunghi isolamenti degli ambienti: meno disagi per te e per la tua famiglia.</p>
     <ul class="checks"><li>Intervento in loco, senza smontare</li><li>Nessun residuo chimico in casa</li><li>Adatto anche a strutture storiche e arredi sacri</li><li>Garanzia scritta di due anni e assistenza gratuita</li></ul>
   </div>
   <div class="split-media reveal"><img src="{img('local:aerotermico-tetto-telo.jpg')}" alt="Tetto avvolto dal telo con i tubi dell'impianto ad aria calda" loading="lazy"><span class="tagline">Un tetto in trattamento: il telo trattiene il calore portato dai tubi</span></div>
@@ -1362,7 +1362,7 @@ page("/falegnameria/", "Falegnameria a Tolmezzo: CNC, calibratura, bordatura, ve
     <div class="reparto"><span class="ico">03</span><h3>Bordatrici</h3><p>Applicano e rifiniscono i bordi dei pannelli, per cucine, armadi e arredi su misura: bordi puliti, resistenti e precisi anche nelle serie lunghe.</p></div>
     <div class="reparto"><span class="ico">04</span><h3>Tornio</h3><p>Dal piede del tavolo al montante del letto, dalla colonna alla ciotola, dal lampadario alla penna: tutte le parti tornite nascono qui, anche per riprodurre pezzi mancanti dei mobili antichi.</p></div>
     <div class="reparto"><span class="ico">05</span><h3>Aree di verniciatura</h3><p>Spazi dedicati alla finitura, separati dalle lavorazioni che fanno polvere. Laccature, oli, cere, gommalacca con lucidatura alla francese: la finitura è metà del mobile, e la trattiamo come tale.</p></div>
-    <div class="reparto"><span class="ico">06</span><h3>Camera antitarlo a microonde</h3><p>Una camera fissa in bottega dal 2007. Disinfesta mobili da restaurare e tavole di recupero prima della lavorazione: il legno antico entra in casa vostra sano.</p></div>
+    <div class="reparto"><span class="ico">06</span><h3>Camera antitarlo a microonde</h3><p>Una camera fissa in bottega dal 2007. Disinfesta mobili da restaurare e tavole di recupero prima della lavorazione: il legno antico entra in casa tua sano.</p></div>
     <div class="reparto"><span class="ico">07</span><h3>Misurazione digitale 2D/3D</h3><p>Dal 2025 rileviamo e digitalizziamo sagome e superfici: serve per riprodurre fedelmente strumenti musicali e parti di mobili antichi.</p></div>
     <div class="reparto"><span class="ico">08</span><h3>Banchi e mani</h3><p>Intaglio, intarsio, ebanisteria, montaggio, restauro. Le macchine preparano, ma il carattere di un mobile lo decide ancora chi lo finisce a mano.</p></div>
   </div>
