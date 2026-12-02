@@ -534,3 +534,55 @@ sup a { text-decoration: none; font-weight: 700; font-size: .75em; }
 :root { --rosso-vivo: #ee4b51; }
 .hero h1 em, .phero h1 em, .door h2 em,
 .s-dark h1 em, .s-dark h2 em, .s-dark h3 em, .s-abete h2 em { color: var(--rosso-vivo); text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+
+/* WhatsApp e barra antitarlo */
+.btn-wa { background: #25d366; color: #0b3d1f; }
+.btn-wa:hover { background: #1ebe5a; color: #0b3d1f; }
+.btn-wa::after { content: none; }
+.btn-wa svg { flex: none; }
+.wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 80; display: flex; align-items: center; gap: 10px; background: #25d366; color: #0b3d1f; text-decoration: none; font-weight: 700; padding: 12px 18px 12px 14px; border-radius: 999px; box-shadow: 0 10px 26px rgba(0,0,0,.28); transition: transform .2s; }
+.wa-float:hover { transform: translateY(-2px); color: #0b3d1f; }
+.wa-float svg { width: 28px; height: 28px; }
+@media (max-width: 640px) { .wa-float { display: none; } }
+.callbar { grid-template-columns: 1fr 1.25fr 1fr !important; }
+.callbar a.cb-wa { background: #25d366; color: #0b3d1f; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.callbar a.cb-wa svg { width: 20px; height: 20px; }
+.topstrip { background: var(--rosso); color: #fff; font-size: .88rem; }
+.topstrip .wrap { display: flex; justify-content: center; align-items: center; gap: 18px; min-height: 36px; flex-wrap: wrap; padding-top: 5px; padding-bottom: 5px; text-align: center; }
+.topstrip a { color: #fff; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; text-underline-offset: 3px; }
+.topstrip svg { width: 18px; height: 18px; }
+.site-header > .wrap { min-height: 84px; }
+.hero .wrap { padding-top: 190px; }
+.phero .wrap { padding-top: 180px; }
+@media (max-width: 1080px) { .nav { top: 100%; } }
+@media (max-width: 640px) { .topstrip { font-size: .8rem; } .topstrip .wrap { gap: 4px 12px; } .phero .wrap { padding-top: 170px; } }
+
+/* Servizi in home, box WhatsApp, citazione chiara */
+.servizi { display: grid; grid-template-columns: 1.6fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+.servizio { position: relative; display: flex; align-items: flex-end; min-height: 230px; color: #fff; text-decoration: none; overflow: hidden; padding: 22px; }
+.servizio.big { grid-row: span 2; min-height: 474px; padding: 34px; }
+.servizio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+.servizio::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(20,12,7,.88)); z-index: 1; }
+.servizio:hover img { transform: scale(1.05); }
+.servizio > div { position: relative; z-index: 2; }
+.servizio h3 { color: #fff; margin-bottom: .2em; }
+.servizio.big h3 { font-size: 2.2rem; }
+.servizio p { color: #eadccb; margin: 0; font-size: .95rem; }
+.servizio .tag { display: inline-block; background: var(--rosso); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; margin-bottom: 12px; }
+.servizio .go { display: inline-block; margin-top: 14px; font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1.5px solid var(--miele); }
+@media (max-width: 900px) { .servizi { grid-template-columns: 1fr 1fr; grid-template-rows: auto; } .servizio.big { grid-column: span 2; grid-row: auto; min-height: 360px; } }
+@media (max-width: 520px) { .servizi { grid-template-columns: 1fr; } .servizio.big { grid-column: auto; } .servizio { min-height: 200px; } }
+.wa-box { background: #e9f8ef; border: 1px solid #bfe9cf; padding: 26px 28px; margin-bottom: 24px; }
+.wa-box .hand { color: #128c4b; }
+.wa-box h3 { color: #0b3d1f; margin: .2em 0 .4em; }
+.wa-box p { color: #2c4a37; }
+.quote-light { margin: 1.4em 0 0; padding-left: 22px; border-left: 3px solid var(--rosso); font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--noce); }
+.quote-light cite { display: block; font-style: normal; font-family: var(--sans); font-size: .85rem; color: var(--ink-2); margin-top: 6px; }
+.ts-short { display: none; }
+@media (max-width: 900px) { .seal { display: none; } }
+@media (max-width: 640px) {
+  .topstrip .ts-long { display: none; }
+  .topstrip .ts-short { display: inline; font-weight: 400; }
+  .topstrip .wrap { min-height: 34px; }
+  .contact-split > div { order: -1; }
+}

@@ -39,6 +39,8 @@ BIZ = {
     "email": "info@fratellirossitti.com", "piva": "00256490301",
     "facebook": "https://www.facebook.com/fratellirossitti/",
     "maps": "https://www.google.com/maps/search/?api=1&query=Fratelli+Rossitti+Via+Grialba+39+Tolmezzo",
+    # TODO: numero WhatsApp PROVVISORIO (inventato). Sostituire con quello vero.
+    "wa": "393330000000", "wa_vis": "333 000 0000",
 }
 
 # ------------------------------------------------------------------ IMMAGINI
@@ -68,6 +70,39 @@ LOGO = "logo.png"
 VELOXY = "https://www.fratellirossitti.com/Logo%20VELOXY%C2%AE.png"
 if not PREVIEW:
     VELOXY = "/img/logo-veloxy.png"  # scaricato da scarica_immagini.py
+
+
+# ------------------------------------------------------------------ WHATSAPP
+WA_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M16.04 3C9.07 3 3.4 8.64 3.4 15.59c0 2.22.59 4.4 1.7 6.31L3.3 28.5l6.78-1.77a12.7 12.7 0 0 0 5.96 1.51h.01c6.97 0 12.64-5.65 12.64-12.6C28.69 8.64 23.01 3 16.04 3zm0 23.06h-.01a10.5 10.5 0 0 1-5.35-1.46l-.38-.23-4.02 1.05 1.07-3.91-.25-.4a10.4 10.4 0 0 1-1.6-5.52c0-5.78 4.72-10.48 10.54-10.48 2.82 0 5.46 1.09 7.45 3.07a10.4 10.4 0 0 1 3.08 7.42c0 5.78-4.72 10.46-10.53 10.46zm5.78-7.84c-.32-.16-1.87-.92-2.16-1.02-.29-.11-.5-.16-.71.16-.21.31-.82 1.02-1 1.23-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.87-1.76-2.18-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.31-1.1 1.07-1.1 2.62 0 1.55 1.13 3.04 1.29 3.25.16.21 2.22 3.38 5.38 4.74.75.32 1.34.52 1.8.66.75.24 1.44.21 1.98.13.6-.09 1.87-.76 2.13-1.5.26-.74.26-1.37.18-1.5-.08-.13-.29-.21-.61-.37z"/></svg>')
+
+WA_MSG = {
+    "antitarlo": "Buongiorno, vi scrivo dal sito: ho un problema di tarli. Vi mando qualche foto.",
+    "restauro": "Buongiorno, vi scrivo dal sito: ho un mobile da restaurare. Vi mando qualche foto.",
+    "arredo": "Buongiorno, vi scrivo dal sito: vorrei informazioni per un arredo su misura.",
+    "liuteria": "Buongiorno, vi scrivo dal sito per uno strumento ad arco.",
+    "generico": "Buongiorno, vi scrivo dal sito dei Fratelli Rossitti.",
+}
+
+
+def wa_link(kind="generico"):
+    return f"https://wa.me/{BIZ['wa']}?text=" + urllib.parse.quote(WA_MSG[kind])
+
+
+def wa_kind(path):
+    if path.startswith("/antitarlo") or path.startswith("/notizie/") and "tarl" in path:
+        return "antitarlo"
+    if path.startswith("/restauro") or path.startswith("/portfolio"):
+        return "restauro"
+    if path.startswith(("/arredamento", "/falegnameria", "/ebanisteria")):
+        return "arredo"
+    if path.startswith("/liuteria"):
+        return "liuteria"
+    return "generico"
+
+
+def wa_btn(kind="generico", label="Scrivici su WhatsApp", cls="btn btn-wa"):
+    return f'<a class="{cls}" href="{wa_link(kind)}" target="_blank" rel="noopener">{WA_SVG}<span>{label}</span></a>'
+
 
 # ------------------------------------------------------------------ MENU
 NAV = [
@@ -147,8 +182,14 @@ def header(path):
         items.append(f'<div class="nav-group"><a class="nav-top" href="{href}"{cur}>{label}<span class="caret" aria-hidden="true"></span></a>'
                      f'<div class="nav-drop">{links}</div></div>')
     nav = "\n    ".join(items)
+    if path.startswith("/antitarlo"):
+        topstrip = f'<span class="ts-long">Il modo più veloce: <b>mandaci le foto dei tarli su WhatsApp</b></span><a href="__WA_LINK__" target="_blank" rel="noopener">{WA_SVG} WhatsApp {BIZ["wa_vis"]}</a>'
+    else:
+        topstrip = '<span class="ts-long"><b>Tarli in casa?</b> Trattamenti antitarlo senza chimica per mobili, travi e opere d’arte</span><a href="/antitarlo/"><span class="ts-short">Tarli in casa? </span>Trattamenti antitarlo →</a>'
     return f"""
-<header class="site-header"><div class="wrap">
+<header class="site-header">
+<div class="topstrip"><div class="wrap">{topstrip}</div></div>
+<div class="wrap">
   <a class="brand" href="/">
     <span class="brand-logo"><img src="{img(LOGO)}" alt="Fratelli Rossitti" width="176" height="46"></span>
     <span class="brand-since">maestri falegnami<br>in Carnia dal 1949</span>
@@ -192,7 +233,7 @@ def footer():
     <div>
       <h3>Bottega e showroom</h3>
       <p>{BIZ['via']}<br>{BIZ['cap']} {BIZ['citta']} ({BIZ['prov']}), località Pissebus<br><a href="{BIZ['maps']}" rel="noopener">Come arrivare →</a></p>
-      <p><a href="tel:{BIZ['tel_href']}">{BIZ['tel']}</a> · <a href="tel:{BIZ['tel2_href']}">{BIZ['tel2']}</a><br><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></p>
+      <p><a href="tel:{BIZ['tel_href']}">{BIZ['tel']}</a> · <a href="tel:{BIZ['tel2_href']}">{BIZ['tel2']}</a><br>WhatsApp <a href="https://wa.me/{BIZ['wa']}" target="_blank" rel="noopener">{BIZ['wa_vis']}</a><br><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></p>
     </div>
     <div>
       <h3>Antitarlo</h3>
@@ -231,7 +272,8 @@ def footer():
     <span><a href="/privacy/">Privacy e cookie</a></span>
   </div>
 </div></footer>
-<div class="callbar"><a href="tel:{BIZ['tel_href']}">Chiama</a><a href="/contatti/">Preventivo</a></div>
+<div class="callbar"><a href="tel:{BIZ['tel_href']}">Chiama</a><a class="cb-wa" href="__WA_LINK__" target="_blank" rel="noopener">{WA_SVG} WhatsApp</a><a href="/contatti/">Preventivo</a></div>
+<a class="wa-float" href="__WA_LINK__" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">{WA_SVG}<span>Scrivici su WhatsApp</span></a>
 {SCRIPT}
 </body>
 </html>
@@ -263,6 +305,7 @@ def cta(title="Raccontaci il tuo <em>legno</em>",
   <h2>{title}</h2>
   <p>{text}</p>
   <div class="actions">
+    <a class="btn btn-wa" href="__WA_LINK__" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a>
     <a class="btn btn-red" href="/contatti/">Chiedi un preventivo</a>
     <a class="btn btn-white" href="tel:{BIZ['tel_href']}">Chiama {BIZ['tel']}</a>
   </div>
@@ -348,7 +391,8 @@ PAGES = {}
 
 
 def page(path, title, desc, body, ld=None, og_img=None):
-    PAGES[path] = head(title, desc, path, ld, og_img) + header(path) + body + footer()
+    html = head(title, desc, path, ld, og_img) + header(path) + body + footer()
+    PAGES[path] = html.replace("__WA_LINK__", wa_link(wa_kind(path)))
 
 
 TECH = [
@@ -409,6 +453,17 @@ page("/", "Fratelli Rossitti | Falegnami, restauro e antitarlo in Carnia dal 194
       <span class="go">Guarda i lavori →</span></div>
   </a>
 </div>
+
+<section class="s-tight"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Cosa facciamo</span><h2>Di cosa <em>hai bisogno?</em></h2></div>
+  <div class="servizi reveal">
+    <a class="servizio big" href="/antitarlo/"><img src="{img('Q30A8716 copia.jpg')}" alt="" loading="lazy"><div><span class="tag">Il più richiesto</span><h3>Trattamenti antitarlo</h3><p>Mobili, travi, opere d'arte. Senza chimica, con garanzia.</p><span class="go">Scopri →</span></div></a>
+    <a class="servizio" href="/restauro/"><img src="{img('dopo.jpg')}" alt="" loading="lazy"><div><h3>Restauro</h3><p>Mobili antichi e arredi sacri.</p></div></a>
+    <a class="servizio" href="/arredamento-su-misura/"><img src="{img('img-arredo/cucinallapiazzetta.jpg')}" alt="" loading="lazy"><div><h3>Arredo su misura</h3><p>Cucine, librerie, portoni.</p></div></a>
+    <a class="servizio" href="/falegnameria/"><img src="{img('slide-macchine2.jpg')}" alt="" loading="lazy"><div><h3>Falegnameria</h3><p>CNC, calibratrici, verniciatura.</p></div></a>
+    <a class="servizio" href="/liuteria/"><img src="{img('img-liuteria/violinopremiato1.jpg')}" alt="" loading="lazy"><div><h3>Liuteria</h3><p>Violini in abete di risonanza.</p></div></a>
+  </div>
+</div></section>
 
 <section><div class="wrap">
   <div class="split">
@@ -562,6 +617,25 @@ page("/antitarlo/", "Trattamento antitarlo senza chimica in Friuli | Mobili, tra
   </div>
 </div></section>
 
+
+<section class="s-paper2"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Non solo privati</span><h2>Antitarlo per professionisti <em>ed enti</em></h2><p class="lead">Lavoriamo spesso al fianco di chi gestisce o trasforma edifici e collezioni.</p></div>
+  <div class="grid g4">
+    <div class="reveal"><span class="num">I</span><h3>Imprese edili e architetti</h3><p>Ristrutturazioni con travi a vista, tetti e solai da recuperare: disinfestazione in cantiere e, se serve, impregnazione e consolidamento.</p></div>
+    <div class="reveal"><span class="num">II</span><h3>Parrocchie e Soprintendenza</h3><p>Altari, battisteri, tabernacoli, cantorie: interventi su arredi sacri anche sotto il controllo delle Belle Arti.</p></div>
+    <div class="reveal"><span class="num">III</span><h3>Musei, archivi, collezioni</h3><p>Anossia controllata per opere, documenti e tessuti, senza calore e senza residui.</p></div>
+    <div class="reveal"><span class="num">IV</span><h3>Falegnamerie e antiquari</h3><p>Bonifica di mobili e tavole di recupero prima della lavorazione o della vendita.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap split">
+  <div class="split-media reveal"><img src="{img('legno-numerato-ridotta.jpg')}" alt="Tavole di legno di recupero numerate" loading="lazy"><span class="tagline">Legno antico, ma sano</span></div>
+  <div class="reveal">
+    <span class="kicker">Legno di recupero</span>
+    <h2>Tavole antiche per la casa nuova, <em>senza ospiti</em></h2>
+    <p>Rivestimenti, soffitti, pavimenti e mobili in legno di recupero hanno un fascino unico, ma possono portare in casa tarli o termiti. Le tavole passano dalla nostra camera a microonde prima di essere lavorate o posate.</p>
+    <blockquote class="quote-light">«Un grande risultato estetico, con la certezza di non portare dentro casa tarli o termiti.» <cite>Franco P.</cite></blockquote>
+  </div>
+</div></section>
 {testimonianze()}
 {zones_block()}
 <section><div class="wrap narrow">
@@ -574,8 +648,106 @@ page("/antitarlo/", "Trattamento antitarlo senza chimica in Friuli | Mobili, tra
 ANTI = ("/antitarlo/", "Antitarlo")
 
 
+
+# Approfondimenti per le pagine dei singoli trattamenti -----------------------------
+def tech_extra(quando, svolge, preparare, dipende, faqs, sapere_slug, sapere_tit):
+    q = "".join(f"<li>{x}</li>" for x in quando)
+    st = "".join(f'<div class="step reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in svolge)
+    pr = "".join(f"<li>{x}</li>" for x in preparare)
+    dp = "".join(f"<li>{x}</li>" for x in dipende)
+    fh, fld = faq_block(faqs)
+    html = f"""
+<section class="s-paper2"><div class="wrap split" style="align-items:start">
+  <div class="reveal"><span class="kicker">Quando sceglierlo</span><h2>È il trattamento <em>giusto</em> se…</h2><ul class="checks">{q}</ul></div>
+  <div class="reveal">
+    <span class="kicker">Prima di cominciare</span><h3>Cosa ti chiediamo</h3><ul class="checks">{pr}</ul>
+    <h3 style="margin-top:1.4em">Tempi e costi dipendono da</h3><ul class="checks">{dp}</ul>
+  </div>
+</div></section>
+<section class="s-dark"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Come si svolge</span><h2>L'intervento, <em>passo per passo</em></h2></div>
+  <div class="steps steps-4">{st}</div>
+</div></section>
+<section><div class="wrap split" style="align-items:start">
+  <div class="reveal"><span class="kicker">Domande</span><h2>Le risposte <em>pratiche</em></h2>
+    <p>Hai un caso particolare? Mandaci una foto: è il modo più rapido per avere una risposta.</p>
+    <div class="actions">{wa_btn("antitarlo", "Mandaci le foto su WhatsApp")}</div>
+    <p style="margin-top:28px"><span class="hand">vuoi capire la tecnica?</span><br><a href="/antitarlo/sapere/{sapere_slug}/">{sapere_tit} →</a></p>
+  </div>
+  <div class="reveal">{fh}</div>
+</div></section>"""
+    return html, fld
+
+
+TECH_EXTRA = {}
+TECH_EXTRA["/antitarlo/microonde/"] = tech_extra(
+    ["si tratta di un mobile, una sedia, una cornice, una scultura o un oggetto che si può spostare",
+     "vedi fori rotondi piccoli e polvere sottile sotto o dentro il mobile",
+     "il pezzo va anche restaurato: disinfestazione e restauro avvengono nello stesso laboratorio",
+     "hai comprato o recuperato un mobile e non vuoi portare tarli in casa",
+     "hai tavole di recupero da usare per rivestimenti o arredi"],
+    [("Valutazione", "Dalle foto o in bottega capiamo l'insetto, lo stato del legno e se ci sono metalli o dorature da proteggere."),
+     ("Ritiro o consegna", "Porti il mobile a Tolmezzo o organizziamo il ritiro."),
+     ("Trattamento in camera", "Il legno viene riscaldato dall'interno fino a una temperatura letale per uova, larve e adulti."),
+     ("Riconsegna", "Con certificato di garanzia; se vuoi, prima passa dal restauro.")],
+    ["qualche foto del mobile, dei fori e della polvere", "le misure indicative", "il comune in cui si trova, se serve il ritiro"],
+    ["dimensioni e numero dei pezzi", "presenza di metalli, dorature, parti delicate", "eventuale ritiro e restauro"],
+    [("Il mobile resta danneggiato dal calore?", "Il trattamento è condotto in modo controllato proprio per non alterare il legno. Le parti delicate (metalli, dorature, incollaggi) vengono valutate prima e, se serve, protette o trattate con un altro metodo."),
+     ("Devo svuotare i cassetti?", "Sì, il mobile va consegnato vuoto. Togli anche vetri e oggetti fragili se possibile."),
+     ("Quanto tempo resta in bottega?", "Il trattamento in sé è rapido; i tempi complessivi dipendono dal calendario e dall'eventuale restauro. Te li indichiamo nel preventivo."),
+     ("Tratti anche oggetti non in legno?", "La camera accoglie anche manufatti tessili. Per carta, quadri e materiali sensibili al calore consigliamo l'anossia.")],
+    "calore-e-microonde", "Calore e microonde: la fisica del trattamento")
+
+TECH_EXTRA["/antitarlo/aerotermico-travi/"] = tech_extra(
+    ["i tarli sono in travi, tetti, solai, capriate, scale, pavimenti o rivestimenti fissi",
+     "vedi fori ovali grandi su legno di abete, pino o larice (possibile capricorno delle case)",
+     "senti rosicchiare nelle travi o trovi polvere che ricompare dopo la pulizia",
+     "stai ristrutturando una casa con travi a vista o uno stavolo",
+     "devi trattare arredi sacri o strutture storiche che non si possono smontare"],
+    [("Sopralluogo", "Guardiamo le strutture, l'estensione dell'attacco, l'umidità degli ambienti e lo stato del legno."),
+     ("Preparazione", "Si libera la zona di lavoro e si proteggono gli elementi che non vanno scaldati."),
+     ("Trattamento", "Aria calda controllata sulla struttura, finché il calore raggiunge il cuore del legno."),
+     ("Protezione", "Certificato di garanzia e, se consigliato, impregnazione preventiva.")],
+    ["foto delle travi da vicino (fori, polvere) e da lontano (l'ambiente)", "le misure indicative o i metri quadri del solaio o del tetto", "come si accede alla zona (soffitta, sottotetto, ambiente abitato)"],
+    ["metri e sezione delle travi", "accessibilità della zona e lavori di preparazione", "estensione e gravità dell'attacco", "eventuale impregnazione o consolidamento"],
+    [("Devo lasciare la casa?", "Non serve trasferirsi: si lascia libera la zona trattata mentre l'impianto è in funzione. Non restano residui chimici, quindi finito il lavoro si torna a usare gli ambienti."),
+     ("Bisogna smontare il soffitto o il tetto?", "No, il trattamento si fa con la struttura in opera. In base al sopralluogo può servire liberare o proteggere alcune zone."),
+     ("La trave è ancora sicura?", "Dipende da quanto è avanzato il danno. Durante il sopralluogo valutiamo anche lo stato del legno; se una trave è indebolita lo diciamo e indichiamo come intervenire."),
+     ("I tarli possono tornare?", "Il calore elimina gli insetti presenti ma non lascia protezione. Per questo, sulle strutture, consigliamo l'impregnazione dopo il trattamento.")],
+    "calore-e-microonde", "Perché il calore deve arrivare al cuore della trave")
+
+TECH_EXTRA["/antitarlo/anossia-veloxy/"] = tech_extra(
+    ["l'oggetto è dipinto, dorato o laccato", "si tratta di carta, libri, documenti, archivi", "ci sono tessuti, arazzi, costumi, pelle o cuoio",
+     "l'oggetto unisce materiali diversi che reagirebbero male al calore", "è un'opera di pregio di una collezione, di una parrocchia o di un ente"],
+    [("Valutazione", "Materiali, dimensioni e stato dell'opera, e se serve il coordinamento con la Soprintendenza."),
+     ("Confezionamento", "L'opera viene chiusa in un involucro a tenuta."),
+     ("Anossia", "L'ossigeno viene portato sotto lo 0,2% e mantenuto per il tempo necessario."),
+     ("Riconsegna", "L'opera torna intatta, senza residui, con la documentazione del trattamento.")],
+    ["foto dell'opera e dei punti attaccati", "materiali e dimensioni", "eventuali vincoli di tutela"],
+    ["dimensioni e numero degli oggetti", "durata necessaria del trattamento", "eventuale trasporto e confezionamento"],
+    [("Quanto dura un trattamento in anossia?", "Più del calore: il tempo dipende dall'insetto, dalla temperatura e dall'umidità, e per le specie più resistenti la letteratura indica fino a sei settimane."),
+     ("Rovina i colori o le dorature?", "Gli studi del Politecnico di Milano su legni con finiture tradizionali, tra cui dorature e tempere, hanno mostrato che il trattamento anossico non danneggia le superfici."),
+     ("Lo usate anche per i mobili?", "Sì, quando il mobile ha parti delicate o finiture preziose. Per i mobili comuni la soluzione più rapida è la microonde.")],
+    "anossia", "Anossia: cosa dicono gli studi")
+
+TECH_EXTRA["/antitarlo/impregnazione/"] = tech_extra(
+    ["hai appena disinfestato travi, tetti o solai", "il legno è esposto in ambienti non riscaldati (sottotetti, stavoli, porticati)",
+     "vuoi una manutenzione preventiva delle travature di casa", "usi legno di recupero per strutture o rivestimenti"],
+    [("Sopralluogo", "Valutiamo il tipo di legno, lo stato delle superfici e l'esposizione."),
+     ("Scelta del metodo", "Impregnazione tradizionale, in superficie, o forzata, in profondità."),
+     ("Applicazione", "Il prodotto protettivo viene applicato senza alterare la struttura e l'aspetto del legno."),
+     ("Manutenzione", "Ti diciamo come e quando controllare le strutture negli anni.")],
+    ["foto delle strutture", "metri indicativi", "se il legno è stato già trattato e quando"],
+    ["superficie e accessibilità", "metodo tradizionale o forzato", "stato e finitura del legno"],
+    [("L'impregnazione sostituisce la disinfestazione?", "No: previene nuovi attacchi, ma non elimina con certezza le larve già presenti in profondità. Per questo la applichiamo dopo il trattamento."),
+     ("Cambia il colore del legno?", "Il prodotto viene scelto per non alterare l'aspetto. Su finiture particolari facciamo prima una prova.")],
+    "prevenzione", "Prevenzione e conservazione del legno")
+
+
+
 def tech_page(path, title, desc, kicker, h1, lead, hero, body, cta_args=()):
-    page(path, title, desc, phero(kicker, h1, lead, hero, [ANTI, (None, kicker.split(" · ")[-1])]) + body + cta(*cta_args))
+    extra, ld = TECH_EXTRA.get(path, ("", None))
+    page(path, title, desc, phero(kicker, h1, lead, hero, [ANTI, (None, kicker.split(" · ")[-1])]) + body + extra + cta(*cta_args), ld)
 
 
 tech_page("/antitarlo/microonde/", "Antitarlo a microonde per mobili antichi | Fratelli Rossitti, Tolmezzo",
@@ -666,6 +838,7 @@ for z in ZONE:
 {cta(f"Antitarlo {prep} {z['nome']}: <em>scrivici</em>", "Mandaci qualche foto e il comune in cui si trova il manufatto: ti rispondiamo con una prima valutazione.")}
 """)
 
+rest_faq_html, rest_faq_ld = faq_block([('Conviene restaurare un mobile vecchio?', 'Dipende dal valore storico, affettivo ed economico e dallo stato del legno. Dalle foto ti diciamo onestamente se ne vale la pena e quale intervento ha senso.'), ('Il mobile ha i tarli: si può restaurare?', 'Sì, ma prima va disinfestato. Lo facciamo nella nostra camera a microonde, poi passiamo al restauro nello stesso laboratorio.'), ('Venite a prendere il mobile?', 'Puoi portarlo a Tolmezzo o possiamo organizzare il ritiro e la riconsegna.'), ('Quanto tempo ci vuole?', "Dipende dall'intervento e dal calendario della bottega: te lo indichiamo nel preventivo."), ('Restaurate anche arredi di chiese e beni tutelati?', 'Sì: altari, battisteri, tabernacoli, anche con interventi seguiti dalla Soprintendenza.')])
 # RESTAURO --------------------------------------------------------------------
 page("/restauro/", "Restauro di mobili antichi e arredi sacri in Friuli | Fratelli Rossitti",
      "Restauro conservativo di mobili antichi, altari e arredi sacri, anche sotto il controllo della Soprintendenza. Disinfestazione dai tarli inclusa. Bottega a Tolmezzo (UD).",
@@ -693,9 +866,33 @@ page("/restauro/", "Restauro di mobili antichi e arredi sacri in Friuli | Fratel
   <div class="head reveal"><span class="kicker">Restauri e riproduzioni</span><h2>Dalla <em>bottega</em></h2></div>
   <div class="works">{''.join(work_card(w) for w in works_by('restauro') + works_by('riproduzione'))}</div>
 </div></section>
+
+<section class="s-paper2"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Cosa facciamo</span><h2>Ogni mobile ha <em>il suo restauro</em></h2></div>
+  <div class="reparti reveal">
+    <div class="reparto"><span class="ico">01</span><h3>Restauro conservativo</h3><p>Si conserva il più possibile di originale: pulitura, consolidamento, integrazione delle parti mancanti solo dove serve.</p></div>
+    <div class="reparto"><span class="ico">02</span><h3>Disinfestazione inclusa</h3><p>Se il mobile ha i tarli, prima passa dalla camera a microonde: nessun restauro dura se gli insetti sono ancora dentro.</p></div>
+    <div class="reparto"><span class="ico">03</span><h3>Consolidamento strutturale</h3><p>Incastri allentati, piedi che cedono, fondi e cassetti da rifare: rimettiamo in sesto la struttura con tecniche da falegname.</p></div>
+    <div class="reparto"><span class="ico">04</span><h3>Intarsi, intagli e parti mancanti</h3><p>Ricostruiamo piallacci, intarsi, modanature e parti tornite, anche con il tornio e la misurazione digitale.</p></div>
+    <div class="reparto"><span class="ico">05</span><h3>Finiture tradizionali</h3><p>Gommalacca con lucidatura alla francese, cere, colori d'epoca: per valorizzare, non per coprire.</p></div>
+    <div class="reparto"><span class="ico">06</span><h3>Riproduzioni fedeli</h3><p>Quando un mobile non c'è più o serve un pezzo gemello, lo ricostruiamo fedele all'originale in noce carnico, abete, acero.</p></div>
+  </div>
+</div></section>
+<section class="s-dark"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Come funziona</span><h2>Dal primo contatto <em>alla riconsegna</em></h2></div>
+  <div class="steps steps-4">
+    <div class="step reveal"><h3>Le foto</h3><p>Mandaci qualche foto, anche da WhatsApp, e due righe sulla storia del mobile.</p></div>
+    <div class="step reveal"><h3>La valutazione</h3><p>In bottega o da te valutiamo lo stato, i tarli, cosa conservare e cosa ricostruire.</p></div>
+    <div class="step reveal"><h3>Il preventivo</h3><p>Ti diciamo cosa faremo, con quali tecniche e in quali tempi.</p></div>
+    <div class="step reveal"><h3>Il restauro</h3><p>Disinfestazione, consolidamento, finitura. Il mobile torna a casa pronto a durare.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap narrow"><div class="reveal"><span class="kicker">Domande</span><h2>Prima di <em>restaurare</em></h2></div>{rest_faq_html}<script type="application/ld+json">{json.dumps(rest_faq_ld, ensure_ascii=False)}</script></div></section>
+
 {cta("Hai un mobile antico <em>da recuperare</em>?", "Mandaci qualche foto: ti diamo una prima idea dell'intervento.")}
 """)
 
+arr_faq_html, arr_faq_ld = faq_block([('Posso vedere legni e finiture dal vivo?', 'Sì, nello showroom di Tolmezzo, in località Pissebus. Chiamaci o scrivici su WhatsApp per fissare la visita.'), ('Lavorate su progetto del mio architetto?', "Sì: realizziamo da disegni e file 3D, e possiamo collaborare con il tuo progettista dall'inizio."), ('Che legno usate?', 'Soprattutto essenze della filiera locale (noce carnico, ciliegio, abete, larice, cembro…) e, su richiesta, legno antico di recupero disinfestato.'), ('Fate anche la posa?', 'Sì, il montaggio lo seguono le stesse persone che hanno costruito il mobile.')])
 # ARREDAMENTO -----------------------------------------------------------------
 page("/arredamento-su-misura/", "Arredamento su misura in legno massiccio | Falegnameria Rossitti, Tolmezzo",
      "Cucine, boiserie, librerie, portoni e arredi completi su misura in legno massiccio, tradizionali o di design. Falegnameria artigiana a Tolmezzo con essenze della filiera locale.",
@@ -716,6 +913,36 @@ page("/arredamento-su-misura/", "Arredamento su misura in legno massiccio | Fale
   <div class="head reveal"><span class="kicker">Lavori su misura</span><h2>Cucine, librerie, <em>portoni</em></h2></div>
   <div class="works">{''.join(work_card(w) for w in works_by('su-misura'))}</div>
 </div></section>
+
+<section class="s-paper2"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Cosa realizziamo</span><h2>Dalla cucina <em>al portone</em></h2></div>
+  <div class="grid g4">
+    <div class="reveal"><h3>Cucine</h3><p>In legno massello, laccate o miste, con interni in abete e frontali in ciliegio, noce, rovere.</p></div>
+    <div class="reveal"><h3>Librerie e boiserie</h3><p>Pareti attrezzate, studi, rivestimenti in doghe di noce di nostra produzione.</p></div>
+    <div class="reveal"><h3>Armadi, letti, tavoli</h3><p>Camere e zone giorno su misura, tradizionali carniche o di design.</p></div>
+    <div class="reveal"><h3>Porte e portoni</h3><p>Portoni padronali e porte in legno massiccio, anche con legno antico.</p></div>
+  </div>
+</div></section>
+<section class="s-dark"><div class="wrap">
+  <div class="head reveal"><span class="kicker">Come lavoriamo</span><h2>Dall'idea <em>alla posa</em></h2></div>
+  <div class="steps steps-4">
+    <div class="step reveal"><h3>Ascolto e misure</h3><p>Un incontro in showroom a Tolmezzo o da te: come vivi lo spazio, cosa ti serve, le misure.</p></div>
+    <div class="step reveal"><h3>Progetto</h3><p>Proposta, legni e finiture. Lavoriamo anche sui disegni e i file 3D del tuo architetto.</p></div>
+    <div class="step reveal"><h3>Produzione</h3><p>In falegnameria: CNC, calibratrici, bordatrici, banco. Tutto sotto lo stesso tetto.</p></div>
+    <div class="step reveal"><h3>Posa</h3><p>Montiamo noi, con le stesse persone che l'hanno costruito.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap split" style="align-items:start">
+  <div class="reveal">
+    <span class="kicker">Legni e finiture</span>
+    <h2>Scegli il legno, <em>noi lo conosciamo</em></h2>
+    <p>Noce carnico, ciliegio, rovere, abete, larice, cembro e altre essenze della filiera locale, o legno antico di recupero disinfestato. Finiture a olio, cera, gommalacca o laccate.</p>
+    <p><a href="/chi-siamo/">Le 14 specie legnose che lavoriamo →</a></p>
+    <p class="hand">vieni a toccare i legni in showroom</p>
+  </div>
+  <div class="reveal">{arr_faq_html}<script type="application/ld+json">{json.dumps(arr_faq_ld, ensure_ascii=False)}</script></div>
+</div></section>
+
 {cta("Stai progettando una casa <em>o un locale</em>?", "Raccontaci il progetto, anche solo con uno schizzo e qualche misura.")}
 """)
 
@@ -1131,7 +1358,7 @@ page("/contatti/", "Contatti e preventivi | Fratelli Rossitti, Tolmezzo (UD)",
      phero("Contatti", "La porta della bottega <em>è aperta</em>",
            "Raccontaci cosa devi trattare o realizzare. Con qualche foto possiamo già darti una prima valutazione.",
            "castellerio_0.jpg", [(None, "Contatti")]) + f"""
-<section><div class="wrap split" style="align-items:start">
+<section><div class="wrap split contact-split" style="align-items:start">
   <form class="form reveal" action="/invia.php" method="post" enctype="multipart/form-data">
     <div class="row">
       <div class="field"><label for="nome">Nome e cognome</label><input id="nome" name="nome" required autocomplete="name"></div>
@@ -1154,8 +1381,10 @@ page("/contatti/", "Contatti e preventivi | Fratelli Rossitti, Tolmezzo (UD)",
     <button class="btn btn-red" type="submit">Invia la richiesta</button>
   </form>
   <div class="reveal">
+    <div class="wa-box"><span class="hand">il modo più veloce</span><h3>Mandaci le foto su WhatsApp</h3><p>Fotografa i fori, la polvere, il mobile o lo spazio da arredare e scrivici due righe: ti rispondiamo appena possibile.</p>{wa_btn("generico", "Scrivi su WhatsApp")}</div>
     <ul class="contact-list">
       <li><b>Telefono</b><a class="big" href="tel:{BIZ['tel_href']}">{BIZ['tel']}</a><br><a href="tel:{BIZ['tel2_href']}">{BIZ['tel2']}</a></li>
+      <li><b>WhatsApp</b><a class="big" href="https://wa.me/{BIZ['wa']}" target="_blank" rel="noopener">{BIZ['wa_vis']}</a></li>
       <li><b>Email</b><a class="big" href="mailto:{BIZ['email']}" style="font-size:1.35rem">{BIZ['email']}</a></li>
       <li><b>Bottega e showroom</b>{BIZ['via']}, {BIZ['cap']} {BIZ['citta']} ({BIZ['prov']})<br>località Pissebus<br><a href="{BIZ['maps']}" rel="noopener">Apri in Google Maps →</a></li>
     </ul>
