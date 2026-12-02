@@ -148,7 +148,11 @@ def head(title, desc, path, ld=None, og_img=None):
         "address": {"@type": "PostalAddress", "streetAddress": BIZ["via"], "postalCode": BIZ["cap"],
                     "addressLocality": BIZ["citta"], "addressRegion": BIZ["prov"], "addressCountry": "IT"},
         "areaServed": ["Friuli Venezia Giulia", "Veneto"],
-        "sameAs": [BIZ["facebook"]],
+        "geo": {"@type": "GeoCoordinates", "latitude": 46.3943058, "longitude": 13.0322022},
+        "hasMap": BIZ["maps"],
+        "image": SITE + "/img/" + local_name("img-restauro/img-restauro2.jpg"),
+        "knowsAbout": ["trattamenti antitarlo", "disinfestazione del legno", "restauro mobili antichi", "arredamento su misura", "liuteria"],
+        "sameAs": [BIZ["facebook"], "https://www.turismofvg.it/it/carnia-rotte-musicali/fratelli-rossiti"],
     }]
     blocks += ld if isinstance(ld, list) else ([ld] if ld else [])
     ld_html = "\n".join(f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>' for b in blocks)
@@ -169,6 +173,9 @@ def head(title, desc, path, ld=None, og_img=None):
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{og}">
 <meta property="og:locale" content="it_IT">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#24170f">
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/style.css">
@@ -454,12 +461,114 @@ def post_card(p, feature=False):
             f'<div><div class="meta">{meta}</div><h3>{p["title"]}</h3><p>{p["desc"]}</p></div></a>')
 
 
+
+# ------------------------------------------------------------------ SEO: titoli e descrizioni a misura di Google
+META = {
+    "/": ("Trattamenti antitarlo e falegnameria a Tolmezzo | Rossitti",
+          "Tarli in mobili, travi o opere d'arte? Li eliminiamo senza insetticidi, con 2 anni di garanzia. Falegnami a Tolmezzo dal 1949: arredo su misura e restauro."),
+    "/antitarlo/": ("Trattamento antitarlo senza insetticidi in Friuli | Rossitti",
+                    "Tarli in mobili, travi o opere d'arte? Microonde, aria calda e anossia senza insetticidi, controllo con termocamera e 2 anni di garanzia. Da Tolmezzo."),
+    "/antitarlo/aerotermico-travi/": ("Tarli nelle travi: trattamento ad aria calda | Rossitti",
+                                      "Travi, tetti, solai e parquet con i tarli: li trattiamo sul posto ad aria calda, senza insetticidi e senza smontare. Garanzia 2 anni, Friuli e Nord-Est."),
+    "/antitarlo/microonde/": ("Antitarlo a microonde per mobili antichi | Rossitti",
+                              "Mobili, cornici e sculture con i tarli: camera a microonde nella bottega di Tolmezzo, oltre 55 °C, senza insetticidi. Ritiro su richiesta, garanzia 2 anni."),
+    "/antitarlo/anossia-veloxy/": ("Anossia VELOXY® per opere d'arte e carta | Rossitti",
+                                   "Quadri, libri, tessuti e dorature: disinfestazione in anossia con ossigeno sotto lo 0,2%, senza calore né residui. Anche sul posto e durante le mostre."),
+    "/antitarlo/impregnazione/": ("Impregnazione antitarlo preventiva per travi | Rossitti", None),
+    "/antitarlo/monitoraggio/": ("Monitoraggio degli insetti del legno | Rossitti",
+                                 "Trappole a feromoni, trappole alimentari e lampade UV per tenere sotto controllo musei, chiese, archivi e case dopo il trattamento antitarlo."),
+    "/antitarlo/sapere/": ("Tarli, termiti e funghi del legno: guida tecnica | Rossitti",
+                           "15 approfondimenti con fonti: riconoscere insetti e funghi, umidità e durabilità del legno, microonde, aria calda, anossia e prevenzione."),
+    "/antitarlo/casi/": ("Casi reali di trattamenti antitarlo | Rossitti", None),
+    "/arredamento-su-misura/": ("Arredamento su misura in legno massiccio | Rossitti",
+                                "Cucine, librerie, boiserie e portoni su misura in legno massiccio della Carnia, dal progetto alla posa. Falegnameria artigiana a Tolmezzo dal 1949."),
+    "/chi-siamo/": ("La famiglia Rossitti, falegnami a Tolmezzo dal 1949",
+                    "Tre generazioni di falegnami, restauratori e liutai a Tolmezzo dal 1949: la storia della famiglia Rossitti, le specie legnose, gli attestati, i partner."),
+    "/falegnameria/": ("Falegnameria a Tolmezzo con CNC a 5 assi | Rossitti",
+                       "Falegnameria completa in Carnia: CNC a 5 assi, calibratrici, bordatrici, tornio, verniciatura e camera antitarlo. Dal legno grezzo al mobile finito."),
+    "/liuteria/": ("Liuteria in Carnia: violini in abete di risonanza | Rossitti",
+                   "Violini e strumenti ad arco costruiti e restaurati a Tolmezzo in abete di risonanza dell'Alta Carnia. La storia di Giuseppe, liutaio riconosciuto a Cremona."),
+    "/restauro/": ("Restauro mobili antichi e arredi sacri in Friuli | Rossitti",
+                   "Restauro conservativo di mobili antichi, altari e arredi sacri, anche con la Soprintendenza. Disinfestazione dai tarli inclusa. Bottega a Tolmezzo (UD)."),
+    "/portfolio/": ("Lavori: restauri e mobili su misura | Rossitti", None),
+}
+
+SERVIZI = {
+    "/antitarlo/microonde/": "Trattamento antitarlo a microonde",
+    "/antitarlo/aerotermico-travi/": "Trattamento antitarlo ad aria calda per travi e strutture",
+    "/antitarlo/anossia-veloxy/": "Disinfestazione in anossia per opere d'arte",
+    "/antitarlo/impregnazione/": "Impregnazione antitarlo preventiva",
+    "/antitarlo/monitoraggio/": "Monitoraggio degli insetti del legno",
+    "/restauro/": "Restauro di mobili antichi",
+    "/arredamento-su-misura/": "Arredamento su misura in legno massiccio",
+    "/liuteria/": "Costruzione e restauro di strumenti ad arco",
+}
+
+
+def seo_title(t):
+    if len(t) <= 62:
+        return t
+    parts = [x.strip() for x in t.split(" | ")]
+    head = parts[0]
+    if len(head) + 11 <= 62:
+        return head + " | Rossitti"
+    if len(head) <= 62:
+        return head
+    cut = head[:60].rsplit(" ", 1)[0].rstrip(":,;–-")
+    return cut
+
+
+def seo_desc(d):
+    d = re.sub(r"<[^>]+>", "", d)
+    if len(d) <= 158:
+        return d
+    cut = d[:157]
+    dot = cut.rfind(". ")
+    if dot > 100:
+        return cut[:dot + 1]
+    return cut.rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def breadcrumbs_ld(body):
+    m = re.search(r'<div class="crumbs">(.*?)</div>', body)
+    if not m:
+        return None
+    items, pos = [], 1
+    for href, txt in re.findall(r'<a href="([^"]+)">([^<]+)</a>', m.group(1)):
+        items.append({"@type": "ListItem", "position": pos, "name": txt, "item": SITE + href}); pos += 1
+    last = re.sub(r"<[^>]+>", "", m.group(1).rsplit("/", 1)[-1]).strip()
+    if last:
+        items.append({"@type": "ListItem", "position": pos, "name": last})
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+
+
+HERO_CTA = ('<div class="actions hero-cta">' + "{wa}" +
+            f'<a class="btn btn-white" href="tel:{BIZ["tel_href"]}">Chiama {BIZ["tel"]}</a></div>')
+
 # ------------------------------------------------------------------ PAGINE
 PAGES = {}
 
 
 def page(path, title, desc, body, ld=None, og_img=None):
-    html = head(title, desc, path, ld, og_img) + header(path) + body + footer()
+    if path in META:
+        t2, d2 = META[path]
+        title = t2 or title
+        desc = d2 or desc
+    title, desc = seo_title(title), seo_desc(desc)
+    lds = ld if isinstance(ld, list) else ([ld] if ld else [])
+    bc = breadcrumbs_ld(body)
+    if bc:
+        lds.append(bc)
+    if path in SERVIZI:
+        lds.append({"@context": "https://schema.org", "@type": "Service", "serviceType": SERVIZI[path], "name": SERVIZI[path],
+                    "provider": {"@type": "LocalBusiness", "name": BIZ["nome"], "telephone": BIZ["tel_href"], "url": SITE + "/"},
+                    "areaServed": ["Friuli Venezia Giulia", "Veneto"], "url": SITE + path})
+    # pulsanti nella testata delle pagine antitarlo (chi arriva da Google li vede subito)
+    if path.startswith("/antitarlo/") and path != "/antitarlo/" and not path.startswith("/antitarlo/sapere/"):
+        body = re.sub(r'(<section class="phero">.*?)(\n</div></section>)',
+                      lambda m: m.group(1) + "\n  " + HERO_CTA.replace("{wa}", wa_btn("antitarlo", "Mandaci una foto")) + m.group(2),
+                      body, count=1, flags=re.S)
+    html = head(title, desc, path, lds or None, og_img) + header(path) + body + footer()
     PAGES[path] = html.replace("__WA_LINK__", wa_link(wa_kind(path)))
 
 
@@ -1496,7 +1605,7 @@ for i, c in enumerate(CASI):
     techs = " · ".join(f'<a href="{TECH_URL[t]}">{ {"microonde": "Microonde", "aerotermico": "Aria calda", "anossia": "Anossia", "impregnazione": "Impregnazione"}[t] }</a>' for t in c["techs"])
     dato = f'<div class="callout"><b>Il dato.</b> {c["dato"]}</div>' if c.get("dato") else ""
     nxt = CASI[(i + 1) % len(CASI)]
-    page(f"/antitarlo/casi/{c['slug']}/", f"{c['titolo']}: {c['sotto']} | Casi antitarlo Fratelli Rossitti", c["intro"][:155],
+    page(f"/antitarlo/casi/{c['slug']}/", f"Antitarlo {c['tech'].lower()}: {c['titolo']} | Rossitti", c["intro"][:155],
          phero(f"Caso · {c['tech']}", c["titolo"], c["sotto"], c["imgs"][0], [ANTI, ("/antitarlo/casi/", "Casi"), (None, c["titolo"])]) + f"""
 <section class="s-tight"><div class="wrap">
   <div class="work-detail">
@@ -1684,6 +1793,8 @@ def write():
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(rebase(html), encoding="utf-8")
         shutil.copy(ROOT / "style.css", DIST / "style.css")
+        for f in ("favicon.png", "apple-touch-icon.png"):
+            shutil.copy(ROOT / f, DIST / f)
         (DIST / ".nojekyll").write_text("", encoding="utf-8")
         (DIST / "img").mkdir(exist_ok=True)
         for d in ("img-wm", "img-local"):
@@ -1698,7 +1809,7 @@ def write():
         out = out_path(path)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
-    for f in ["style.css", "invia.php", ".htaccess", "robots.txt"]:
+    for f in ["style.css", "invia.php", ".htaccess", "robots.txt", "favicon.png", "apple-touch-icon.png"]:
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, DIST / f)
     if (ROOT / "img").exists():

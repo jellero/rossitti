@@ -6,7 +6,8 @@ Va eseguito PRIMA di spegnere i vecchi siti:
   python scarica_immagini.py
   python build.py            (versione definitiva con le immagini locali)
 
-Se Pillow è installato (pip install pillow) le foto vengono ridotte a 2000 px di lato.
+Se Pillow è installato (pip install pillow) le foto vengono ridotte a 1600 px e compresse
+(sotto i 350 KB circa): pagine più veloci su telefono, cosa che Google premia.
 """
 import json
 import urllib.parse
@@ -42,8 +43,11 @@ for url, nome in sorgenti.items():
     out.write_bytes(urllib.request.urlopen(req, timeout=60).read())
     if Image and out.suffix in (".jpg", ".png"):
         im = Image.open(out)
-        if max(im.size) > 2000:
-            im.thumbnail((2000, 2000))
-            im.save(out, quality=82, optimize=True)
+        if max(im.size) > 1600 or out.stat().st_size > 350_000:
+            im.thumbnail((1600, 1600))
+            if out.suffix == ".jpg":
+                im.convert("RGB").save(out, quality=78, optimize=True, progressive=True)
+            else:
+                im.save(out, optimize=True)
     print("ok", nome)
 print(f"{len(sorgenti)} immagini in {dest}")
